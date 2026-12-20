@@ -1,0 +1,411 @@
+{
+    "project": "GridPulse India",
+    "experiment": "NPP National Daily Generation Forecast",
+    "status": "completed",
+    "data_source": "National Power Portal (NPP)",
+    "target": "national_total_mu",
+    "unit": "MU",
+    "historical_data": {
+        "observations": 90,
+        "start_date": "2026-09-18",
+        "end_date": "2026-12-16"
+    },
+    "evaluation": {
+        "method": "Chronological holdout",
+        "test_fraction": 0.2,
+        "test_observations": 18,
+        "test_start_date": "2026-11-29",
+        "test_end_date": "2026-12-16",
+        "metrics": {
+            "Seasonal Naive": {
+                "mae_mu": 121.0656,
+                "rmse_mu": 150.7407,
+                "mape_percent": 2.8649
+            },
+            "Linear Regression": {
+                "mae_mu": 98.1267,
+                "rmse_mu": 127.1666,
+                "mape_percent": 2.3467
+            },
+            "Random Forest": {
+                "mae_mu": 130.2409,
+                "rmse_mu": 143.5319,
+                "mape_percent": 3.0831
+            }
+        },
+        "test_predictions": [
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-11-29",
+                "actual_mu": 3858.44,
+                "predicted_mu": 3956.51
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-11-30",
+                "actual_mu": 3979.72,
+                "predicted_mu": 4083.97
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-01",
+                "actual_mu": 4040.13,
+                "predicted_mu": 4148.98
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-02",
+                "actual_mu": 4195.94,
+                "predicted_mu": 4242.86
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-03",
+                "actual_mu": 4180.56,
+                "predicted_mu": 4233.54
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-04",
+                "actual_mu": 4281.95,
+                "predicted_mu": 4212.28
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-05",
+                "actual_mu": 4342.22,
+                "predicted_mu": 4098.12
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-06",
+                "actual_mu": 4162.39,
+                "predicted_mu": 3858.44
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-07",
+                "actual_mu": 4235.14,
+                "predicted_mu": 3979.72
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-08",
+                "actual_mu": 4330.95,
+                "predicted_mu": 4040.13
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-09",
+                "actual_mu": 4327.99,
+                "predicted_mu": 4195.94
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-10",
+                "actual_mu": 4327.38,
+                "predicted_mu": 4180.56
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-11",
+                "actual_mu": 4407.69,
+                "predicted_mu": 4281.95
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-12",
+                "actual_mu": 4332.53,
+                "predicted_mu": 4342.22
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-13",
+                "actual_mu": 4094.34,
+                "predicted_mu": 4162.39
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-14",
+                "actual_mu": 4204.25,
+                "predicted_mu": 4235.14
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-15",
+                "actual_mu": 4271.14,
+                "predicted_mu": 4330.95
+            },
+            {
+                "model": "Seasonal Naive",
+                "reporting_date": "2026-12-16",
+                "actual_mu": 4359.09,
+                "predicted_mu": 4327.99
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-11-29",
+                "actual_mu": 3858.44,
+                "predicted_mu": 4037.4
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-11-30",
+                "actual_mu": 3979.72,
+                "predicted_mu": 3918.31
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-01",
+                "actual_mu": 4040.13,
+                "predicted_mu": 4104.3
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-02",
+                "actual_mu": 4195.94,
+                "predicted_mu": 4200.49
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-03",
+                "actual_mu": 4180.56,
+                "predicted_mu": 4328.22
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-04",
+                "actual_mu": 4281.95,
+                "predicted_mu": 4287.5
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-05",
+                "actual_mu": 4342.22,
+                "predicted_mu": 4338.0
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-06",
+                "actual_mu": 4162.39,
+                "predicted_mu": 4307.32
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-07",
+                "actual_mu": 4235.14,
+                "predicted_mu": 4221.35
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-08",
+                "actual_mu": 4330.95,
+                "predicted_mu": 4341.27
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-09",
+                "actual_mu": 4327.99,
+                "predicted_mu": 4472.61
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-10",
+                "actual_mu": 4327.38,
+                "predicted_mu": 4435.1
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-11",
+                "actual_mu": 4407.69,
+                "predicted_mu": 4427.4
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-12",
+                "actual_mu": 4332.53,
+                "predicted_mu": 4497.55
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-13",
+                "actual_mu": 4094.34,
+                "predicted_mu": 4383.43
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-14",
+                "actual_mu": 4204.25,
+                "predicted_mu": 4258.59
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-15",
+                "actual_mu": 4271.14,
+                "predicted_mu": 4447.52
+            },
+            {
+                "model": "Linear Regression",
+                "reporting_date": "2026-12-16",
+                "actual_mu": 4359.09,
+                "predicted_mu": 4532.94
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-11-29",
+                "actual_mu": 3858.44,
+                "predicted_mu": 4111.08
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-11-30",
+                "actual_mu": 3979.72,
+                "predicted_mu": 4056.66
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-01",
+                "actual_mu": 4040.13,
+                "predicted_mu": 4095.48
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-02",
+                "actual_mu": 4195.94,
+                "predicted_mu": 4109.7
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-03",
+                "actual_mu": 4180.56,
+                "predicted_mu": 4152.77
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-04",
+                "actual_mu": 4281.95,
+                "predicted_mu": 4145.42
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-05",
+                "actual_mu": 4342.22,
+                "predicted_mu": 4175.41
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-06",
+                "actual_mu": 4162.39,
+                "predicted_mu": 4188.69
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-07",
+                "actual_mu": 4235.14,
+                "predicted_mu": 4086.93
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-08",
+                "actual_mu": 4330.95,
+                "predicted_mu": 4178.16
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-09",
+                "actual_mu": 4327.99,
+                "predicted_mu": 4180.71
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-10",
+                "actual_mu": 4327.38,
+                "predicted_mu": 4182.38
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-11",
+                "actual_mu": 4407.69,
+                "predicted_mu": 4180.6
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-12",
+                "actual_mu": 4332.53,
+                "predicted_mu": 4230.47
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-13",
+                "actual_mu": 4094.34,
+                "predicted_mu": 4193.84
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-14",
+                "actual_mu": 4204.25,
+                "predicted_mu": 4023.57
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-15",
+                "actual_mu": 4271.14,
+                "predicted_mu": 4137.65
+            },
+            {
+                "model": "Random Forest",
+                "reporting_date": "2026-12-16",
+                "actual_mu": 4359.09,
+                "predicted_mu": 4179.47
+            }
+        ]
+    },
+    "best_model": "Linear Regression",
+    "forecast_horizon_days": 7,
+    "forecast": [
+        {
+            "reporting_date": "2026-12-17",
+            "predicted_national_generation_mu": 4452.12,
+            "forecast_step": 1
+        },
+        {
+            "reporting_date": "2026-12-18",
+            "predicted_national_generation_mu": 4535.18,
+            "forecast_step": 2
+        },
+        {
+            "reporting_date": "2026-12-19",
+            "predicted_national_generation_mu": 4570.1,
+            "forecast_step": 3
+        },
+        {
+            "reporting_date": "2026-12-20",
+            "predicted_national_generation_mu": 4510.53,
+            "forecast_step": 4
+        },
+        {
+            "reporting_date": "2026-12-21",
+            "predicted_national_generation_mu": 4533.75,
+            "forecast_step": 5
+        },
+        {
+            "reporting_date": "2026-12-22",
+            "predicted_national_generation_mu": 4606.69,
+            "forecast_step": 6
+        },
+        {
+            "reporting_date": "2026-12-23",
+            "predicted_national_generation_mu": 4679.68,
+            "forecast_step": 7
+        }
+    ],
+    "limitations": [
+        "The historical dataset contains 90 daily observations.",
+        "The source contains published reports, not live grid telemetry.",
+        "Evaluation uses one-day-ahead predictions with previously observed actual values.",
+        "Future predictions are recursive, so forecast errors may accumulate.",
+        "Only national generation is forecast in this experiment.",
+        "The experiment does not include weather, holidays, or real-time demand.",
+        "Results should be treated as experimental estimates, not operational grid predictions."
+    ]
+}

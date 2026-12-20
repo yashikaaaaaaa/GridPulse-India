@@ -1,0 +1,135 @@
+{
+    "project": "GridPulse India",
+    "catalogue_version": "1.0",
+    "updated_at_utc": "2026-12-20T14:42:06.546926+00:00",
+    "data_sources": {
+        "CEA": {
+            "source_type": "published_monthly_reports",
+            "reporting_month": "2026-10",
+            "record_count": 42,
+            "energy_source": {
+                "dataset_id": "cea_power_supply_energy",
+                "title": "Power Supply Position - Energy",
+                "publisher": "Central Electricity Authority, India",
+                "reporting_month": "2026-10",
+                "retrieved_at_utc": "2026-12-18T16:47:02.267440+00:00",
+                "source_page": "https://cea.nic.in/reports/dashboardView?headingId=107&lang=en&subHeadingId=1003&subSubHeadingId=10010&title=Power+Supply+Position+-+Energy",
+                "download_url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/2ff0ba45-4b01-4efb-b874-5479a9e4b6c5",
+                "local_file": "data\\raw\\cea_power_supply_energy_2026-10.pdf",
+                "format": "PDF",
+                "file_size_bytes": 160030,
+                "sha256": "bc31508cfcdcc5eaf796119a2612aa3d2926c78ad91392d8c66ca7e101b9a375",
+                "extraction": {
+                    "page_count": 1,
+                    "table_count": 1,
+                    "extracted_file": "data\\processed\\cea_energy_2026-10_extracted.json"
+                }
+            },
+            "peak_source": {
+                "dataset_id": "cea_power_supply_peak",
+                "title": "Power Supply Position - Peak",
+                "publisher": "Central Electricity Authority, India",
+                "reporting_month": "2026-10",
+                "retrieved_at_utc": "2026-12-18T16:47:04.045000+00:00",
+                "source_page": "https://cea.nic.in/reports/dashboardView?headingId=107&lang=en&subHeadingId=1003&subSubHeadingId=10011&title=Power+Supply+Position+-+Peak",
+                "download_url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/11b33b78-3b42-44e5-8583-88a6d7414fbf",
+                "local_file": "data\\raw\\cea_power_supply_peak_2026-10.pdf",
+                "format": "PDF",
+                "file_size_bytes": 152711,
+                "sha256": "3443e63abb538a7d8d707be1cb762fc3b97db5752965d034957bf55e2ac2bd3b",
+                "extraction": {
+                    "page_count": 1,
+                    "table_count": 1,
+                    "extracted_file": "data\\processed\\cea_peak_2026-10_extracted.json"
+                }
+            }
+        },
+        "NPP": {
+            "daily_generation": {
+                "reporting_date": "2026-12-17",
+                "station_records": 532,
+                "unit_records": 679,
+                "aggregate_records": 244,
+                "source": {
+                    "dataset_id": "daily_generation_detail",
+                    "title": "Daily Generation Detail",
+                    "publisher": "Central Electricity Authority / National Power Portal",
+                    "reporting_date": "17-12-2026",
+                    "retrieved_at_utc": "2026-12-20T06:58:38.836307+00:00",
+                    "source_page": "https://npp.gov.in/publishedReports",
+                    "download_url": "https://npp.gov.in/public-reports/cea/daily/dgr/17-12-2026/dgr2-2026-12-17.xls",
+                    "local_file": "data\\raw\\npp_daily_generation_detail_dgr2_17-12-2026.xls",
+                    "format": "xls",
+                    "file_size_bytes": 384000,
+                    "sha256": "7f8167125d10a8b503ac9805454a3df91aa294915f884ae47032599ff39ccfc3",
+                    "sheet_names": [
+                        "OPM1_2"
+                    ],
+                    "sheet_row_counts": {
+                        "OPM1_2": 1504
+                    }
+                }
+            },
+            "daily_fuel_generation": {
+                "record_count": 11,
+                "source": {
+                    "dataset_id": "daily_fuel_generation",
+                    "title": "Daily Fuel Generation",
+                    "publisher": "Central Electricity Authority / National Power Portal",
+                    "reporting_date": "17-12-2026",
+                    "retrieved_at_utc": "2026-12-20T07:00:49.732920+00:00",
+                    "source_page": "https://npp.gov.in/publishedReports",
+                    "download_url": "https://npp.gov.in/public-reports/cea/daily/dgr/17-12-2026/dgr17-2026-12-17.xls",
+                    "local_file": "data\\raw\\npp_daily_fuel_generation_dgr17_17-12-2026.xls",
+                    "format": "xls",
+                    "file_size_bytes": 11264,
+                    "sha256": "3a75a34621e788e16eac292ebe98c419f30015c7577365e1983d35d14e3ef69b",
+                    "sheet_names": [
+                        "CategoryWiseFuelWiseGeneration."
+                    ],
+                    "sheet_row_counts": {
+                        "CategoryWiseFuelWiseGeneration.": 26
+                    }
+                }
+            },
+            "monthly_generation": {
+                "reporting_period": "2026-11",
+                "record_count": 1035,
+                "source": {
+                    "dataset_id": "monthly_actual_detail",
+                    "title": "Monthly Actual Detail",
+                    "publisher": "Central Electricity Authority / National Power Portal",
+                    "reporting_date": "NOV-2026",
+                    "retrieved_at_utc": "2026-12-18T19:52:00.625056+00:00",
+                    "source_page": "https://npp.gov.in/publishedReports",
+                    "download_url": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-16_2026-NOV.xls",
+                    "local_file": "data\\raw\\npp_monthly_actual_detail_NOV-2026.xls",
+                    "format": "xls",
+                    "file_size_bytes": 449536,
+                    "sha256": "fe0f8761ad22c983ff7a6ed500dfc9395f523fbd3dec7fbaced1d1917549318d",
+                    "sheet_names": [
+                        "OPM_MON_16"
+                    ],
+                    "sheet_row_counts": {
+                        "OPM_MON_16": 1165
+                    }
+                }
+            }
+        }
+    },
+    "database": {
+        "file": "data\\gridpulse.duckdb",
+        "tables": [
+            "cea_combined",
+            "npp_daily_stations",
+            "npp_daily_units",
+            "npp_daily_aggregates",
+            "npp_daily_fuel",
+            "npp_monthly_generation"
+        ],
+        "views": [
+            "cea_npp_monthly_overview"
+        ]
+    },
+    "data_disclaimer": "GridPulse India uses published CEA and NPP reports. The latest published reporting period is not equivalent to live grid telemetry."
+}

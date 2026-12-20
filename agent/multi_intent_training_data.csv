@@ -1,0 +1,121 @@
+﻿
+question,intents
+Which states have electricity shortages?,energy_shortage
+Show states with the highest energy deficit,energy_shortage
+How much electricity was not supplied?,energy_shortage
+Compare energy shortages across Indian states,energy_shortage
+Find regions with unmet electricity requirements,energy_shortage
+Which states have the highest peak demand?,peak_demand
+Compare peak power demand across states,peak_demand
+Show the maximum electricity demand,peak_demand
+Which state has the highest peak load?,peak_demand
+Find states with unmet peak demand,peak_demand
+Show electricity generation by fuel type,fuel_generation
+Compare coal hydro and thermal generation,fuel_generation
+How much power was generated from natural gas?,fuel_generation
+Show monthly generation by energy source,fuel_generation
+Compare fuel-wise electricity production,fuel_generation
+Which power stations generate the most electricity?,plant_generation
+Rank power plants by monthly generation,plant_generation
+Show the highest generating power stations,plant_generation
+Compare electricity production by power plants,plant_generation
+Find the top electricity generating stations,plant_generation
+Compare energy shortages and peak demand,energy_shortage|peak_demand
+Show states with electricity shortages and their peak demand,energy_shortage|peak_demand
+Find energy deficit and unmet peak demand,energy_shortage|peak_demand
+Compare power generation and energy shortages,fuel_generation|energy_shortage
+Show fuel generation and peak demand,fuel_generation|peak_demand
+Compare plant generation and fuel generation,plant_generation|fuel_generation
+Show top power stations and their fuel generation,plant_generation|fuel_generation
+Find peak demand and top generating power stations,peak_demand|plant_generation
+Compare energy shortages and fuel generation,energy_shortage|fuel_generation
+Show peak demand and energy deficit by state,peak_demand|energy_shortage
+Compare all India energy shortage and peak demand,energy_shortage|peak_demand
+Show power station generation and state shortages,plant_generation|energy_shortage
+Show peak demand and fuel wise generation,peak_demand|fuel_generation
+Compare plant output and unmet peak demand,plant_generation|peak_demand
+Find states with energy shortages and compare fuel generation,energy_shortage|fuel_generation
+Show top plants and compare their output with peak demand,plant_generation|peak_demand
+What is the difference between energy shortage and peak demand?,energy_shortage|peak_demand
+Give me a joke,unsupported
+Tell me a story,unsupported
+What is the capital of France?,unsupported
+Explain photosynthesis,unsupported
+
+Which regions experienced the largest electricity shortages?,energy_shortage
+List states ranked by energy shortage percentage,energy_shortage
+Find electricity supply deficits in October,energy_shortage
+Show energy requirement versus actual supply,energy_shortage
+Compare monthly electricity demand and supply gaps,energy_shortage
+Rank states by maximum power demand,peak_demand
+Show peak met and peak unmet electricity demand,peak_demand
+Which regions have the largest peak load?,peak_demand
+Compare state-wise peak demand figures,peak_demand
+Show maximum electricity load by state,peak_demand
+Compare thermal and hydro electricity production,fuel_generation
+Show monthly electricity generation from coal,fuel_generation
+Rank energy sources by electricity generation,fuel_generation
+Analyse hydro generation across India,fuel_generation
+Compare natural gas and thermal generation,fuel_generation
+Rank generating stations by actual output,plant_generation
+Show monthly output of major power stations,plant_generation
+Compare generation performance of power stations,plant_generation
+Find stations with the highest electricity output,plant_generation
+Analyse plant-wise monthly generation,plant_generation
+Compare peak demand with energy shortages,energy_shortage|peak_demand
+Show energy supplied and peak demand by state,energy_shortage|peak_demand
+Compare hydro generation with electricity shortages,fuel_generation|energy_shortage
+Analyse fuel generation and unmet peak demand,fuel_generation|peak_demand
+Compare power station output with state energy deficits,plant_generation|energy_shortage
+Show generating stations and their peak demand,plant_generation|peak_demand
+Compare power station generation by fuel type,plant_generation|fuel_generation
+Analyse energy shortages peak demand and fuel generation,energy_shortage|peak_demand|fuel_generation
+Compare plant generation energy shortages and peak demand,plant_generation|energy_shortage|peak_demand
+Show fuel generation plant output and energy shortages,fuel_generation|plant_generation|energy_shortage
+Can you write a poem?,unsupported
+Who won the football match?,unsupported
+Explain how photosynthesis works,unsupported
+What is the weather tomorrow?,unsupported
+Tell me a funny joke,unsupported
+Help me write a birthday message,unsupported
+What is machine learning?,unsupported
+Calculate the square root of 144,unsupported
+Who is the prime minister of Japan?,unsupported
+Recommend a movie to watch,unsupported
+
+Which individual power stations produced the most electricity?,plant_generation
+Rank electricity generating units by monthly output,plant_generation
+Find the highest producing generating stations in India,plant_generation
+Compare the electricity output of individual plants,plant_generation
+Show monthly electricity production for each power station,plant_generation
+Which generating units have the highest actual output?,plant_generation
+Analyse power station wise electricity production,plant_generation
+How much electricity was generated using coal?,fuel_generation
+Compare electricity production from different fuel sources,fuel_generation
+Show the contribution of hydro natural gas and coal,fuel_generation
+Which fuel category produced the most electricity?,fuel_generation
+Analyse thermal power generation across India,fuel_generation
+Compare monthly output from coal and natural gas,fuel_generation
+Find electricity generation totals for each energy source,fuel_generation
+Compare individual power station output and fuel wise generation,plant_generation|fuel_generation
+Analyse power plant production alongside hydro and thermal generation,plant_generation|fuel_generation
+Show top generating stations and compare coal and gas generation,plant_generation|fuel_generation
+Compare plant wise output with generation from different fuel sources,plant_generation|fuel_generation
+
+Which regions are unable to meet their electricity requirements,energy_shortage
+Where does electricity supply fall below the required level,energy_shortage
+Show the unmet electricity requirement for different states,energy_shortage
+Which state experienced the greatest maximum electrical load,peak_demand
+Measure the highest load that the electricity grid had to serve,peak_demand
+Show the difference between peak load and peak load actually served,peak_demand
+Review state electricity deficits alongside maximum grid load,energy_shortage|peak_demand
+Compare unmet electricity requirements with maximum state demand,energy_shortage|peak_demand
+Analyse electricity supply gaps and maximum grid loading together,energy_shortage|peak_demand
+Which regions experienced the greatest electricity supply deficit,energy_shortage
+Locate states where electricity provided was below the required amount,energy_shortage
+Rank areas by unmet electricity demand,energy_shortage
+Show the gap between electricity requirement and supply by state,energy_shortage
+Which states had the largest unserved peak load,peak_demand
+Compare maximum grid load with the amount of power actually met,peak_demand
+Find the peak requirement that could not be served,peak_demand
+Rank states by their unmet maximum demand,peak_demand

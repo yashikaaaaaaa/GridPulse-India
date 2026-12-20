@@ -1,0 +1,88 @@
+{
+    "experiment": "Monthly Power Generation Estimation",
+    "reporting_period": "NOV-2026",
+    "target": "monthly_actual_generation_gwh",
+    "features": [
+        "monitored_capacity_mw",
+        "annual_target_generation_gwh",
+        "monthly_program_generation_gwh",
+        "monthly_previous_year_generation_gwh",
+        "region",
+        "state",
+        "sector"
+    ],
+    "total_records": 527,
+    "training_records": 421,
+    "testing_records": 106,
+    "split": "80% training / 20% testing",
+    "random_state": 42,
+    "metrics": [
+        {
+            "model": "Baseline - Mean Prediction",
+            "MAE": 256.057,
+            "RMSE": 360.4949,
+            "R2": -0.0001
+        },
+        {
+            "model": "Linear Regression",
+            "MAE": 50.3726,
+            "RMSE": 77.7341,
+            "R2": 0.9535
+        },
+        {
+            "model": "Random Forest",
+            "MAE": 42.0205,
+            "RMSE": 70.305,
+            "R2": 0.962
+        }
+    ],
+    "best_model_by_rmse": "Random Forest",
+    "top_random_forest_features": [
+        {
+            "feature": "numeric__annual_target_generation_gwh",
+            "importance": 0.80858
+        },
+        {
+            "feature": "numeric__monthly_program_generation_gwh",
+            "importance": 0.138634
+        },
+        {
+            "feature": "numeric__monthly_previous_year_generation_gwh",
+            "importance": 0.024076
+        },
+        {
+            "feature": "numeric__monitored_capacity_mw",
+            "importance": 0.017691
+        },
+        {
+            "feature": "categorical__state_Madhya Pradesh",
+            "importance": 0.003529
+        },
+        {
+            "feature": "categorical__region_Western Region",
+            "importance": 0.001642
+        },
+        {
+            "feature": "categorical__region_Southern Region",
+            "importance": 0.000953
+        },
+        {
+            "feature": "categorical__sector_Central Sector",
+            "importance": 0.000882
+        },
+        {
+            "feature": "categorical__sector_Private Sector",
+            "importance": 0.000647
+        },
+        {
+            "feature": "categorical__state_Tamil Nadu",
+            "importance": 0.000595
+        }
+    ],
+    "limitations": [
+        "Cross-sectional estimation, not future forecasting.",
+        "All records belong to one reporting month.",
+        "Random split results are not temporal validation.",
+        "Plant candidate labels are provisional source classifications."
+    ]
+}

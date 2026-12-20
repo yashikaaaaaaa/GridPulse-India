@@ -1,0 +1,33 @@
+@'
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Editor files
+.vscode/
+.idea/
+
+# Temporary files
+*.zip
+*.log
+*.duckdb.wal
+.DS_Store
+'@ | Set-Content .gitignore
+# Not required for Streamlit deployment
+speech-service/
+recovered_frontend/
+
+# Local secrets
+.streamlit/secrets.toml

@@ -1,0 +1,38 @@
+[
+    {
+        "dataset_id": "cea_power_supply_energy",
+        "title": "Power Supply Position - Energy",
+        "publisher": "Central Electricity Authority, India",
+        "reporting_month": "2026-10",
+        "retrieved_at_utc": "2026-12-18T16:47:02.267440+00:00",
+        "source_page": "https://cea.nic.in/reports/dashboardView?headingId=107&lang=en&subHeadingId=1003&subSubHeadingId=10010&title=Power+Supply+Position+-+Energy",
+        "download_url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/2ff0ba45-4b01-4efb-b874-5479a9e4b6c5",
+        "local_file": "data\\raw\\cea_power_supply_energy_2026-10.pdf",
+        "format": "PDF",
+        "file_size_bytes": 160030,
+        "sha256": "bc31508cfcdcc5eaf796119a2612aa3d2926c78ad91392d8c66ca7e101b9a375",
+        "extraction": {
+            "page_count": 1,
+            "table_count": 1,
+            "extracted_file": "data\\processed\\cea_energy_2026-10_extracted.json"
+        }
+    },
+    {
+        "dataset_id": "cea_power_supply_peak",
+        "title": "Power Supply Position - Peak",
+        "publisher": "Central Electricity Authority, India",
+        "reporting_month": "2026-10",
+        "retrieved_at_utc": "2026-12-18T16:47:04.045000+00:00",
+        "source_page": "https://cea.nic.in/reports/dashboardView?headingId=107&lang=en&subHeadingId=1003&subSubHeadingId=10011&title=Power+Supply+Position+-+Peak",
+        "download_url": "https://cea.nic.in/api/dashboardReports/download-pdf/en/11b33b78-3b42-44e5-8583-88a6d7414fbf",
+        "local_file": "data\\raw\\cea_power_supply_peak_2026-10.pdf",
+        "format": "PDF",
+        "file_size_bytes": 152711,
+        "sha256": "3443e63abb538a7d8d707be1cb762fc3b97db5752965d034957bf55e2ac2bd3b",
+        "extraction": {
+            "page_count": 1,
+            "table_count": 1,
+            "extracted_file": "data\\processed\\cea_peak_2026-10_extracted.json"
+        }
+    }
+]

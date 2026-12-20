@@ -1,0 +1,101 @@
+question,intent
+Which states have electricity shortages?,energy_shortage
+Show states with the highest energy deficit,energy_shortage
+How much electricity was not supplied?,energy_shortage
+Where is power supply insufficient?,energy_shortage
+Compare energy requirement and supply,energy_shortage
+Which regions face electricity deficits?,energy_shortage
+Show monthly energy shortage percentages,energy_shortage
+Find states with unmet electricity demand,energy_shortage
+Where is the electricity supply gap highest?,energy_shortage
+Analyse power shortages across India,energy_shortage
+Which states have the highest peak demand?,peak_demand
+Show maximum electricity demand by state,peak_demand
+Compare peak power demand across India,peak_demand
+Which state has the highest power load?,peak_demand
+Show peak demand met and unmet,peak_demand
+Find states with peak demand shortages,peak_demand
+What is the maximum electricity load?,peak_demand
+Rank states by peak power requirement,peak_demand
+Analyse monthly peak demand,peak_demand
+Show electricity demand in megawatts,peak_demand
+Show electricity generation by fuel type,fuel_generation
+How much thermal power was generated?,fuel_generation
+Compare coal and hydro generation,fuel_generation
+Show natural gas electricity production,fuel_generation
+Which fuel contributes most to generation?,fuel_generation
+Analyse generation by energy source,fuel_generation
+Compare thermal and hydro output,fuel_generation
+Show monthly fuel-wise generation,fuel_generation
+How much electricity came from natural gas?,fuel_generation
+Rank fuel categories by generation,fuel_generation
+Which power plants generate the most electricity?,plant_generation
+Show the top generating power stations,plant_generation
+Compare electricity production by plant,plant_generation
+Find the highest producing power station,plant_generation
+Show monthly power plant generation,plant_generation
+Which stations have the highest output?,plant_generation
+Rank power plants by actual generation,plant_generation
+Show generation of individual stations,plant_generation
+Analyse power station performance,plant_generation
+Find the largest electricity generating plants,plant_generation
+Tell me a joke,unsupported
+What is the capital of India?,unsupported
+Explain photosynthesis,unsupported
+Who won the cricket match?,unsupported
+Show me a recipe for pasta,unsupported
+What is machine learning?,unsupported
+Tell me about space exploration,unsupported
+How do I learn Python?,unsupported
+What is the population of India?,unsupported
+Write a birthday message,unsupported
+Identify states where electricity demand exceeds supply,energy_shortage
+Which state has the largest gap between energy required and supplied,energy_shortage
+Find the percentage of unmet electricity requirement,energy_shortage
+Show the electricity deficit for each state,energy_shortage
+How much power demand remained unserved,energy_shortage
+List regions experiencing energy supply problems,energy_shortage
+Calculate the gap between power requirement and availability,energy_shortage
+Which states have the worst electricity supply position,energy_shortage
+Find monthly unmet energy demand across states,energy_shortage
+Report electricity shortage in million units,energy_shortage
+How much power was produced from hydroelectric sources,fuel_generation
+Show the generation mix of different fuels,fuel_generation
+Compare electricity output from coal and gas,fuel_generation
+Which energy source produced the most power,fuel_generation
+Find monthly electricity production by source,fuel_generation
+Show nuclear and thermal generation figures,fuel_generation
+How much power was generated using different fuels,fuel_generation
+Analyse the contribution of hydro to total generation,fuel_generation
+Rank energy sources based on monthly output,fuel_generation
+Display fuel category generation statistics,fuel_generation
+What was the highest load recorded by each state,peak_demand
+Show the peak electricity requirement in megawatts,peak_demand
+Which state experienced the greatest maximum load,peak_demand
+Find the difference between peak demand and peak supply,peak_demand
+Rank states according to their maximum power demand,peak_demand
+How much peak electricity demand was actually met,peak_demand
+Compare state wise maximum electricity loads,peak_demand
+Which regions have the largest peak power requirement,peak_demand
+Show the peak load shortage for Indian states,peak_demand
+Analyse the maximum demand across different regions,peak_demand
+Show the actual monthly output of generating stations,plant_generation
+Which individual station produced the most power,plant_generation
+Find the generation ranking of electricity stations,plant_generation
+Compare monthly output of different power plants,plant_generation
+How much electricity did each generating station produce,plant_generation
+List stations with the highest monthly production,plant_generation
+Show the capacity and generation of power stations,plant_generation
+Which generating units have the largest electricity output,plant_generation
+Find the actual generation of individual plants,plant_generation
+Analyse station level electricity production,plant_generation
+Can you explain artificial intelligence,unsupported
+What are the best laptops for programming,unsupported
+Give me a workout routine,unsupported
+Who is the prime minister of India,unsupported
+Explain how a neural network works,unsupported
+Write a poem about friendship,unsupported
+How do I prepare for my examination,unsupported
+Tell me a fun fact about animals,unsupported
+What is the distance between Earth and Moon,unsupported
+Help me write a job application,unsupported

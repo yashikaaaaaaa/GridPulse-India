@@ -1,0 +1,64 @@
+{
+    "project": "GridPulse India",
+    "dataset": "power_generation_jan_2024.xlsx",
+    "publisher": "Government electricity data / OGD source",
+    "reporting_period": "January 2024; cumulative April 2023 to January 2024 figures",
+    "original_record_count": 1038,
+    "processed_record_count": 1038,
+    "original_column_count": 24,
+    "classification_counts": {
+        "possible_plant_or_entity": 526,
+        "grouped_detail": 391,
+        "aggregate_total": 121
+    },
+    "missing_values": {
+        "State": 1,
+        "Stations": 526,
+        "Monitored Capacity (MW) - Col (1)": 15,
+        "Plant Load Factor (%) - January` 2024 - Program - Col (13)": 607,
+        "Plant Load Factor (%) - January` 2024 - Actual - Col (14)": 607,
+        "Plant Load Factor (%) - January` 2024 - Actual Same Month 2022-23 - Col (15)": 607,
+        "Plant Load Factor (%) - April` 2023 to January` 2024 - Program - Col (16)": 607,
+        "Plant Load Factor (%) - April` 2023 to January` 2024 - Actual - Col (17)": 606,
+        "Plant Load Factor (%) - April` 2023 to January` 2024 - Actual Same Month 2022-23 - Col (18)": 607
+    },
+    "duplicate_full_rows": 0,
+    "numeric_measure_columns": [
+        "Monitored Capacity (MW) - Col (1)",
+        "January` 2024 - Program - Col (3)",
+        "January` 2024 - Actual - Col (4)",
+        "January` 2024 - Actual Same Month 2022-23 - Col (5)",
+        "April` 2023 to January` 2024 - Program - Col (8)",
+        "April` 2023 to January` 2024 - Actual - Col (9)",
+        "April` 2023 to January` 2024 - Actual Same Month 2022-23 - Col (10)"
+    ],
+    "invalid_numeric_values": {
+        "Monitored Capacity (MW) - Col (1)": 0,
+        "January` 2024 - Program - Col (3)": 0,
+        "January` 2024 - Actual - Col (4)": 0,
+        "January` 2024 - Actual Same Month 2022-23 - Col (5)": 0,
+        "April` 2023 to January` 2024 - Program - Col (8)": 0,
+        "April` 2023 to January` 2024 - Actual - Col (9)": 0,
+        "April` 2023 to January` 2024 - Actual Same Month 2022-23 - Col (10)": 0
+    },
+    "processing_actions": [
+        "Created a separate processed copy.",
+        "Added a preliminary record_type column.",
+        "Converted selected measurement columns to numeric.",
+        "Preserved aggregate records.",
+        "Preserved missing values.",
+        "Did not delete original records."
+    ],
+    "classification_definitions": {
+        "aggregate_total": "Category is exactly Total.",
+        "possible_plant_or_entity": "Stations is blank and Category is not Total. Requires further verification.",
+        "grouped_detail": "Stations contains a value and Category is not Total."
+    },
+    "limitations": [
+        "January 2024 is a single monthly snapshot.",
+        "Cumulative figures are not independent monthly observations.",
+        "Plant candidate classifications are preliminary.",
+        "This dataset alone is insufficient for a reliable electricity demand forecasting model.",
+        "Aggregate and detail records must be handled separately to prevent double-counting."
+    ]
+}

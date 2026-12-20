@@ -1,0 +1,129 @@
+{
+    "dataset": "Power Supply Position - Energy",
+    "reporting_month": "2026-10",
+    "publisher": "Central Electricity Authority",
+    "source_pdf": "cea_power_supply_energy_2026-10.pdf",
+    "extracted_at_utc": "2026-12-18T16:47:02.230516+00:00",
+    "page_count": 1,
+    "table_count": 1,
+    "pages": [
+        {
+            "page_number": 1,
+            "text": "CEA-GO-12-11/1/2018-GM Division-Part(1) I/71684/2026\nऊर्ाि विद्यतु आपर्ूत ि स्थिर्त ररपोटि (सशं ोधित) /Energy Power Supply Position Report (Revised)\nआकँ ड़ े मिमियन यनूनट नटे / Figures in MU net\nअक्टूबर,2026/ October,2026 अप्रलै ,2026 - अक्टूबर,2026/ April,2026 to October,2026\nराज्य/State\nऊर्ाा आिश्यकता ऊर्ाा उपिब्िता ऊर्ाा पनूत ाि े किी ऊर्ाा आिश्यकता ऊर्ाा उपिब्िता ऊर्ाा पनूत ाि े किी\nप्रणाली / System Energy Requirement Energy Supplied Energy not Supplied Energy Requirement Energy Supplied Energy not Supplied\nक्षेत्र / Region ( MU ) ( MU ) ( MU ) ( % ) ( MU ) ( MU ) ( MU ) ( % )\nचडं ीगढ़/ Chandigarh 140 140 0 0.0 1,337 1,337 0 0.0\nदिल्िी / Delhi 3,230 3,229 1 0.0 27,978 27,973 5 0.0\nहररयाणा / Haryana 6,167 6,167 0 0.0 51,893 51,661 231 0.4\nदहिाचि प्रिेश / Himachal Pradesh 1,137 1,117 20 1.8 7,653 7,612 41 0.5\nयू.टी ऑफ़ र्म्ि ू कश्िीर और िद्िाख /\n1,510 1,492 18 1.2 10,943 10,868 74 0.7\nUT of J&K and Ladakh\nपर्ं ाब / Punjab 6,404 6,373 31 0.5 58,234 57,872 362 0.6\nरार्स्थान / Rajasthan 10,107 10,107 0 0.0 68,866 68,866 0 0.0\nउत्तर प्रिेश / Uttar Pradesh 13,324 13,324 0 0.0 1,14,466 1,14,457 10 0.0\nउत्तराखडं / Uttarakhand 1,306 1,294 12 0.9 10,538 10,449 89 0.8\nउत्तरी क्षेत्र / Northern Region (##) 43,539 43,458 81 0.2 3,53,188 3,52,375 813 0.2\nछत्तीसगढ़ / Chhattisgarh 4,233 4,145 88 2.1 27,924 27,741 183 0.7\nगर्ु रात / Gujarat 16,475 16,422 53 0.3 1,05,937 1,05,817 120 0.1\nिध्य प्रिेश / Madhya Pradesh 10,153 10,153 0 0.0 61,621 61,584 37 0.1\nिहाराष्ट्र / Maharashtra 20,272 20,245 27 0.1 1,29,385 1,29,123 262 0.2\nिािरा और नगर हििे ी और ििन और िीि /\n968 968 0 0.0 6,475 6,475 0 0.0\nDadra & Nagar Haveli and Daman & Diu\nगोिा / Goa 517 517 0 0.0 3,499 3,497 2 0.1\nपस्चिमी क्षेत्र / Western Region (##) 54,036 53,868 168 0.3 3,44,291 3,43,686 604 0.2\nआन्ध्र प्रिेश / Andhra Pradesh 7,897 7,889 8 0.1 56,287 56,244 43 0.1\nतिे गं ाना / Telangana 9,708 9,675 33 0.3 58,693 58,645 47 0.1\nकनााटक / Karnataka 9,459 9,448 11 0.1 64,531 64,455 76 0.1\nकेरिि / Keralam 2,888 2,884 4 0.1 20,017 19,927 90 0.4\nतमिि नाडू / Tamil Nadu 11,534 11,521 13 0.1 87,706 87,674 32 0.0\nपडुुचरेी / Puducherry 311 310 1 0.3 2,310 2,308 2 0.1\nिक्ष-द्िीप / Lakshadweep (#) 6 6 0 0.0 44 44 0 0.0\nदक्षक्षणी क्षेत्र / Southern Region (##) 41,801 41,732 69 0.2 2,89,572 2,89,282 291 0.1\nबबहार / Bihar 4,507 4,496 11 0.2 35,117 35,100 18 0.1\nिािोिर घाटी ननगि / DVC 2,082 2,079 3 0.1 14,873 14,868 5 0.0\nझारखण्ड / Jharkhand 1,442 1,441 1 0.1 10,449 10,446 3 0.0\nओडडशा/ Odisha 4,280 4,276 4 0.1 29,594 29,585 9 0.0\nपश्श्चि बगं ाि / West Bengal 6,868 6,859 9 0.1 50,059 49,979 80 0.2\nमसश्ककि / Sikkim 31 31 0 0.0 275 275 0 0.0\nअडं िान-ननकोबार/ Andaman- Nicobar (#) 39 39 0 0.0 269 266 3 1.1\nपिू ी क्षेत्र/ Eastern Region (##) 19,219 19,190 29 0.2 1,40,416 1,40,301 115 0.1\nअरुणाचि प्रिेश / Arunachal Pradesh 98 98 0 0.0 725 725 0 0.0\nअसि / Assam 1,200 1,196 4 0.3 9,239 9,224 15 0.2\nिणणपरु / Manipur 111 109 2 1.8 753 745 8 1.0\nिघे ािय / Meghalaya 167 167 0 0.0 1,252 1,252 0 0.0\nमिज़ोरि / Mizoram 70 70 0 0.0 456 456 0 0.0\nनागािडैं / Nagaland 95 95 0 0.0 666 666 0 0.0\nबिपरुा / Tripura (*) 196 196 0 0.0 1,258 1,258 0 0.0\nउत्तर-पिू ी क्षेत्र / North-Eastern Region (##) 1,937 1,931 6 0.3 14,354 14,330 24 0.2\nसम्पणू ि भारत / All India 1,60,532 1,60,179 353 0.2 11,41,821 11,39,974 1,847 0.2\n(#) Lakshadweep and Andaman & Nicobar Islands are stand- alone systems, power supply position of these, does not form part of regional requirement and energy supplied.\n(*) Excludes energy exported to Bangladesh.\nNote:\n1. Power Supply Position Report has been compiled based on the data furnished by StateUtilities/ Electricity Departments. The MU figures has been rounded\noff to nearest unit place.\n2. (##) The Regional figures include data of other miscellaneous entities drawing power directly from ISTS.\n3. Energy Supplied has been matched with Energy Requirement where Energy Requirement is less than Energy Supplied.",
+            "tables": [
+                [
+                    [
+                        "ऊर्ाि विद्यतु आपर्ूत ि स्थिर्त ररपोटि (सशं ोधित) /Energy Power Supply Position Report (Revised)\nआकँ ड़ े मिमियन यनूनट नटे / Figures in MU net",
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ],
+                    [
+                        "राज्य/State\nप्रणाली / System\nक्षेत्र / Region",
+                        "अक्टूबर,2026/ October,2026",
+                        null,
+                        null,
+                        null,
+                        "अप्रलै ,2026 - अक्टूबर,2026/ April,2026 to October,2026",
+                        null,
+                        null,
+                        null
+                    ],
+                    [
+                        null,
+                        "ऊर्ाा आिश्यकता\nEnergy Requirement\n( MU )",
+                        "ऊर्ाा उपिब्िता\nEnergy Supplied\n( MU )",
+                        "ऊर्ाा पनूत ाि े किी\nEnergy not Supplied\n( MU ) ( % )",
+                        null,
+                        "ऊर्ाा आिश्यकता\nEnergy Requirement\n( MU )",
+                        "ऊर्ाा उपिब्िता\nEnergy Supplied\n( MU )",
+                        "ऊर्ाा पनूत ाि े किी\nEnergy not Supplied\n( MU ) ( % )",
+                        null
+                    ],
+                    [
+                        "चडं ीगढ़/ Chandigarh\nदिल्िी / Delhi\nहररयाणा / Haryana\nदहिाचि प्रिेश / Himachal Pradesh\nयू.टी ऑफ़ र्म्ि ू कश्िीर और िद्िाख /\nUT of J&K and Ladakh\nपर्ं ाब / Punjab\nरार्स्थान / Rajasthan\nउत्तर प्रिेश / Uttar Pradesh\nउत्तराखडं / Uttarakhand\nउत्तरी क्षेत्र / Northern Region (##)",
+                        "140\n3,230\n6,167\n1,137\n1,510\n6,404\n10,107\n13,324\n1,306\n43,539",
+                        "140\n3,229\n6,167\n1,117\n1,492\n6,373\n10,107\n13,324\n1,294\n43,458",
+                        "0\n1\n0\n20\n18\n31\n0\n0\n12\n81",
+                        "0.0\n0.0\n0.0\n1.8\n1.2\n0.5\n0.0\n0.0\n0.9\n0.2",
+                        "1,337\n27,978\n51,893\n7,653\n10,943\n58,234\n68,866\n1,14,466\n10,538\n3,53,188",
+                        "1,337\n27,973\n51,661\n7,612\n10,868\n57,872\n68,866\n1,14,457\n10,449\n3,52,375",
+                        "0\n5\n231\n41\n74\n362\n0\n10\n89\n813",
+                        "0.0\n0.0\n0.4\n0.5\n0.7\n0.6\n0.0\n0.0\n0.8\n0.2"
+                    ],
+                    [
+                        "छत्तीसगढ़ / Chhattisgarh\nगर्ु रात / Gujarat\nिध्य प्रिेश / Madhya Pradesh\nिहाराष्ट्र / Maharashtra\nिािरा और नगर हििे ी और ििन और िीि /\nDadra & Nagar Haveli and Daman & Diu\nगोिा / Goa\nपस्चिमी क्षेत्र / Western Region (##)",
+                        "4,233\n16,475\n10,153\n20,272\n968\n517\n54,036",
+                        "4,145\n16,422\n10,153\n20,245\n968\n517\n53,868",
+                        "88\n53\n0\n27\n0\n0\n168",
+                        "2.1\n0.3\n0.0\n0.1\n0.0\n0.0\n0.3",
+                        "27,924\n1,05,937\n61,621\n1,29,385\n6,475\n3,499\n3,44,291",
+                        "27,741\n1,05,817\n61,584\n1,29,123\n6,475\n3,497\n3,43,686",
+                        "183\n120\n37\n262\n0\n2\n604",
+                        "0.7\n0.1\n0.1\n0.2\n0.0\n0.1\n0.2"
+                    ],
+                    [
+                        "आन्ध्र प्रिेश / Andhra Pradesh\nतिे गं ाना / Telangana\nकनााटक / Karnataka\nकेरिि / Keralam\nतमिि नाडू / Tamil Nadu\nपडुुचरेी / Puducherry\nिक्ष-द्िीप / Lakshadweep (#)\nदक्षक्षणी क्षेत्र / Southern Region (##)",
+                        "7,897\n9,708\n9,459\n2,888\n11,534\n311\n6\n41,801",
+                        "7,889\n9,675\n9,448\n2,884\n11,521\n310\n6\n41,732",
+                        "8\n33\n11\n4\n13\n1\n0\n69",
+                        "0.1\n0.3\n0.1\n0.1\n0.1\n0.3\n0.0\n0.2",
+                        "56,287\n58,693\n64,531\n20,017\n87,706\n2,310\n44\n2,89,572",
+                        "56,244\n58,645\n64,455\n19,927\n87,674\n2,308\n44\n2,89,282",
+                        "43\n47\n76\n90\n32\n2\n0\n291",
+                        "0.1\n0.1\n0.1\n0.4\n0.0\n0.1\n0.0\n0.1"
+                    ],
+                    [
+                        "बबहार / Bihar\nिािोिर घाटी ननगि / DVC\nझारखण्ड / Jharkhand\nओडडशा/ Odisha\nपश्श्चि बगं ाि / West Bengal\nमसश्ककि / Sikkim\nअडं िान-ननकोबार/ Andaman- Nicobar (#)\nपिू ी क्षेत्र/ Eastern Region (##)",
+                        "4,507\n2,082\n1,442\n4,280\n6,868\n31\n39\n19,219",
+                        "4,496\n2,079\n1,441\n4,276\n6,859\n31\n39\n19,190",
+                        "11\n3\n1\n4\n9\n0\n0\n29",
+                        "0.2\n0.1\n0.1\n0.1\n0.1\n0.0\n0.0\n0.2",
+                        "35,117\n14,873\n10,449\n29,594\n50,059\n275\n269\n1,40,416",
+                        "35,100\n14,868\n10,446\n29,585\n49,979\n275\n266\n1,40,301",
+                        "18\n5\n3\n9\n80\n0\n3\n115",
+                        "0.1\n0.0\n0.0\n0.0\n0.2\n0.0\n1.1\n0.1"
+                    ],
+                    [
+                        "अरुणाचि प्रिेश / Arunachal Pradesh\nअसि / Assam\nिणणपरु / Manipur\nिघे ािय / Meghalaya\nमिज़ोरि / Mizoram\nनागािडैं / Nagaland\nबिपरुा / Tripura (*)\nउत्तर-पिू ी क्षेत्र / North-Eastern Region (##)",
+                        "98\n1,200\n111\n167\n70\n95\n196\n1,937",
+                        "98\n1,196\n109\n167\n70\n95\n196\n1,931",
+                        "0\n4\n2\n0\n0\n0\n0\n6",
+                        "0.0\n0.3\n1.8\n0.0\n0.0\n0.0\n0.0\n0.3",
+                        "725\n9,239\n753\n1,252\n456\n666\n1,258\n14,354",
+                        "725\n9,224\n745\n1,252\n456\n666\n1,258\n14,330",
+                        "0\n15\n8\n0\n0\n0\n0\n24",
+                        "0.0\n0.2\n1.0\n0.0\n0.0\n0.0\n0.0\n0.2"
+                    ],
+                    [
+                        "सम्पणू ि भारत / All India",
+                        "1,60,532",
+                        "1,60,179",
+                        "353",
+                        "0.2",
+                        "11,41,821",
+                        "11,39,974",
+                        "1,847",
+                        "0.2"
+                    ],
+                    [
+                        "(#) Lakshadweep and Andaman & Nicobar Islands are stand- alone systems, power supply position of these, does not form part of regional requirement and energy supplied.\n(*) Excludes energy exported to Bangladesh.\nNote:\n1. Power Supply Position Report has been compiled based on the data furnished by StateUtilities/ Electricity Departments. The MU figures has been rounded\noff to nearest unit place.\n2. (##) The Regional figures include data of other miscellaneous entities drawing power directly from ISTS.\n3. Energy Supplied has been matched with Energy Requirement where Energy Requirement is less than Energy Supplied.",
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                    ]
+                ]
+            ]
+        }
+    ]
+}

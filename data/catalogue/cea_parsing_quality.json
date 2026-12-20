@@ -1,0 +1,57 @@
+{
+    "project": "GridPulse India",
+    "source": "Central Electricity Authority",
+    "reporting_month": "2026-10",
+    "processed_at_utc": "2026-12-20T14:29:34.881516+00:00",
+    "processing_status": "passed",
+    "reports": {
+        "energy": {
+            "report_type": "energy",
+            "input_file": "data\\processed\\cea_energy_2026-10_extracted.json",
+            "reporting_month": "2026-10",
+            "unit": "MU",
+            "record_count": 42,
+            "duplicate_geography_records": 0,
+            "ignored_header_rows": 2,
+            "rejected_candidate_files": [],
+            "unparsed_table_rows": [],
+            "output_file": "data/processed/cea_energy_2026-10.csv"
+        },
+        "peak": {
+            "report_type": "peak",
+            "input_file": "data\\processed\\cea_peak_2026-10_extracted.json",
+            "reporting_month": "2026-10",
+            "unit": "MW",
+            "record_count": 42,
+            "duplicate_geography_records": 0,
+            "ignored_header_rows": 2,
+            "rejected_candidate_files": [],
+            "unparsed_table_rows": [],
+            "output_file": "data/processed/cea_peak_2026-10.csv"
+        }
+    },
+    "combined_record_count": 42,
+    "combined_file": "data\\processed\\cea_combined_2026-10.csv",
+    "geography_type_counts": {
+        "state_or_ut": 34,
+        "region_total": 5,
+        "national_total": 1,
+        "utility_or_entity": 1,
+        "combined_ut_group": 1
+    },
+    "merge_status_counts": {
+        "both": 42
+    },
+    "important_notes": [
+        "CEA files are published reports, not live grid telemetry.",
+        "Energy measurements are in MU.",
+        "Peak measurements are in MW.",
+        "Monthly and cumulative values are separate.",
+        "National and regional totals are preserved.",
+        "DVC is classified as a utility/entity.",
+        "Jammu and Kashmir and Ladakh are retained as a combined group.",
+        "State and regional totals must not be added together.",
+        "Unaligned rows are flagged for review.",
+        "A single reporting month is not a historical time series."
+    ]
+}

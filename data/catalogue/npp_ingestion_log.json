@@ -1,0 +1,78 @@
+[
+    {
+        "dataset_id": "daily_generation_detail",
+        "title": "Daily Generation Detail",
+        "publisher": "Central Electricity Authority / National Power Portal",
+        "reporting_date": "17-12-2026",
+        "retrieved_at_utc": "2026-12-18T19:51:59.226453+00:00",
+        "source_page": "https://npp.gov.in/publishedReports",
+        "download_url": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act//2026/NOV/18_col_act-1_2026-NOV.xls",
+        "local_file": "data\\raw\\npp_daily_generation_detail_17-12-2026.xls",
+        "format": "xls",
+        "file_size_bytes": 10752,
+        "sha256": "735918eeb07960ec04bb41ba61a1446b91d0f972e30992509e1f48c6dbf03a95",
+        "sheet_names": [
+            "summary-All_India_mgr_01"
+        ],
+        "sheet_row_counts": {
+            "summary-All_India_mgr_01": 18
+        }
+    },
+    {
+        "dataset_id": "monthly_actual_detail",
+        "title": "Monthly Actual Detail",
+        "publisher": "Central Electricity Authority / National Power Portal",
+        "reporting_date": "NOV-2026",
+        "retrieved_at_utc": "2026-12-18T19:52:00.625056+00:00",
+        "source_page": "https://npp.gov.in/publishedReports",
+        "download_url": "https://npp.gov.in/public-reports/cea/monthly/generation/18_col_act/2026/NOV/18_col_act-16_2026-NOV.xls",
+        "local_file": "data\\raw\\npp_monthly_actual_detail_NOV-2026.xls",
+        "format": "xls",
+        "file_size_bytes": 449536,
+        "sha256": "fe0f8761ad22c983ff7a6ed500dfc9395f523fbd3dec7fbaced1d1917549318d",
+        "sheet_names": [
+            "OPM_MON_16"
+        ],
+        "sheet_row_counts": {
+            "OPM_MON_16": 1165
+        }
+    },
+    {
+        "dataset_id": "daily_generation_detail",
+        "title": "Daily Generation Detail",
+        "publisher": "Central Electricity Authority / National Power Portal",
+        "reporting_date": "17-12-2026",
+        "retrieved_at_utc": "2026-12-20T06:58:38.836307+00:00",
+        "source_page": "https://npp.gov.in/publishedReports",
+        "download_url": "https://npp.gov.in/public-reports/cea/daily/dgr/17-12-2026/dgr2-2026-12-17.xls",
+        "local_file": "data\\raw\\npp_daily_generation_detail_dgr2_17-12-2026.xls",
+        "format": "xls",
+        "file_size_bytes": 384000,
+        "sha256": "7f8167125d10a8b503ac9805454a3df91aa294915f884ae47032599ff39ccfc3",
+        "sheet_names": [
+            "OPM1_2"
+        ],
+        "sheet_row_counts": {
+            "OPM1_2": 1504
+        }
+    },
+    {
+        "dataset_id": "daily_fuel_generation",
+        "title": "Daily Fuel Generation",
+        "publisher": "Central Electricity Authority / National Power Portal",
+        "reporting_date": "17-12-2026",
+        "retrieved_at_utc": "2026-12-20T07:00:49.732920+00:00",
+        "source_page": "https://npp.gov.in/publishedReports",
+        "download_url": "https://npp.gov.in/public-reports/cea/daily/dgr/17-12-2026/dgr17-2026-12-17.xls",
+        "local_file": "data\\raw\\npp_daily_fuel_generation_dgr17_17-12-2026.xls",
+        "format": "xls",
+        "file_size_bytes": 11264,
+        "sha256": "3a75a34621e788e16eac292ebe98c419f30015c7577365e1983d35d14e3ef69b",
+        "sheet_names": [
+            "CategoryWiseFuelWiseGeneration."
+        ],
+        "sheet_row_counts": {
+            "CategoryWiseFuelWiseGeneration.": 26
+        }
+    }
+]

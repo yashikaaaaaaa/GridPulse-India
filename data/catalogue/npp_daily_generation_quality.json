@@ -1,0 +1,49 @@
+{
+    "dataset": "NPP Daily Generation Detail",
+    "publisher": "Central Electricity Authority / National Power Portal",
+    "reporting_date": "2026-12-17",
+    "source_file": "npp_daily_generation_detail_dgr2_17-12-2026.xls",
+    "source_sheet": "OPM1_2",
+    "source_directory": "C:\\Users\\Lenovo\\Desktop\\GridPulse-India\\data\\raw",
+    "processed_at_utc": "2026-12-20T14:19:50.909060+00:00",
+    "original_rows": 1505,
+    "original_columns": 18,
+    "processed_records": {
+        "station_candidates": 532,
+        "unit_records": 679,
+        "aggregate_records": 244
+    },
+    "aggregate_record_types": {
+        "generation_type_summary": 125,
+        "sector_summary": 78,
+        "state_total": 35,
+        "region_total": 6
+    },
+    "unclassified_nonempty_rows": 1,
+    "units_without_parent_station": 0,
+    "duplicate_candidates": {
+        "stations": 0,
+        "units": 0
+    },
+    "missing_values": {
+        "station_records": 1948,
+        "unit_records": 2891,
+        "aggregate_records": 1147
+    },
+    "validation": {
+        "status": "passed",
+        "station_records_present": true,
+        "reporting_date_consistent": true
+    },
+    "notes": [
+        "Source workbook selected automatically from available DGR2 reports.",
+        "Reporting date is extracted from the source filename.",
+        "Date cells are parsed using day-first interpretation.",
+        "Station candidates are identified using workbook hierarchy and capacity.",
+        "Station and unit generation must not be added together.",
+        "Aggregate records are retained separately.",
+        "Duplicate candidates are reported but not deleted.",
+        "Original workbook is preserved.",
+        "Existing processed CSVs are replaced only after record validation."
+    ]
+}

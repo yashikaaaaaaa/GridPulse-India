@@ -1,0 +1,56 @@
+{
+    "dataset_id": "npp_daily_fuel_generation",
+    "dataset_name": "NPP Daily Fuel-wise Generation",
+    "publisher": "Central Electricity Authority / National Power Portal",
+    "source_page": "https://npp.gov.in/publishedReports",
+    "source_file": "npp_daily_fuel_generation_dgr17_17-12-2026.xls",
+    "source_sheet": "CategoryWiseFuelWiseGeneration.",
+    "reporting_date": "2026-12-17",
+    "processed_at_utc": "2026-12-20T14:21:46.727958+00:00",
+    "original_rows": 27,
+    "original_columns": 11,
+    "processed_records": 11,
+    "fuel_category_count": 8,
+    "import_category_count": 1,
+    "subtotal_count": 1,
+    "national_total_count": 1,
+    "duplicate_candidate_count": 0,
+    "missing_required_categories": [],
+    "important_measurement_checks": "passed",
+    "validation": {
+        "status": "passed",
+        "reporting_date_consistent": true,
+        "required_categories_present": true,
+        "national_total_present": true,
+        "thermal_subtotal_present": true,
+        "import_record_present": true,
+        "important_measurements_present": true
+    },
+    "measurement_units": {
+        "capacity": "MW",
+        "generation": "MU"
+    },
+    "record_type_counts": {
+        "fuel_category": 8,
+        "category_subtotal": 1,
+        "import_category": 1,
+        "national_total": 1
+    },
+    "notes": [
+        "Source workbook selected automatically from available DGR17 reports.",
+        "Reporting date is extracted from the source filename.",
+        "MU means million units of electricity.",
+        "Thermal subtotal must not be added to its fuel categories.",
+        "National total must not be added to individual categories.",
+        "Bhutan imports are shown separately.",
+        "Only rows with valid category labels and measurements are processed.",
+        "Duplicate candidates are reported but not automatically deleted.",
+        "Generation values are validated for presence, not against an older report.",
+        "Original workbook is preserved."
+    ],
+    "output_files": [
+        "data\\processed\\npp_daily_fuel_generation.csv",
+        "data\\processed\\npp_daily_fuel_categories.csv",
+        "data\\processed\\npp_daily_fuel_summaries.csv"
+    ]
+}

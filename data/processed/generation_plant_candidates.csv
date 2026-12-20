@@ -1,0 +1,527 @@
+﻿Sl. No.,Regions,State,Sector Category,Category,Stations,Monitored Capacity (MW) - Col (1),Target April 2023 to Mach 2024 - Col (2),January` 2024 - Program - Col (3),January` 2024 - Actual - Col (4),January` 2024 - Actual Same Month 2022-23 - Col (5),January` 2024 - % of Program Col. (4/3) - Col (6),January` 2024 - % of Last Year Col. (4/5) - Col (7),April` 2023 to January` 2024 - Program - Col (8),April` 2023 to January` 2024 - Actual - Col (9),April` 2023 to January` 2024 - Actual Same Month 2022-23 - Col (10),April` 2023 to January` 2024 - % of Program Col. (9/8) - Col (11),April` 2023 to January` 2024 - % of Last Year Col. (9/10) - Col (12),Plant Load Factor (%) - January` 2024 - Program - Col (13),Plant Load Factor (%) - January` 2024 - Actual - Col (14),Plant Load Factor (%) - January` 2024 - Actual Same Month 2022-23 - Col (15),Plant Load Factor (%) - April` 2023 to January` 2024 - Program - Col (16),Plant Load Factor (%) - April` 2023 to January` 2024 - Actual - Col (17),Plant Load Factor (%) - April` 2023 to January` 2024 - Actual Same Month 2022-23 - Col (18),record_type
+1,Northern Region,Delhi,State Sector,I.P.CCPP,,270.0,175,14,6.82,29.53,48.71,23.1,147,244.19,285.93,166.12,85.4,,,,,,,possible_plant_or_entity
+3,Northern Region,Delhi,State Sector,PRAGATI CCGT-III,,1500.0,4100,350,329.32,226.11,94.09,145.65,3360,2206.82,2313.66,65.68,95.38,,,,,,,possible_plant_or_entity
+4,Northern Region,Delhi,State Sector,PRAGATI CCPP,,330.4,1500,126,39.55,53.09,31.39,74.5,1245,815.78,819.05,65.52,99.6,,,,,,,possible_plant_or_entity
+7,Northern Region,Delhi,Pvt Sector,RITHALA CCPP,,108.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+12,Northern Region,Haryana,State Sector,PANIPAT TPS,,710.0,4000,322,386.66,455.67,120.08,84.86,3338,3173.99,4410.57,95.09,71.96,60.96,73.2,86.26,64.02,60.87,84.59,possible_plant_or_entity
+13,Northern Region,Haryana,State Sector,RAJIV GANDHI TPS,,1200.0,6100,614,343.51,572.05,55.95,60.05,4845,3735.84,5590.77,77.11,66.82,68.77,38.48,64.07,54.98,42.39,63.44,possible_plant_or_entity
+14,Northern Region,Haryana,State Sector,YAMUNA NAGAR TPS,,600.0,4200,356,356.9,380.96,100.25,93.68,3478,2860.83,3546.77,82.26,80.66,79.75,79.95,85.34,78.93,64.92,80.49,possible_plant_or_entity
+17,Northern Region,Haryana,Pvt Sector,MAHATMA GANDHI TPS,,1320.0,7600,638,873.94,790.49,136.98,110.56,6646,7378.14,7005.92,111.02,105.31,64.96,88.99,80.49,68.56,76.11,72.27,possible_plant_or_entity
+20,Northern Region,Haryana,Central Sector,INDIRA GANDHI STPP,,1500.0,7600,638,763.93,745.39,119.74,102.49,6522,7017.52,7075.87,107.6,99.18,57.17,68.45,66.79,59.2,63.7,64.23,possible_plant_or_entity
+23,Northern Region,Haryana,Central Sector,FARIDABAD CCPP,,431.59,150,12,0.0,0.0,0.0,0,123,137.28,2.59,111.61,5300.39,,,,,,,possible_plant_or_entity
+29,Northern Region,Himachal Pradesh,State Sector,KASHANG INTEGRATED HEP,,195.0,185,4,4.5,4.41,112.5,102.04,176,167.3,146.43,95.06,114.25,,,,,,,possible_plant_or_entity
+30,Northern Region,Himachal Pradesh,State Sector,SAINJ HPS,,100.0,389,10,10.16,10.69,101.6,95.04,370,339.86,403.4,91.85,84.25,,,,,,,possible_plant_or_entity
+31,Northern Region,Himachal Pradesh,State Sector,SAWRA KUDDU HPS,,111.0,300,12,8.22,10.23,68.5,80.35,279,284.58,305.54,102.0,93.14,,,,,,,possible_plant_or_entity
+33,Northern Region,Himachal Pradesh,State Sector,BASSI HPS,,66.0,304,8,6.33,8.44,79.13,75,281,270.06,283.43,96.11,95.28,,,,,,,possible_plant_or_entity
+34,Northern Region,Himachal Pradesh,State Sector,GIRI BATA HPS,,60.0,180,9,8.45,11.56,93.89,73.1,160,210.86,213.53,131.79,98.75,,,,,,,possible_plant_or_entity
+35,Northern Region,Himachal Pradesh,State Sector,LARJI HPS,,126.0,619,15,0.0,19.44,0.0,0,580,213.47,566.86,36.81,37.66,,,,,,,possible_plant_or_entity
+36,Northern Region,Himachal Pradesh,State Sector,SANJAY HPS,,120.0,550,24,16.17,20.41,67.38,79.23,506,505.32,602.84,99.87,83.82,,,,,,,possible_plant_or_entity
+37,Northern Region,Himachal Pradesh,State Sector,UHL-III HPS,,0.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+39,Northern Region,Himachal Pradesh,State Sector,SHANAN HPS,,110.0,475,15,10.22,13.71,68.13,74.54,435,451.74,464.68,103.85,97.22,,,,,,,possible_plant_or_entity
+42,Northern Region,Himachal Pradesh,Pvt Sector,ALLAIN DUHANGAN HPS,,192.0,653,14,12.98,14.72,92.71,88.18,627,562.34,609.84,89.69,92.21,,,,,,,possible_plant_or_entity
+44,Northern Region,Himachal Pradesh,Pvt Sector,MALANA-II HPS,,100.0,348,6,0.68,5.88,11.33,11.56,337,132.84,329.94,39.42,40.26,,,,,,,possible_plant_or_entity
+46,Northern Region,Himachal Pradesh,Pvt Sector,BUDHIL HPS,,70.0,293,6,4.62,6.19,77.0,74.64,281,244.72,254.02,87.09,96.34,,,,,,,possible_plant_or_entity
+48,Northern Region,Himachal Pradesh,Pvt Sector,BAJOLI HOLI HPS,,180.0,770,16,12.95,0.39,80.94,3320.51,735,671.37,401.02,91.34,167.42,,,,,,,possible_plant_or_entity
+50,Northern Region,Himachal Pradesh,Pvt Sector,BASPA HPS,,300.0,1213,44,28.72,31.44,65.27,91.35,1131,1111.26,1297.48,98.25,85.65,,,,,,,possible_plant_or_entity
+51,Northern Region,Himachal Pradesh,Pvt Sector,KARCHAM WANGTOO HPS,,1045.0,4132,127,95.06,106.12,74.85,89.58,3890,3590.45,4071.04,92.3,88.19,,,,,,,possible_plant_or_entity
+53,Northern Region,Himachal Pradesh,Pvt Sector,SORANG HPS,,100.0,402,8,7.26,8.29,90.75,87.58,380,220.42,302.65,58.01,72.83,,,,,,,possible_plant_or_entity
+55,Northern Region,Himachal Pradesh,Pvt Sector,CHANJU-I HPS,,36.0,158,5,1.99,3.99,39.8,49.87,143,142.26,128.89,99.48,110.37,,,,,,,possible_plant_or_entity
+57,Northern Region,Himachal Pradesh,Pvt Sector,MALANA HPS,,86.0,332,7,6.4,6.98,91.43,91.69,317,233.9,305.6,73.79,76.54,,,,,,,possible_plant_or_entity
+59,Northern Region,Himachal Pradesh,Pvt Sector,TIDONG HPS,,0.0,50,9,0.0,0.0,0.0,0,29,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+62,Northern Region,Himachal Pradesh,Central Sector,BHAKRA LEFT HPS,,630.0,2014,131,170.91,147.55,130.47,115.83,1792,2370.76,1938.87,132.3,122.28,,,,,,,possible_plant_or_entity
+63,Northern Region,Himachal Pradesh,Central Sector,BHAKRA RIGHT HPS,,785.0,2586,169,182.8,171.13,108.17,106.82,2303,2719.71,2406.91,118.09,113,,,,,,,possible_plant_or_entity
+64,Northern Region,Himachal Pradesh,Central Sector,DEHAR HPS,,990.0,3000,100,75.07,95.38,75.07,78.71,2800,2554.0,2827.83,91.21,90.32,,,,,,,possible_plant_or_entity
+65,Northern Region,Himachal Pradesh,Central Sector,PONG HPS,,396.0,1100,80,170.89,155.03,213.61,110.23,970,1512.22,1293.66,155.9,116.89,,,,,,,possible_plant_or_entity
+67,Northern Region,Himachal Pradesh,Central Sector,BAIRA SIUL HPS,,180.0,692,18,14.3,23.26,79.44,61.48,647,457.0,517.5,70.63,88.31,,,,,,,possible_plant_or_entity
+68,Northern Region,Himachal Pradesh,Central Sector,CHAMERA-I HPS,,540.0,2224,46,37.72,36.2,82.0,104.2,1988,1970.02,1754.72,99.1,112.27,,,,,,,possible_plant_or_entity
+69,Northern Region,Himachal Pradesh,Central Sector,CHAMERA-II HPS,,300.0,1433,31,27.98,32.21,90.26,86.87,1273,1112.21,1237.8,87.37,89.85,,,,,,,possible_plant_or_entity
+70,Northern Region,Himachal Pradesh,Central Sector,CHAMERA-III HPS,,231.0,1063,25,6.11,16.05,24.44,38.07,1001,796.97,939.59,79.62,84.82,,,,,,,possible_plant_or_entity
+71,Northern Region,Himachal Pradesh,Central Sector,PARBATI-II HPS,,0.0,285,77,0.0,0.0,0.0,0,122,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+72,Northern Region,Himachal Pradesh,Central Sector,PARBATI-III HPS,,520.0,809,54,3.48,12.29,6.44,28.32,695,293.16,632.19,42.18,46.37,,,,,,,possible_plant_or_entity
+74,Northern Region,Himachal Pradesh,Central Sector,KOLDAM,,800.0,3100,76,74.39,79.44,97.88,93.64,2933,2786.91,2971.03,95.02,93.8,,,,,,,possible_plant_or_entity
+76,Northern Region,Himachal Pradesh,Central Sector,NATHPA JHAKRI HPS,,1500.0,6925,207,189.55,207.14,91.57,91.51,6522,5918.96,6719.41,90.75,88.09,,,,,,,possible_plant_or_entity
+77,Northern Region,Himachal Pradesh,Central Sector,RAMPUR HPS,,412.02,1940,58,54.05,59.05,93.19,91.53,1828,1666.09,1878.69,91.14,88.68,,,,,,,possible_plant_or_entity
+83,Northern Region,Jammu and Kashmir,State Sector,PAMPORE GPS (Liq.),,175.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+86,Northern Region,Jammu and Kashmir,State Sector,BAGLIHAR HPS,,450.0,2751,120,93.79,94.62,78.16,99.12,2485,2329.96,2407.74,93.76,96.77,,,,,,,possible_plant_or_entity
+87,Northern Region,Jammu and Kashmir,State Sector,BAGLIHAR II HPS,,450.0,1700,0,6.2,0.98,0.0,632.65,1700,1524.51,1463.53,89.68,104.17,,,,,,,possible_plant_or_entity
+88,Northern Region,Jammu and Kashmir,State Sector,LOWER JHELUM HPS,,105.0,650,35,16.04,26.07,45.83,61.53,545,427.3,491.58,78.4,86.92,,,,,,,possible_plant_or_entity
+89,Northern Region,Jammu and Kashmir,State Sector,UPPER SINDH-II HPS,,105.0,450,10,6.44,7.12,64.4,90.45,424,125.47,247.29,29.59,50.74,,,,,,,possible_plant_or_entity
+92,Northern Region,Jammu and Kashmir,Central Sector,DULHASTI HPS,,390.0,2267,75,74.66,70.59,99.55,105.77,2111,1929.59,2017.09,91.41,95.66,,,,,,,possible_plant_or_entity
+93,Northern Region,Jammu and Kashmir,Central Sector,KISHANGANGA HPS,,330.0,1712,27,6.51,17.28,24.11,37.67,1512,1208.75,1312.43,79.94,92.1,,,,,,,possible_plant_or_entity
+94,Northern Region,Jammu and Kashmir,Central Sector,SALAL HPS,,690.0,3503,125,56.47,77.21,45.18,73.14,3200,3074.21,2999.4,96.07,102.49,,,,,,,possible_plant_or_entity
+95,Northern Region,Jammu and Kashmir,Central Sector,SEWA-II HPS,,120.0,507,7,6.44,19.44,92.0,33.13,415,442.02,387.72,106.51,114,,,,,,,possible_plant_or_entity
+96,Northern Region,Jammu and Kashmir,Central Sector,URI-I HPS,,480.0,2821,167,42.14,84.38,25.23,49.94,2511,2061.29,2301.84,82.09,89.55,,,,,,,possible_plant_or_entity
+97,Northern Region,Jammu and Kashmir,Central Sector,URI-II HPS,,240.0,1623,96,31.59,58.4,32.91,54.09,1342,1143.84,1260.67,85.23,90.73,,,,,,,possible_plant_or_entity
+103,Northern Region,Ladakh,Central Sector,CHUTAK HPS,,44.0,204,7,3.45,4.2,49.29,82.14,188,152.7,158.95,81.22,96.07,,,,,,,possible_plant_or_entity
+104,Northern Region,Ladakh,Central Sector,NIMMO BAZGO HPS,,45.0,226,10,10.53,9.79,105.3,107.56,209,208.67,214.88,99.84,97.11,,,,,,,possible_plant_or_entity
+110,Northern Region,Punjab,State Sector,GH TPS (LEH.MOH.),,920.0,3150,230,472.23,438.46,205.32,107.7,2731,3832.32,3255.67,140.33,117.71,33.6,68.99,64.06,40.42,56.72,48.19,possible_plant_or_entity
+111,Northern Region,Punjab,State Sector,GOINDWAL SAHIB TPP,,540.0,3000,242,245.82,224.15,101.58,109.67,2502,2054.97,1638.25,82.13,125.44,60.23,61.19,55.79,63.09,51.82,41.31,possible_plant_or_entity
+112,Northern Region,Punjab,State Sector,ROPAR TPS,,840.0,3200,265,393.45,367.84,148.47,106.96,2654,3282.3,2973.56,123.67,110.38,42.4,62.96,58.86,43.02,53.21,48.2,possible_plant_or_entity
+115,Northern Region,Punjab,State Sector,ANANDPUR SAHIB-I HPS,,67.0,265,10,5.41,3.21,54.1,168.54,240,218.48,212.12,91.03,103,,,,,,,possible_plant_or_entity
+116,Northern Region,Punjab,State Sector,ANANDPUR SAHIB-II HPS,,67.0,265,10,5.25,2.88,52.5,182.29,240,218.68,219.66,91.12,99.55,,,,,,,possible_plant_or_entity
+117,Northern Region,Punjab,State Sector,MUKERIAN-I HPS,,45.0,234,26,29.12,25.96,112.0,112.17,196,212.81,622.9,108.58,34.16,,,,,,,possible_plant_or_entity
+118,Northern Region,Punjab,State Sector,MUKERIAN-II HPS,,45.0,234,26,29.7,26.36,114.23,112.67,196,219.52,102.37,112.0,214.44,,,,,,,possible_plant_or_entity
+119,Northern Region,Punjab,State Sector,MUKERIAN-III HPS,,58.5,306,34,37.57,30.98,110.5,121.27,258,273.99,128.73,106.2,212.84,,,,,,,possible_plant_or_entity
+120,Northern Region,Punjab,State Sector,MUKERIAN-IV HPS,,58.5,306,34,36.75,34.07,108.09,107.87,258,228.81,130.92,88.69,174.77,,,,,,,possible_plant_or_entity
+121,Northern Region,Punjab,State Sector,RANJIT SAGAR HPS,,600.0,1580,80,31.44,87.02,39.3,36.13,1420,1771.5,1334.64,124.75,132.73,,,,,,,possible_plant_or_entity
+124,Northern Region,Punjab,Pvt Sector,RAJPURA TPP,,1400.0,10400,947,959.5,965.09,101.32,99.42,8915,8759.52,8882.95,98.26,98.61,90.92,92.12,92.65,86.71,85.2,86.4,possible_plant_or_entity
+126,Northern Region,Punjab,Pvt Sector,TALWANDI SABO TPP,,1980.0,12400,815,842.76,1049.44,103.41,80.31,10199,9551.5,9742.6,93.65,98.04,55.32,57.21,71.24,70.14,65.69,67.0,possible_plant_or_entity
+129,Northern Region,Punjab,Central Sector,GANGUWAL HPS,,77.65,500,41,55.26,50.05,134.78,110.41,416,506.15,499.99,121.67,101.23,,,,,,,possible_plant_or_entity
+130,Northern Region,Punjab,Central Sector,KOTLA HPS,,77.65,500,41,49.45,49.14,120.61,100.63,416,505.18,501.82,121.44,100.67,,,,,,,possible_plant_or_entity
+137,Northern Region,Rajasthan,State Sector,CHHABRA-II TPP,,1320.0,8400,756,656.84,562.32,86.88,116.81,6852,5813.85,6201.0,84.85,93.76,76.98,66.88,57.26,70.68,59.97,63.97,possible_plant_or_entity
+138,Northern Region,Rajasthan,State Sector,CHHABRA-I PH-1 TPP,,500.0,3400,304,324.28,293.19,106.67,110.6,2785,2880.73,2730.34,103.44,105.51,81.72,87.17,78.81,75.84,78.45,74.36,possible_plant_or_entity
+139,Northern Region,Rajasthan,State Sector,CHHABRA-I PH-2 TPP,,500.0,3000,272,319.51,256.36,117.47,124.63,2444,2032.45,1842.75,83.16,110.29,73.12,85.89,68.91,66.56,55.35,50.18,possible_plant_or_entity
+140,Northern Region,Rajasthan,State Sector,GIRAL TPS,,250.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+141,Northern Region,Rajasthan,State Sector,KALISINDH TPS,,1200.0,7000,640,589.48,719.1,92.11,81.97,6240,5858.22,5054.19,93.88,115.91,71.68,66.03,80.54,70.81,66.47,57.35,possible_plant_or_entity
+142,Northern Region,Rajasthan,State Sector,KOTA TPS,,1240.0,8000,687,780.4,643.45,113.6,121.28,6677,7001.01,6505.73,104.85,107.61,74.47,84.59,69.75,73.32,76.88,71.44,possible_plant_or_entity
+143,Northern Region,Rajasthan,State Sector,SURATGARH STPS,,1320.0,6000,509,348.93,458.98,68.55,76.02,4935,5594.32,3573.82,113.36,156.54,51.83,35.53,46.74,50.91,57.71,36.87,possible_plant_or_entity
+144,Northern Region,Rajasthan,State Sector,SURATGARH TPS,,1500.0,6100,496,740.94,576.99,149.38,128.41,5070,5819.46,5511.82,114.78,105.58,44.44,66.39,51.7,46.02,52.83,50.03,possible_plant_or_entity
+147,Northern Region,Rajasthan,State Sector,DHOLPUR CCPP,,330.0,150,12,0.0,0.0,0.0,0,123,28.17,0.0,22.9,0,,,,,,,possible_plant_or_entity
+148,Northern Region,Rajasthan,State Sector,RAMGARH CCPP,,273.5,1050,88,40.64,123.93,46.18,32.79,866,697.18,1134.8,80.51,61.44,,,,,,,possible_plant_or_entity
+151,Northern Region,Rajasthan,State Sector,JAWAHAR SAGAR HPS,,99.0,200,41,42.69,42.65,104.12,100.09,165,229.89,253.84,139.33,90.56,,,,,,,possible_plant_or_entity
+152,Northern Region,Rajasthan,State Sector,MAHI BAJAJ-I HPS,,50.0,130,24,23.83,23.06,99.29,103.34,92,106.13,138.84,115.36,76.44,,,,,,,possible_plant_or_entity
+153,Northern Region,Rajasthan,State Sector,MAHI BAJAJ-II HPS,,90.0,30,4,4.14,5.51,103.5,75.14,24,51.94,64.2,216.42,80.9,,,,,,,possible_plant_or_entity
+154,Northern Region,Rajasthan,State Sector,R P SAGAR HPS,,172.0,312,45,70.49,60.09,156.64,117.31,227,362.97,316.96,159.9,114.52,,,,,,,possible_plant_or_entity
+157,Northern Region,Rajasthan,Pvt Sector,ADANI POWER LIMITED KAWAI TPP,,1320.0,9300,828,902.05,825.5,108.94,109.27,7628,7276.36,7754.19,95.39,93.84,84.31,91.85,84.06,78.69,75.06,79.99,possible_plant_or_entity
+159,Northern Region,Rajasthan,Pvt Sector,JALIPA KAPURDI TPP,,1080.0,7200,608,678.88,645.07,111.66,105.24,5968,5808.18,6008.78,97.32,96.66,75.67,84.49,80.28,75.24,73.23,75.76,possible_plant_or_entity
+161,Northern Region,Rajasthan,Pvt Sector,SHREE CEMENT LTD TPS,,300.0,0,0,145.38,0.0,0.0,0,0,145.38,0.0,0.0,0,0.0,65.13,0.0,0.0,6.6,0.0,possible_plant_or_entity
+164,Northern Region,Rajasthan,Central Sector,BARSINGSAR LIGNITE,,250.0,1500,117,166.51,177.5,142.32,93.81,1252,1375.97,1414.02,109.9,97.31,62.9,89.52,95.43,68.19,74.94,77.02,possible_plant_or_entity
+167,Northern Region,Rajasthan,Central Sector,ANTA CCPP,,419.33,140,13,14.93,10.03,114.85,148.85,114,351.43,122.29,308.27,287.37,,,,,,,possible_plant_or_entity
+170,Northern Region,Rajasthan,Central Sector,DAE (RAJASTHAN),,100.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+172,Northern Region,Rajasthan,Central Sector,RAJASTHAN A.P.S.,,1080.0,6141,488,574.88,465.74,117.8,123.43,5057,5838.9,5755.98,115.46,101.44,60.73,71.55,57.96,63.76,73.62,72.57,possible_plant_or_entity
+180,Northern Region,Uttarakhand,State Sector,CHIBRO (YAMUNA) HPS,,240.0,857,34,23.94,32.5,70.41,73.66,772,691.94,774.32,89.63,89.36,,,,,,,possible_plant_or_entity
+181,Northern Region,Uttarakhand,State Sector,CHILLA HPS,,144.0,780,57,48.21,61.67,84.58,78.17,683,600.91,700.68,87.98,85.76,,,,,,,possible_plant_or_entity
+182,Northern Region,Uttarakhand,State Sector,DHAKRANI HPS,,33.75,150,7,5.04,6.38,72.0,79,133,102.37,124.16,76.97,82.45,,,,,,,possible_plant_or_entity
+183,Northern Region,Uttarakhand,State Sector,DHALIPUR HPS,,51.0,223,10,8.45,11.01,84.5,76.75,202,131.34,184.89,65.02,71.04,,,,,,,possible_plant_or_entity
+184,Northern Region,Uttarakhand,State Sector,KHATIMA HPS,,41.4,210,13,12.51,14.34,96.23,87.24,189,181.02,205.88,95.78,87.93,,,,,,,possible_plant_or_entity
+185,Northern Region,Uttarakhand,State Sector,KHODRI HPS,,120.0,390,15,12.02,16.29,80.13,73.79,349,332.82,371.65,95.36,89.55,,,,,,,possible_plant_or_entity
+186,Northern Region,Uttarakhand,State Sector,KULHAL HPS,,30.0,140,6,6.98,7.66,116.33,91.12,126,111.71,138.64,88.66,80.58,,,,,,,possible_plant_or_entity
+187,Northern Region,Uttarakhand,State Sector,MANERI BHALI-I HPS,,90.0,462,19,20.73,16.53,109.11,125.41,424,442.0,363.38,104.25,121.64,,,,,,,possible_plant_or_entity
+188,Northern Region,Uttarakhand,State Sector,MANERI BHALI-II HPS,,304.0,1310,40,37.79,40.47,94.48,93.38,1218,1136.08,1216.61,93.27,93.38,,,,,,,possible_plant_or_entity
+189,Northern Region,Uttarakhand,State Sector,RAMGANGA HPS,,198.0,260,51,41.03,60.91,80.45,67.36,170,215.19,316.71,126.58,67.95,,,,,,,possible_plant_or_entity
+190,Northern Region,Uttarakhand,State Sector,VYASI HPS,,120.0,353,10,5.9,10.83,59.0,54.48,311,290.41,316.47,93.38,91.77,,,,,,,possible_plant_or_entity
+193,Northern Region,Uttarakhand,Pvt Sector,BETA CCPP,,0.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+195,Northern Region,Uttarakhand,Pvt Sector,GAMA CCPP,,225.0,50,4,19.64,0.0,491.0,0,42,201.52,0.0,479.81,0,,,,,,,possible_plant_or_entity
+197,Northern Region,Uttarakhand,Pvt Sector,SRAVANTHI CCPP,,439.0,200,17,71.53,0.0,420.76,0,167,243.89,0.0,146.04,0,,,,,,,possible_plant_or_entity
+200,Northern Region,Uttarakhand,Pvt Sector,SHRINAGAR HPS,,330.0,1310,44,36.33,44.5,82.57,81.64,1232,1231.76,1440.14,99.98,85.53,,,,,,,possible_plant_or_entity
+202,Northern Region,Uttarakhand,Pvt Sector,VISHNU PRAYAG HPS,,400.0,1750,50,34.63,47.91,69.26,72.28,1650,1543.85,1824.17,93.57,84.63,,,,,,,possible_plant_or_entity
+204,Northern Region,Uttarakhand,Pvt Sector,SINGOLI BHATWARI HPS,,99.0,439,13,10.07,13.21,77.46,76.23,412,369.3,439.11,89.64,84.1,,,,,,,possible_plant_or_entity
+207,Northern Region,Uttarakhand,Central Sector,DHAULI GANGA HPS,,280.0,1165,26,23.63,30.87,90.88,76.55,1117,926.35,1240.97,82.93,74.65,,,,,,,possible_plant_or_entity
+208,Northern Region,Uttarakhand,Central Sector,TANAKPUR HPS,,94.2,499,23,16.11,23.38,70.04,68.91,467,425.68,499.78,91.15,85.17,,,,,,,possible_plant_or_entity
+210,Northern Region,Uttarakhand,Central Sector,TAPOVAN VISHNUGAD HPS,,0.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+212,Northern Region,Uttarakhand,Central Sector,NAITWAR MORI HPS,,60.0,215,7,0.0,0.0,0.0,0,199,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+214,Northern Region,Uttarakhand,Central Sector,KOTESHWAR HPS,,400.0,1160,111,93.14,111.87,83.91,83.26,989,1026.65,1076.51,103.81,95.37,,,,,,,possible_plant_or_entity
+215,Northern Region,Uttarakhand,Central Sector,TEHRI PSP,,,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+216,Northern Region,Uttarakhand,Central Sector,TEHRI ST-1 HPS,,1000.0,3000,303,253.72,301.78,83.74,84.07,2576,2815.71,2795.57,109.31,100.72,,,,,,,possible_plant_or_entity
+222,Northern Region,Uttar Pradesh,State Sector,ANPARA TPS,,2630.0,19700,1608,1289.47,1278.86,80.19,100.83,16641,14422.89,16005.75,86.67,90.11,82.18,65.9,65.36,86.16,74.67,82.87,possible_plant_or_entity
+223,Northern Region,Uttar Pradesh,State Sector,HARDUAGANJ TPS,,1265.0,6800,541,686.14,389.68,126.83,176.08,5670,5463.12,4870.46,96.35,112.17,57.48,72.9,41.4,61.03,58.81,52.43,possible_plant_or_entity
+224,Northern Region,Uttar Pradesh,State Sector,JAWAHARPUR STPP,,0.0,2000,334,0.0,0.0,0.0,0,1313,0.0,0.0,0.0,0,34.62,0.0,0.0,23.71,0.0,0.0,possible_plant_or_entity
+225,Northern Region,Uttar Pradesh,State Sector,OBRA TPS,,1000.0,7700,795,447.51,501.74,56.29,89.19,6078,4087.26,4728.84,67.25,86.43,51.01,60.15,67.44,48.5,55.65,60.42,possible_plant_or_entity
+226,Northern Region,Uttar Pradesh,State Sector,PANKI TPS EXT,,,400,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+227,Northern Region,Uttar Pradesh,State Sector,PARICHHA TPS,,920.0,5300,325,345.17,403.33,106.21,85.58,4384,4327.33,4468.76,98.71,96.84,38.32,50.43,47.55,52.36,54.87,53.38,possible_plant_or_entity
+230,Northern Region,Uttar Pradesh,State Sector,KHARA HPS,,72.0,334,12,12.5,15.43,104.17,81.01,299,246.18,304.88,82.33,80.75,,,,,,,possible_plant_or_entity
+231,Northern Region,Uttar Pradesh,State Sector,MATATILA HPS,,30.6,120,13,12.55,13.09,96.54,95.87,99,82.88,106.58,83.72,77.76,,,,,,,possible_plant_or_entity
+232,Northern Region,Uttar Pradesh,State Sector,OBRA HPS,,99.0,220,20,17.14,29.81,85.7,57.5,190,127.74,129.05,67.23,98.98,,,,,,,possible_plant_or_entity
+233,Northern Region,Uttar Pradesh,State Sector,RIHAND HPS,,300.0,650,60,39.03,71.45,65.05,54.63,550,291.25,286.07,52.95,101.81,,,,,,,possible_plant_or_entity
+236,Northern Region,Uttar Pradesh,Pvt Sector,BARKHERA TPS,,90.0,300,24,37.92,40.58,158.0,93.45,250,318.91,241.92,127.56,131.82,35.84,56.63,60.6,37.82,48.25,36.6,possible_plant_or_entity
+237,Northern Region,Uttar Pradesh,Pvt Sector,KHAMBARKHERA TPS,,90.0,280,22,26.78,31.85,121.73,84.08,234,314.69,224.94,134.48,139.9,32.86,39.99,47.57,35.4,47.61,34.03,possible_plant_or_entity
+238,Northern Region,Uttar Pradesh,Pvt Sector,KUNDARKI TPS,,90.0,325,26,19.61,48.71,75.42,40.26,272,295.98,247.35,108.82,119.66,38.83,29.29,72.74,41.15,44.78,37.42,possible_plant_or_entity
+239,Northern Region,Uttar Pradesh,Pvt Sector,MAQSOODPUR TPS,,90.0,280,22,34.04,44.9,154.73,75.81,234,320.72,242.91,137.06,132.03,32.86,50.84,67.05,35.4,48.52,36.75,possible_plant_or_entity
+240,Northern Region,Uttar Pradesh,Pvt Sector,UTRAULA TPS,,90.0,350,28,27.01,32.07,96.46,84.22,294,297.46,233.76,101.18,127.25,41.82,40.34,47.89,44.48,45.0,35.37,possible_plant_or_entity
+242,Northern Region,Uttar Pradesh,Pvt Sector,ANPARA C TPS,,1200.0,8900,774,567.84,721.2,73.36,78.74,7361,6687.25,6603.64,90.85,101.27,86.69,63.6,80.78,83.53,75.88,74.93,possible_plant_or_entity
+244,Northern Region,Uttar Pradesh,Pvt Sector,LALITPUR TPS,,1980.0,10500,868,1030.25,798.99,118.69,128.94,8760,10577.43,9688.63,120.75,109.17,58.92,69.94,54.24,60.24,72.74,66.63,possible_plant_or_entity
+246,Northern Region,Uttar Pradesh,Pvt Sector,PRAYAGRAJ TPP,,1980.0,12600,735,1110.22,1099.84,151.05,100.94,10389,10809.8,10731.54,104.05,100.73,49.89,75.37,74.66,71.45,74.34,73.8,possible_plant_or_entity
+248,Northern Region,Uttar Pradesh,Pvt Sector,ROSA TPP Ph-I,,1200.0,6700,560,692.7,728.9,123.7,95.03,5630,6397.1,6656.65,113.63,96.1,62.72,77.59,81.64,63.88,72.59,75.53,possible_plant_or_entity
+251,Northern Region,Uttar Pradesh,Central Sector,MEJA STPP,,1320.0,7700,704,844.15,632.71,119.91,133.42,6267,6723.56,5713.83,107.29,117.67,71.68,85.96,64.43,64.65,69.36,58.94,possible_plant_or_entity
+253,Northern Region,Uttar Pradesh,Central Sector,DADRI (NCTPP),,1820.0,12600,1117,1046.09,984.73,93.65,106.23,10783,8612.44,8984.18,79.87,95.86,82.49,77.25,72.72,80.67,64.44,67.22,possible_plant_or_entity
+254,Northern Region,Uttar Pradesh,Central Sector,RIHAND STPS,,3000.0,24600,1912,1777.6,2126.29,92.97,83.6,20733,19697.05,19790.47,95.0,99.53,85.66,79.64,95.26,94.1,89.4,89.83,possible_plant_or_entity
+255,Northern Region,Uttar Pradesh,Central Sector,SINGRAULI STPS,,2000.0,15700,1372,1361.42,1324.06,99.23,102.82,13015,13110.92,13267.13,100.74,98.82,92.2,91.49,88.98,88.61,89.26,90.33,possible_plant_or_entity
+256,Northern Region,Uttar Pradesh,Central Sector,TANDA TPS,,1760.0,12800,1138,763.16,1031.28,67.06,74,10504,8688.32,8155.08,82.71,106.54,86.91,58.28,78.76,81.27,67.22,63.09,possible_plant_or_entity
+257,Northern Region,Uttar Pradesh,Central Sector,UNCHAHAR TPS,,1550.0,10600,920,707.47,909.9,76.9,77.75,8811,7254.03,7103.16,82.33,102.12,79.78,61.35,78.9,77.4,63.73,62.4,possible_plant_or_entity
+259,Northern Region,Uttar Pradesh,Central Sector,GHATAMPUR TPP,,0.0,3300,467,0.0,0.0,0.0,0,2304,0.0,0.0,0.0,0,29.33,0.0,0.0,24.78,0.0,0.0,possible_plant_or_entity
+261,Northern Region,Uttar Pradesh,Central Sector,KHURJA TPP,,0.0,200,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+264,Northern Region,Uttar Pradesh,Central Sector,AURAIYA CCPP,,663.36,480,42,20.5,17.08,48.81,120.02,398,692.88,213.1,174.09,325.14,,,,,,,possible_plant_or_entity
+265,Northern Region,Uttar Pradesh,Central Sector,DADRI CCPP,,829.78,1040,89,34.0,22.68,38.2,149.91,863,916.48,669.73,106.2,136.84,,,,,,,possible_plant_or_entity
+268,Northern Region,Uttar Pradesh,Central Sector,NARORA A.P.S.,,440.0,3098,287,182.5,329.92,63.59,55.32,2527,2236.11,2587.04,88.49,86.44,87.67,55.75,100.78,78.2,69.2,80.06,possible_plant_or_entity
+276,Western Region,Chhatisgarh,State Sector,DSPM TPS,,500.0,3600,312,331.91,355.27,106.38,93.42,2964,3399.59,3064.73,114.7,110.93,83.87,89.22,95.5,80.72,92.58,83.46,possible_plant_or_entity
+277,Western Region,Chhatisgarh,State Sector,KORBA-WEST TPS,,1340.0,9600,742,890.46,788.85,120.01,112.88,7982,7920.88,8040.04,99.23,98.52,74.43,89.32,79.13,81.11,80.49,81.7,possible_plant_or_entity
+278,Western Region,Chhatisgarh,State Sector,MARWA TPS,,1000.0,5000,212,593.71,329.81,280.05,180.02,4113,6065.59,3545.52,147.47,171.08,28.49,79.8,44.33,56.0,82.59,48.28,possible_plant_or_entity
+281,Western Region,Chhatisgarh,State Sector,HASDEOBANGO HPS,,120.0,274,10,16.99,3.73,169.9,455.5,254,274.92,194.0,108.24,141.71,,,,,,,possible_plant_or_entity
+284,Western Region,Chhatisgarh,Pvt Sector,CHAKABURA TPP,,30.0,200,15,17.29,20.94,115.27,82.57,165,185.19,156.96,112.24,117.99,67.2,77.46,93.82,74.89,84.06,71.24,possible_plant_or_entity
+285,Western Region,Chhatisgarh,Pvt Sector,KASAIPALLI TPP,,270.0,1700,150,94.24,176.83,62.83,53.29,1399,1388.8,838.83,99.27,165.56,74.67,46.91,88.03,70.55,70.04,42.3,possible_plant_or_entity
+286,Western Region,Chhatisgarh,Pvt Sector,SWASTIK KORBA TPP,,25.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+288,Western Region,Chhatisgarh,Pvt Sector,SINGHITARAI TPP,,0.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+290,Western Region,Chhatisgarh,Pvt Sector,ADANI POWER LIMITED RAIGARH TPP,,600.0,4200,74,379.7,247.41,513.11,153.47,3442,3301.54,3159.63,95.92,104.49,16.58,85.06,55.42,78.11,74.93,71.71,possible_plant_or_entity
+291,Western Region,Chhatisgarh,Pvt Sector,ADANI POWER LIMITED RAIPUR TPP,,1370.0,8500,715,745.8,645.74,104.31,115.5,7012,7165.12,5617.2,102.18,127.56,70.15,73.17,63.35,69.69,71.21,55.83,possible_plant_or_entity
+293,Western Region,Chhatisgarh,Pvt Sector,BALCO TPS,,600.0,3300,262,333.9,299.76,127.44,111.39,2752,2697.47,2022.79,98.02,133.35,58.69,74.8,67.15,62.45,61.22,45.91,possible_plant_or_entity
+295,Western Region,Chhatisgarh,Pvt Sector,BARADARHA TPS,,1200.0,8400,735,792.7,686.38,107.85,115.49,6908,7406.54,6221.14,107.22,119.05,82.33,88.79,76.88,78.39,84.04,70.59,possible_plant_or_entity
+297,Western Region,Chhatisgarh,Pvt Sector,OP JINDAL TPS,,1000.0,6100,458,606.08,668.73,132.33,90.63,5074,6347.01,4705.84,125.09,134.88,61.56,81.46,89.88,69.09,86.42,64.08,possible_plant_or_entity
+298,Western Region,Chhatisgarh,Pvt Sector,TAMNAR TPP,,2400.0,11000,895,1581.53,1573.26,176.71,100.53,9128,14121.44,9957.9,154.7,141.81,50.12,88.57,88.11,51.79,80.12,56.5,possible_plant_or_entity
+300,Western Region,Chhatisgarh,Pvt Sector,PATHADI STAGE II,,0.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+301,Western Region,Chhatisgarh,Pvt Sector,PATHADI TPP,,600.0,4400,402,357.86,318.31,89.02,112.42,3612,3125.98,2617.01,86.54,119.45,90.05,80.17,71.31,81.97,70.94,59.39,possible_plant_or_entity
+303,Western Region,Chhatisgarh,Pvt Sector,BANDAKHAR TPP,,300.0,2200,186,200.18,189.4,107.62,105.69,1823,1837.24,1255.75,100.78,146.31,83.33,89.69,84.86,82.74,83.39,57.0,possible_plant_or_entity
+305,Western Region,Chhatisgarh,Pvt Sector,UCHPINDA TPP,,1440.0,7100,565,486.65,565.32,86.13,86.08,5901,6032.44,4495.87,102.23,134.18,52.74,45.42,52.77,55.8,57.04,42.51,possible_plant_or_entity
+307,Western Region,Chhatisgarh,Pvt Sector,RATIJA TPS,,100.0,700,60,58.13,51.39,96.88,113.12,588,574.72,429.54,97.74,133.8,80.65,78.13,69.07,80.07,78.26,58.49,possible_plant_or_entity
+309,Western Region,Chhatisgarh,Pvt Sector,BINJKOTE TPP,,600.0,2000,153,379.13,166.27,247.8,228.02,1673,2382.93,1053.62,142.43,226.17,34.27,84.93,37.25,37.97,54.08,23.91,possible_plant_or_entity
+311,Western Region,Chhatisgarh,Pvt Sector,SVPL TPP,,63.0,100,8,30.19,0.0,377.38,0,84,269.28,0.0,320.57,0,17.07,64.41,0.0,18.16,58.2,0.0,possible_plant_or_entity
+313,Western Region,Chhatisgarh,Pvt Sector,NAWAPARA TPP,,600.0,3000,241,301.32,282.21,125.03,106.77,2474,2859.1,2042.58,115.57,139.97,53.99,67.5,63.22,56.15,64.89,46.35,possible_plant_or_entity
+315,Western Region,Chhatisgarh,Pvt Sector,KATGHORA TPP,,35.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+317,Western Region,Chhatisgarh,Pvt Sector,SALORA TPP,,135.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+319,Western Region,Chhatisgarh,Pvt Sector,AKALTARA TPS,,1800.0,11800,1020,1060.33,926.14,103.95,114.49,9705,8986.9,8702.04,92.6,103.27,76.16,79.18,69.16,73.42,67.98,65.83,possible_plant_or_entity
+322,Western Region,Chhatisgarh,Central Sector,BHILAI TPS,,500.0,3700,317,339.26,334.75,107.02,101.35,3191,3367.97,3118.19,105.55,108.01,85.22,91.2,89.99,86.9,91.72,84.92,possible_plant_or_entity
+324,Western Region,Chhatisgarh,Central Sector,KORBA STPS,,2600.0,21175,1887,1707.21,1867.64,90.47,91.41,17719,17239.34,17429.48,97.29,98.91,97.55,88.26,96.55,92.8,90.28,91.28,possible_plant_or_entity
+325,Western Region,Chhatisgarh,Central Sector,LARA TPP,,1600.0,12000,1027,1110.47,955.89,108.13,116.17,10245,9542.67,9615.32,93.14,99.24,86.27,93.29,80.3,87.19,81.21,81.83,possible_plant_or_entity
+326,Western Region,Chhatisgarh,Central Sector,SIPAT STPS,,2980.0,22700,2136,2181.73,2090.09,102.14,104.38,18563,18473.36,17648.13,99.52,104.68,96.34,98.4,94.27,84.82,84.41,80.64,possible_plant_or_entity
+333,Western Region,Goa,Pvt Sector,GOA CCPP (Liq.),,48.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+338,Western Region,Gujarat,State Sector,AKRIMOTA LIG TPS,,250.0,1000,90,16.09,72.84,17.88,22.09,810,385.7,686.27,47.62,56.2,48.39,8.65,39.16,44.12,21.01,37.38,possible_plant_or_entity
+340,Western Region,Gujarat,State Sector,BHAVNAGAR CFBC TPP,,500.0,1200,101,217.89,176.98,215.73,123.12,984,1480.03,1054.62,150.41,140.34,27.15,58.57,47.58,26.8,40.31,28.72,possible_plant_or_entity
+341,Western Region,Gujarat,State Sector,GANDHI NAGAR TPS,,630.0,2900,255,283.67,304.19,111.24,93.25,2372,2430.05,3117.7,102.45,77.94,54.4,60.52,64.9,51.27,52.52,67.38,possible_plant_or_entity
+342,Western Region,Gujarat,State Sector,KUTCH LIG. TPS,,150.0,900,77,14.12,66.83,18.34,21.13,743,391.55,545.01,52.7,71.84,69.0,12.65,59.88,67.45,35.54,49.47,possible_plant_or_entity
+343,Western Region,Gujarat,State Sector,SIKKA REP. TPS,,500.0,1700,146,163.02,164.78,111.66,98.93,1393,724.56,1369.89,52.01,52.89,39.25,43.82,44.3,37.94,19.73,37.31,possible_plant_or_entity
+344,Western Region,Gujarat,State Sector,UKAI TPS,,1110.0,5900,473,481.56,366.37,101.81,131.44,4874,4342.16,4493.34,89.09,96.64,57.28,58.31,44.36,59.79,53.27,55.12,possible_plant_or_entity
+345,Western Region,Gujarat,State Sector,WANAKBORI TPS,,2270.0,10450,860,1322.75,965.12,153.81,137.06,8604,10358.1,8874.52,120.39,116.72,50.92,78.32,57.15,51.61,62.13,53.23,possible_plant_or_entity
+348,Western Region,Gujarat,State Sector,PIPAVAV CCPP,,702.0,500,43,0.0,0.0,0.0,0,429,200.31,6.56,46.69,3053.51,,,,,,,possible_plant_or_entity
+350,Western Region,Gujarat,State Sector,DHUVARAN CCPP,,594.72,360,31,38.56,0.0,124.39,0,301,247.33,0.0,82.17,0,,,,,,,possible_plant_or_entity
+351,Western Region,Gujarat,State Sector,UTRAN CCPP,,374.0,200,18,36.87,0.0,204.83,0,166,244.94,0.0,147.55,0,,,,,,,possible_plant_or_entity
+353,Western Region,Gujarat,State Sector,HAZIRA CCPP,,156.1,150,12,0.0,0.0,0.0,0,126,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+354,Western Region,Gujarat,State Sector,HAZIRA CCPP EXT,,351.0,200,17,0.0,0.0,0.0,0,166,15.03,0.84,9.05,1789.29,,,,,,,possible_plant_or_entity
+357,Western Region,Gujarat,State Sector,KADANA HPS,,240.0,330,26,31.89,27.37,122.65,116.51,287,222.66,316.06,77.58,70.45,,,,,,,possible_plant_or_entity
+358,Western Region,Gujarat,State Sector,UKAI HPS,,300.0,721,12,9.25,13.51,77.08,68.47,618,447.52,855.99,72.41,52.28,,,,,,,possible_plant_or_entity
+360,Western Region,Gujarat,State Sector,S SAROVAR CHPH HPS,,250.0,986,136,164.68,153.13,121.09,107.54,759,932.46,984.75,122.85,94.69,,,,,,,possible_plant_or_entity
+361,Western Region,Gujarat,State Sector,S SAROVAR RBPH HPS,,1200.0,2114,113,107.11,64.44,94.79,166.22,1908,2427.38,3267.68,127.22,74.28,,,,,,,possible_plant_or_entity
+364,Western Region,Gujarat,Pvt Sector,ADANI POWER LIMITED MUNDRA TPP - III,,1980.0,6500,523,1079.07,286.01,206.32,377.28,5423,10093.96,3174.27,186.13,317.99,35.5,73.25,19.42,37.29,69.42,21.83,possible_plant_or_entity
+365,Western Region,Gujarat,Pvt Sector,ADANI POWER LIMITED MUNDRA TPP - I & II,,2640.0,9600,774,1413.32,513.0,182.6,275.5,7923,8236.67,5016.55,103.96,164.19,39.41,71.96,26.12,40.87,42.48,25.87,possible_plant_or_entity
+367,Western Region,Gujarat,Pvt Sector,MUNDRA UMTPP,,4000.0,11500,966,1767.25,601.6,182.95,293.76,9490,16569.24,11613.27,174.6,142.68,32.46,59.38,20.22,32.31,56.4,39.53,possible_plant_or_entity
+369,Western Region,Gujarat,Pvt Sector,SALAYA TPP,,1200.0,2000,170,159.75,100.07,93.97,159.64,1672,3432.64,1348.82,205.3,254.49,19.04,17.89,11.21,18.97,38.95,15.31,possible_plant_or_entity
+371,Western Region,Gujarat,Pvt Sector,SURAT LIG. TPS,,500.0,2800,235,267.75,270.59,113.94,98.95,2304,2467.51,2342.19,107.1,105.35,63.17,71.98,72.74,62.75,67.2,63.79,possible_plant_or_entity
+373,Western Region,Gujarat,Pvt Sector,SABARMATI (D-F STATIONS),,362.0,2750,166,255.19,224.15,153.73,113.85,2269,2389.9,2306.65,105.33,103.61,61.63,94.75,83.23,85.35,89.9,86.76,possible_plant_or_entity
+376,Western Region,Gujarat,Pvt Sector,PEGUTHAN CCPP,,655.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+378,Western Region,Gujarat,Pvt Sector,ESSAR CCPP,,515.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+380,Western Region,Gujarat,Pvt Sector,BARODA CCPP,,160.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+381,Western Region,Gujarat,Pvt Sector,GIPCL. GT IMP,,0.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+383,Western Region,Gujarat,Pvt Sector,SUGEN CCPP,,1147.5,1700,135,265.18,59.71,196.43,444.11,1426,3082.12,1106.64,216.14,278.51,,,,,,,possible_plant_or_entity
+385,Western Region,Gujarat,Pvt Sector,DGEN MEGA CCPP,,1200.0,150,12,0.0,0.0,0.0,0,126,522.69,0.0,414.83,0,,,,,,,possible_plant_or_entity
+386,Western Region,Gujarat,Pvt Sector,UNOSUGEN CCPP,,382.5,500,43,75.77,0.0,176.21,0,417,1149.97,47.23,275.77,2434.83,,,,,,,possible_plant_or_entity
+389,Western Region,Gujarat,Central Sector,GANDHAR CCPP,,657.39,540,46,48.27,17.12,104.93,281.95,453,659.07,252.72,145.49,260.79,,,,,,,possible_plant_or_entity
+390,Western Region,Gujarat,Central Sector,KAWAS CCPP,,656.2,430,37,52.04,16.44,140.65,316.55,358,601.05,247.57,167.89,242.78,,,,,,,possible_plant_or_entity
+393,Western Region,Gujarat,Central Sector,KAKRAPARA,,1140.0,9014,820,617.14,337.44,75.26,182.89,7338,6180.67,3015.59,84.23,204.96,66.03,72.76,103.08,66.39,90.32,93.32,possible_plant_or_entity
+401,Western Region,Madhya Pradesh,State Sector,AMARKANTAK EXT TPS,,210.0,1650,140,154.97,136.24,110.69,113.75,1369,1505.99,1134.88,110.01,132.7,89.61,99.19,87.2,88.77,97.65,73.59,possible_plant_or_entity
+402,Western Region,Madhya Pradesh,State Sector,SANJAY GANDHI TPS,,1340.0,8550,792,680.26,801.07,85.89,84.92,6953,6933.39,7243.74,99.72,95.72,79.44,68.23,80.35,70.65,70.45,73.61,possible_plant_or_entity
+403,Western Region,Madhya Pradesh,State Sector,SATPURA TPS,,1330.0,3750,334,357.47,366.19,107.03,97.62,3092,3203.43,3269.93,103.6,97.97,33.75,36.13,37.01,31.66,32.8,33.48,possible_plant_or_entity
+404,Western Region,Madhya Pradesh,State Sector,SHREE SINGAJI TPP,,2520.0,13700,1155,1518.51,1331.23,131.47,114.07,11250,12211.16,10842.5,108.54,112.62,61.6,80.99,71.0,60.79,65.98,58.59,possible_plant_or_entity
+407,Western Region,Madhya Pradesh,State Sector,BANSAGAR-II HPS,,30.0,90,7,9.56,7.45,136.57,128.32,76,86.23,61.92,113.46,139.26,,,,,,,possible_plant_or_entity
+408,Western Region,Madhya Pradesh,State Sector,BANSAGAR-III HPS,,60.0,98,0,0.0,0.0,0.0,0,98,147.0,124.46,150.0,118.11,,,,,,,possible_plant_or_entity
+409,Western Region,Madhya Pradesh,State Sector,BANSAGAR TONS-I HPS,,315.0,1000,80,57.1,42.96,71.38,132.91,840,657.84,569.09,78.31,115.6,,,,,,,possible_plant_or_entity
+410,Western Region,Madhya Pradesh,State Sector,BARGI HPS,,90.0,420,35,29.04,22.9,82.97,126.81,350,410.25,354.16,117.21,115.84,,,,,,,possible_plant_or_entity
+411,Western Region,Madhya Pradesh,State Sector,GANDHI SAGAR HPS,,115.0,270,35,39.72,40.13,113.49,98.98,220,219.56,212.94,99.8,103.11,,,,,,,possible_plant_or_entity
+412,Western Region,Madhya Pradesh,State Sector,MADHIKHERA HPS,,60.0,116,10,0.0,9.97,0.0,0,106,45.82,149.15,43.23,30.72,,,,,,,possible_plant_or_entity
+413,Western Region,Madhya Pradesh,State Sector,RAJGHAT HPS,,45.0,88,5,12.31,14.5,246.2,84.9,78,87.44,109.45,112.1,79.89,,,,,,,possible_plant_or_entity
+416,Western Region,Madhya Pradesh,Pvt Sector,NIWARI TPP,,90.0,600,52,51.37,51.97,98.79,98.85,494,457.2,262.44,92.55,174.21,77.66,76.72,77.61,74.74,69.17,39.71,possible_plant_or_entity
+418,Western Region,Madhya Pradesh,Pvt Sector,MAHAN TPP,,1200.0,6000,502,685.18,222.35,136.49,308.15,4955,5680.46,2780.44,114.64,204.3,56.23,76.75,24.9,56.23,64.46,31.55,possible_plant_or_entity
+420,Western Region,Madhya Pradesh,Pvt Sector,BINA TPS,,500.0,3350,295,313.75,301.36,106.36,104.11,2742,2761.97,2405.95,100.73,114.8,79.3,84.34,81.01,74.67,75.22,65.52,possible_plant_or_entity
+421,Western Region,Madhya Pradesh,Pvt Sector,NIGRI TPP,,1320.0,9100,788,885.25,612.91,112.34,144.43,7554,8181.91,7241.04,108.31,112.99,80.24,90.14,62.41,77.92,84.4,74.7,possible_plant_or_entity
+423,Western Region,Madhya Pradesh,Pvt Sector,ANUPPUR TPP,,1250.0,8000,702,761.45,474.29,108.47,160.55,6761,7264.23,6172.5,107.44,117.69,78.63,81.88,51.0,76.72,79.13,67.24,possible_plant_or_entity
+425,Western Region,Madhya Pradesh,Pvt Sector,SASAN UMTPP,,3960.0,32400,2825,2854.95,2302.92,101.06,123.97,26932,26972.81,25101.46,100.15,107.46,95.88,96.9,78.16,92.61,92.75,86.31,possible_plant_or_entity
+428,Western Region,Madhya Pradesh,Pvt Sector,MAHESHWAR HPS,,0.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+431,Western Region,Madhya Pradesh,Central Sector,SEIONI TPP,,600.0,3800,316,339.4,329.4,107.41,103.04,3291,2965.93,3174.69,90.12,93.42,70.79,76.03,73.79,74.69,67.31,72.05,possible_plant_or_entity
+433,Western Region,Madhya Pradesh,Central Sector,GADARWARA TPP,,1600.0,10500,1018,983.09,944.31,96.57,104.11,8607,8241.81,8042.42,95.76,102.48,85.52,82.58,79.33,73.25,70.14,68.44,possible_plant_or_entity
+434,Western Region,Madhya Pradesh,Central Sector,KHARGONE STPP,,1320.0,8500,580,771.91,686.92,133.09,112.37,7146,6372.8,4678.67,89.18,136.21,59.06,78.6,69.95,73.72,65.74,48.26,possible_plant_or_entity
+435,Western Region,Madhya Pradesh,Central Sector,VINDHYACHAL STPS,,4760.0,38500,3431,3290.28,3265.97,95.9,100.74,32266,31242.01,31516.03,96.83,99.13,96.88,92.91,92.22,92.3,89.37,90.16,possible_plant_or_entity
+438,Western Region,Madhya Pradesh,Central Sector,INDIRA SAGAR HPS,,1000.0,2150,166,237.83,219.39,143.27,108.4,1888,2788.76,3212.14,147.71,86.82,,,,,,,possible_plant_or_entity
+439,Western Region,Madhya Pradesh,Central Sector,OMKARESHWAR HPS,,520.0,1115,92,114.92,101.9,124.91,112.78,979,1370.86,1553.35,140.03,88.25,,,,,,,possible_plant_or_entity
+446,Western Region,Maharashtra,State Sector,BHUSAWAL TPS,,1210.0,8600,772,654.93,603.84,84.84,108.46,7016,6392.96,5454.38,91.12,117.21,66.87,72.75,67.08,66.12,71.94,61.38,possible_plant_or_entity
+447,Western Region,Maharashtra,State Sector,CHANDRAPUR (MAHARASHTRA) STPS,,2920.0,18600,1645,1414.58,1254.67,85.99,112.75,15241,13329.22,12500.61,87.46,106.63,75.72,65.11,57.75,71.07,62.16,58.29,possible_plant_or_entity
+448,Western Region,Maharashtra,State Sector,KHAPARKHEDA TPS,,1340.0,7500,591,698.12,676.36,118.13,103.22,6199,6723.38,6416.29,108.46,104.79,59.28,70.02,67.84,62.99,68.32,65.2,possible_plant_or_entity
+449,Western Region,Maharashtra,State Sector,KORADI TPS,,2190.0,11650,1013,1346.89,1251.1,132.96,107.66,9569,10701.38,10020.78,111.83,106.79,62.17,82.66,76.78,59.5,66.54,62.31,possible_plant_or_entity
+450,Western Region,Maharashtra,State Sector,NASIK TPS,,630.0,3000,247,232.98,203.31,94.32,114.59,2484,2249.33,2259.14,90.55,99.57,52.7,49.71,43.38,53.69,48.62,48.83,possible_plant_or_entity
+451,Western Region,Maharashtra,State Sector,PARAS TPS,,500.0,3200,272,335.76,278.51,123.44,120.56,2640,2924.99,2464.88,110.8,118.67,73.12,90.26,74.87,71.9,79.66,67.13,possible_plant_or_entity
+452,Western Region,Maharashtra,State Sector,PARLI TPS,,750.0,3600,300,377.69,234.58,125.9,161.01,2987,3407.19,3252.05,114.07,104.77,53.76,67.69,42.04,54.23,61.86,59.04,possible_plant_or_entity
+455,Western Region,Maharashtra,State Sector,URAN CCPP,,672.0,2100,173,212.62,142.86,122.9,148.83,1747,1360.06,1255.89,77.85,108.29,,,,,,,possible_plant_or_entity
+458,Western Region,Maharashtra,State Sector,BHIRA TAIL RACE HPS,,80.0,85,6,0.0,0.0,0.0,0,75,75.31,76.1,100.41,98.96,,,,,,,possible_plant_or_entity
+459,Western Region,Maharashtra,State Sector,GHATGHAR PSS HPS,,250.0,384,35,24.73,18.27,70.66,135.36,317,81.5,85.6,25.71,95.21,,,,,,,possible_plant_or_entity
+460,Western Region,Maharashtra,State Sector,KOYNA DPH HPS,,36.0,130,10,22.19,9.83,221.9,225.74,103,123.43,119.45,119.83,103.33,,,,,,,possible_plant_or_entity
+461,Western Region,Maharashtra,State Sector,KOYNA-I&II HPS,,600.0,800,62,75.64,103.99,122.0,72.74,645,877.87,1012.12,136.1,86.74,,,,,,,possible_plant_or_entity
+462,Western Region,Maharashtra,State Sector,KOYNA-III HPS,,320.0,568,42,32.14,45.65,76.52,70.41,469,489.25,741.62,104.32,65.97,,,,,,,possible_plant_or_entity
+463,Western Region,Maharashtra,State Sector,KOYNA-IV HPS,,1000.0,1667,140,72.79,106.8,51.99,68.16,1327,1199.99,992.11,90.43,120.95,,,,,,,possible_plant_or_entity
+464,Western Region,Maharashtra,State Sector,TILLARI HPS,,60.0,110,11,0.0,5.8,0.0,0,88,23.26,105.89,26.43,21.97,,,,,,,possible_plant_or_entity
+465,Western Region,Maharashtra,State Sector,VAITARNA HPS,,60.0,144,26,3.23,6.0,12.42,53.83,92,110.94,116.7,120.59,95.06,,,,,,,possible_plant_or_entity
+467,Western Region,Maharashtra,State Sector,PENCH HPS,,160.0,325,18,33.11,25.67,183.94,128.98,289,349.51,314.18,120.94,111.25,,,,,,,possible_plant_or_entity
+470,Western Region,Maharashtra,Pvt Sector,DAHANU TPS,,500.0,3800,280,200.92,282.99,71.76,71,3130,2676.31,2885.96,85.51,92.74,75.27,54.01,76.07,85.24,72.88,78.59,possible_plant_or_entity
+472,Western Region,Maharashtra,Pvt Sector,MIHAN TPS,,246.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+474,Western Region,Maharashtra,Pvt Sector,ADANI POWER LIMITED TIRODA TPP,,3300.0,23800,1684,1695.28,1814.09,100.67,93.45,19622,17407.28,18452.71,88.71,94.33,68.59,69.05,73.89,80.96,71.83,76.14,possible_plant_or_entity
+476,Western Region,Maharashtra,Pvt Sector,DHARIWAL TPP,,600.0,3700,181,387.16,384.39,213.9,100.72,3031,3618.44,3565.68,119.38,101.48,40.55,86.73,86.11,68.79,82.12,80.92,possible_plant_or_entity
+478,Western Region,Maharashtra,Pvt Sector,GEPL TPP Ph-I,,120.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+480,Western Region,Maharashtra,Pvt Sector,GMR WARORA TPS,,600.0,4200,388,269.92,382.74,69.57,70.52,3431,3590.04,3528.26,104.64,101.75,86.92,60.47,85.74,77.86,81.47,80.07,possible_plant_or_entity
+482,Western Region,Maharashtra,Pvt Sector,BELA TPS,,270.0,1000,78,160.42,123.32,205.67,130.08,838,1470.33,454.77,175.46,323.31,38.83,79.86,61.39,42.26,74.15,22.93,possible_plant_or_entity
+484,Western Region,Maharashtra,Pvt Sector,JSW RATNAGIRI TPP,,300.0,1000,85,190.98,167.77,224.68,113.83,876,1654.83,397.51,188.91,416.3,38.08,85.56,75.17,39.76,75.11,18.04,possible_plant_or_entity
+486,Western Region,Maharashtra,Pvt Sector,LANCO VIDARBHA TPP,,0.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+488,Western Region,Maharashtra,Pvt Sector,AMRAVATI TPS,,1350.0,8550,718,858.82,812.72,119.61,105.67,7008,7964.63,7380.75,113.65,107.91,71.49,85.51,80.92,70.69,80.33,74.44,possible_plant_or_entity
+490,Western Region,Maharashtra,Pvt Sector,SHIRPUR TPP,,300.0,0,0,34.45,0.0,0.0,0,0,128.23,0.0,0.0,0,0.0,23.93,0.0,0.0,10.94,0.0,possible_plant_or_entity
+492,Western Region,Maharashtra,Pvt Sector,NASIK (P) TPS,,1350.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+494,Western Region,Maharashtra,Pvt Sector,TROMBAY TPS,,750.0,3700,260,355.69,238.94,136.8,148.86,3062,3565.88,3560.58,116.46,100.15,46.59,63.74,42.82,55.59,64.74,64.64,possible_plant_or_entity
+496,Western Region,Maharashtra,Pvt Sector,BUTIBORI TPP,,600.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+498,Western Region,Maharashtra,Pvt Sector,WARDHA WARORA TPP,,540.0,2600,214,373.6,267.98,174.58,139.41,2156,3127.11,2259.43,145.04,138.4,53.27,92.99,66.7,54.37,78.85,56.97,possible_plant_or_entity
+501,Western Region,Maharashtra,Pvt Sector,MANGAON CCPP,,388.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+503,Western Region,Maharashtra,Pvt Sector,TROMBAY CCPP,,180.0,500,41,89.21,73.4,217.59,121.54,415,762.88,503.57,183.83,151.49,,,,,,,possible_plant_or_entity
+506,Western Region,Maharashtra,Pvt Sector,BHANDARDHARA HPS ST-II,,34.0,36,3,0.64,0.0,21.33,0,26,19.89,16.34,76.5,121.73,,,,,,,possible_plant_or_entity
+508,Western Region,Maharashtra,Pvt Sector,BHIRA HPS,,150.0,452,36,23.5,25.67,65.28,91.55,385,382.24,343.11,99.28,111.4,,,,,,,possible_plant_or_entity
+509,Western Region,Maharashtra,Pvt Sector,BHIRA PSS HPS,,150.0,448,35,40.22,42.39,114.91,94.88,381,457.78,484.45,120.15,94.49,,,,,,,possible_plant_or_entity
+510,Western Region,Maharashtra,Pvt Sector,BHIVPURI HPS,,75.0,285,32,35.77,32.21,111.78,111.05,221,245.64,267.46,111.15,91.84,,,,,,,possible_plant_or_entity
+511,Western Region,Maharashtra,Pvt Sector,KHOPOLI HPS,,72.0,285,22,21.82,18.06,99.18,120.82,242,242.36,253.71,100.15,95.53,,,,,,,possible_plant_or_entity
+514,Western Region,Maharashtra,Central Sector,MAUDA TPS,,2320.0,15600,1264,1487.41,1408.49,117.67,105.6,13048,12201.31,11930.13,93.51,102.27,73.23,86.17,81.6,76.58,71.61,70.02,possible_plant_or_entity
+515,Western Region,Maharashtra,Central Sector,SOLAPUR STPS,,1320.0,6900,565,598.99,540.37,106.02,110.85,5720,6031.37,4538.5,105.44,132.89,57.53,60.99,55.02,59.01,62.22,46.82,possible_plant_or_entity
+518,Western Region,Maharashtra,Central Sector,RATNAGIRI CCPP,,1967.08,1050,96,186.19,0.0,193.95,0,864,1021.26,302.88,118.2,337.18,,,,,,,possible_plant_or_entity
+521,Western Region,Maharashtra,Central Sector,TARAPUR,,1400.0,8151,460,546.95,779.33,118.9,70.18,6531,6915.92,7642.38,105.89,90.49,44.16,52.51,74.82,63.52,67.27,74.33,possible_plant_or_entity
+529,Southern Region,Andhra Pradesh,State Sector,Dr. N.TATA RAO TPS,,2560.0,13500,1235,1182.68,1050.6,95.76,112.57,10867,9822.38,8985.83,90.39,109.31,64.84,74.14,80.23,57.8,73.33,69.52,possible_plant_or_entity
+530,Southern Region,Andhra Pradesh,State Sector,RAYALASEEMA TPS,,1650.0,9500,750,963.02,835.93,128.4,115.2,7888,8621.27,7542.65,109.3,114.3,61.09,78.45,68.09,65.1,71.15,62.25,possible_plant_or_entity
+532,Southern Region,Andhra Pradesh,State Sector,DAMODARAM SANJEEVAIAH TPS,,2400.0,9000,761,580.62,435.02,76.3,133.47,7397,7827.82,4857.05,105.82,161.16,42.62,28.59,36.54,41.97,45.18,41.34,possible_plant_or_entity
+535,Southern Region,Andhra Pradesh,State Sector,JEGURUPADU CCPP PH I,,235.4,200,16,0.0,0.0,0.0,0,168,0.0,244.66,0.0,0,,,,,,,possible_plant_or_entity
+538,Southern Region,Andhra Pradesh,State Sector,LOWER SILERU HPS,,460.0,1084,94,89.4,79.99,95.11,111.76,873,904.58,875.67,103.62,103.3,,,,,,,possible_plant_or_entity
+539,Southern Region,Andhra Pradesh,State Sector,NAGARJUN SGR RBC EXTN. HPS,,0.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+540,Southern Region,Andhra Pradesh,State Sector,NAGARJUN SGR RBC HPS,,90.0,128,10,0.0,39.54,0.0,0,118,0.09,256.56,0.08,0.04,,,,,,,possible_plant_or_entity
+541,Southern Region,Andhra Pradesh,State Sector,NAGARJUN SGR TPD,,50.0,90,9,0.0,4.57,0.0,0,82,0.68,90.02,0.83,0.76,,,,,,,possible_plant_or_entity
+542,Southern Region,Andhra Pradesh,State Sector,SRISAILAM HPS,,770.0,1047,50,0.0,54.88,0.0,0,896,6.07,1833.61,0.68,0.33,,,,,,,possible_plant_or_entity
+543,Southern Region,Andhra Pradesh,State Sector,UPPER SILERU HPS,,240.0,470,46,44.55,35.93,96.85,123.99,358,335.03,287.35,93.58,116.59,,,,,,,possible_plant_or_entity
+545,Southern Region,Andhra Pradesh,State Sector,POLAVARAM HPS,,,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+548,Southern Region,Andhra Pradesh,Pvt Sector,VIZAG TPP,,1040.0,3800,317,411.48,366.96,129.8,112.13,3148,4665.3,3923.32,148.2,118.91,40.97,53.18,47.43,41.22,61.08,51.37,possible_plant_or_entity
+550,Southern Region,Andhra Pradesh,Pvt Sector,LVS POWER DG,,36.8,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+552,Southern Region,Andhra Pradesh,Pvt Sector,THAMMINAPATNAM TPS,,300.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+554,Southern Region,Andhra Pradesh,Pvt Sector,PAINAMPURAM TPP,,1320.0,9300,788,865.96,735.32,109.89,117.77,7697,7847.53,7237.0,101.96,108.44,80.24,88.18,74.87,79.4,80.95,74.65,possible_plant_or_entity
+555,Southern Region,Andhra Pradesh,Pvt Sector,SGPL TPP,,1320.0,8500,781,646.49,583.52,82.78,110.79,6926,7844.92,6564.67,113.27,119.5,79.53,65.83,59.42,71.45,80.92,67.72,possible_plant_or_entity
+557,Southern Region,Andhra Pradesh,Pvt Sector,SIMHAPURI TPS,,600.0,0,0,282.41,36.87,0.0,765.96,0,2439.52,36.87,0.0,6616.54,0.0,63.26,8.26,0.0,55.36,0.84,possible_plant_or_entity
+560,Southern Region,Andhra Pradesh,Pvt Sector,VIJJESWARAM CCPP,,272.0,500,40,0.0,0.0,0.0,0,415,0.0,365.34,0.0,0,,,,,,,possible_plant_or_entity
+562,Southern Region,Andhra Pradesh,Pvt Sector,PEDDAPURAM CCPP,,220.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+564,Southern Region,Andhra Pradesh,Pvt Sector,GAUTAMI CCPP,,464.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+566,Southern Region,Andhra Pradesh,Pvt Sector,GMR Energy Ltd - Kakinada,,220.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+568,Southern Region,Andhra Pradesh,Pvt Sector,GREL CCPP (Rajahmundry),,768.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+570,Southern Region,Andhra Pradesh,Pvt Sector,JEGURUPADU CCPP PH II,,220.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+572,Southern Region,Andhra Pradesh,Pvt Sector,KONASEEMA CCPP,,445.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+574,Southern Region,Andhra Pradesh,Pvt Sector,KONDAPALLI CCPP,,368.14,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+575,Southern Region,Andhra Pradesh,Pvt Sector,KONDAPALLI EXTN CCPP,,366.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+576,Southern Region,Andhra Pradesh,Pvt Sector,KONDAPALLI ST-3 CCPP,,742.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+578,Southern Region,Andhra Pradesh,Pvt Sector,GODAVARI CCPP,,208.0,400,32,0.0,0.0,0.0,0,336,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+580,Southern Region,Andhra Pradesh,Pvt Sector,VEMAGIRI CCPP,,370.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+583,Southern Region,Andhra Pradesh,Pvt Sector,PINNAPURAM HPS,,,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+586,Southern Region,Andhra Pradesh,Central Sector,SIMHADRI,,2000.0,13600,1193,1180.73,1170.08,98.97,100.91,11174,9505.74,10351.24,85.07,91.83,80.17,79.35,78.63,76.08,64.72,70.47,possible_plant_or_entity
+593,Southern Region,Karnataka,State Sector,BELLARY TPS,,1700.0,9000,758,749.93,736.06,98.94,101.88,7417,6693.35,5633.62,90.24,118.81,59.93,59.29,58.2,59.41,53.61,45.12,possible_plant_or_entity
+594,Southern Region,Karnataka,State Sector,RAICHUR TPS,,1720.0,8500,635,851.47,643.25,134.09,132.37,7180,6342.9,5051.11,88.34,125.57,49.62,66.54,50.27,56.84,50.21,39.99,possible_plant_or_entity
+596,Southern Region,Karnataka,State Sector,YERMARUS TPP,,1600.0,6000,482,517.3,687.34,107.32,75.26,5019,5073.41,3743.27,101.08,135.53,40.49,43.46,57.74,42.71,43.18,31.86,possible_plant_or_entity
+599,Southern Region,Karnataka,State Sector,YELAHANKA CCPP,,0.0,500,42,0.0,0.0,0.0,0,417,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+602,Southern Region,Karnataka,State Sector,HAMPI HPS,,36.0,79,8,0.0,12.66,0.0,0,67,59.95,79.0,89.48,75.89,,,,,,,possible_plant_or_entity
+603,Southern Region,Karnataka,State Sector,T B DAM HPS,,36.0,81,8,0.0,5.77,0.0,0,68,33.49,78.09,49.25,42.89,,,,,,,possible_plant_or_entity
+605,Southern Region,Karnataka,State Sector,ALMATTI DPH HPS,,290.0,510,25,0.0,24.97,0.0,0,482,237.32,584.43,49.24,40.61,,,,,,,possible_plant_or_entity
+606,Southern Region,Karnataka,State Sector,BHADRA HPS,,26.0,60,6,0.93,9.16,15.5,10.15,47,21.78,83.12,46.34,26.2,,,,,,,possible_plant_or_entity
+607,Southern Region,Karnataka,State Sector,GERUSUPPA HPS,,240.0,548,42,17.51,43.28,41.69,40.46,450,303.33,471.54,67.41,64.33,,,,,,,possible_plant_or_entity
+608,Southern Region,Karnataka,State Sector,GHAT PRABHA HPS,,32.0,86,9,6.21,11.37,69.0,54.62,73,35.93,70.24,49.22,51.15,,,,,,,possible_plant_or_entity
+609,Southern Region,Karnataka,State Sector,JOG HPS,,139.2,350,25,18.44,35.49,73.76,51.96,295,294.26,469.34,99.75,62.7,,,,,,,possible_plant_or_entity
+610,Southern Region,Karnataka,State Sector,KADRA HPS,,150.0,400,25,10.24,18.1,40.96,56.57,351,256.05,331.12,72.95,77.33,,,,,,,possible_plant_or_entity
+611,Southern Region,Karnataka,State Sector,KALINADI HPS,,900.0,3000,245,125.88,207.28,51.38,60.73,2525,2160.24,2444.36,85.55,88.38,,,,,,,possible_plant_or_entity
+612,Southern Region,Karnataka,State Sector,KALINADI SUPA HPS,,100.0,406,47,27.13,42.54,57.72,63.78,289,348.73,289.23,120.67,120.57,,,,,,,possible_plant_or_entity
+613,Southern Region,Karnataka,State Sector,KODASALI HPS,,120.0,400,29,12.39,20.72,42.72,59.8,344,248.53,310.05,72.25,80.16,,,,,,,possible_plant_or_entity
+614,Southern Region,Karnataka,State Sector,LIGANAMAKKI HPS,,55.0,301,30,10.03,16.43,33.43,61.05,236,128.86,201.49,54.6,63.95,,,,,,,possible_plant_or_entity
+615,Southern Region,Karnataka,State Sector,MUNIRABAD HPS,,28.0,96,9,0.0,11.6,0.0,0,87,31.63,102.29,36.36,30.92,,,,,,,possible_plant_or_entity
+616,Southern Region,Karnataka,State Sector,SHARAVATHI HPS,,1035.0,4800,403,206.59,459.7,51.26,44.94,3864,2872.08,4272.94,74.33,67.22,,,,,,,possible_plant_or_entity
+617,Southern Region,Karnataka,State Sector,SIVASAMUNDRUM HPS,,42.0,225,11,12.01,20.68,109.18,58.08,211,156.88,253.47,74.35,61.89,,,,,,,possible_plant_or_entity
+618,Southern Region,Karnataka,State Sector,VARAHI HPS,,460.0,1060,90,37.92,115.61,42.13,32.8,850,559.05,1039.36,65.77,53.79,,,,,,,possible_plant_or_entity
+621,Southern Region,Karnataka,Pvt Sector,ADANI POWER LIMITED UDUPI TPP,,1200.0,1800,158,682.78,158.28,432.14,431.37,1494,4601.03,689.98,307.97,666.84,17.7,76.48,17.73,16.95,52.21,7.83,possible_plant_or_entity
+623,Southern Region,Karnataka,Pvt Sector,BELLARY DG,,25.2,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+625,Southern Region,Karnataka,Pvt Sector,TORANGALLU TPS(SBU-I),,260.0,1300,109,90.94,156.87,83.43,57.97,1079,1457.79,1537.39,135.11,94.82,56.35,47.01,81.09,56.51,76.35,80.52,possible_plant_or_entity
+626,Southern Region,Karnataka,Pvt Sector,TORANGALLU TPS(SBU-II),,600.0,1900,159,220.01,150.96,138.37,145.74,1576,2155.37,1543.08,136.76,139.68,35.62,49.29,33.82,35.77,48.91,35.02,possible_plant_or_entity
+629,Southern Region,Karnataka,Central Sector,KUDGI STPP,,2400.0,12850,1088,1110.55,1070.62,102.07,103.73,10516,9852.52,9182.39,93.69,107.3,60.93,62.19,59.96,59.66,55.9,52.1,possible_plant_or_entity
+632,Southern Region,Karnataka,Central Sector,KAIGA,,880.0,6256,557,625.68,674.7,112.33,92.73,5124,6188.58,6180.12,120.78,100.14,85.07,95.56,103.05,79.29,95.76,95.63,possible_plant_or_entity
+640,Southern Region,Kerala,State Sector,BRAMHAPURAM DG,,63.96,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+641,Southern Region,Kerala,State Sector,KOZHIKODE DG,,96.0,0,0,0.0,0.0,0.0,0,0,0.0,0.12,0.0,0,,,,,,,possible_plant_or_entity
+644,Southern Region,Kerala,State Sector,IDAMALAYAR HPS,,75.0,380,28,24.76,31.42,88.43,78.8,313,148.64,355.0,47.49,41.87,,,,,,,possible_plant_or_entity
+645,Southern Region,Kerala,State Sector,IDUKKI HPS,,780.0,2632,183,116.19,235.72,63.49,49.29,2098,1361.01,2809.01,64.87,48.45,,,,,,,possible_plant_or_entity
+646,Southern Region,Kerala,State Sector,KAKKAD HPS,,50.0,271,18,15.64,13.92,86.89,112.36,226,153.74,213.58,68.03,71.98,,,,,,,possible_plant_or_entity
+647,Southern Region,Kerala,State Sector,KUTTIYADI ADDL EXTN,,100.0,0,0,16.95,25.9,0.0,65.42,0,235.43,372.88,0.0,63.14,,,,,,,possible_plant_or_entity
+648,Southern Region,Kerala,State Sector,KUTTIYADI EXTN HPS,,50.0,0,0,15.57,0.0,0.0,0,0,123.62,156.68,0.0,78.9,,,,,,,possible_plant_or_entity
+649,Southern Region,Kerala,State Sector,KUTTIYADI HPS,,75.0,752,50,9.48,8.69,18.96,109.09,668,80.83,184.7,12.1,43.76,,,,,,,possible_plant_or_entity
+650,Southern Region,Kerala,State Sector,LOWER PERIYAR HPS,,180.0,624,19,25.52,13.97,134.32,182.68,591,458.1,659.33,77.51,69.48,,,,,,,possible_plant_or_entity
+651,Southern Region,Kerala,State Sector,NARIAMANGLAM HPS,,52.65,351,14,12.69,8.06,90.64,157.44,324,167.18,226.58,51.6,73.78,,,,,,,possible_plant_or_entity
+652,Southern Region,Kerala,State Sector,PALLIVASAL HPS,,37.5,162,14,11.61,10.12,82.93,114.72,131,129.94,126.35,99.19,102.84,,,,,,,possible_plant_or_entity
+653,Southern Region,Kerala,State Sector,PALLIVASAL NEW HPS,,,86,7,0.0,0.0,0.0,0,71,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+654,Southern Region,Kerala,State Sector,PANNIAR HPS,,30.0,172,10,12.28,9.8,122.8,125.31,152,142.73,172.69,93.9,82.65,,,,,,,possible_plant_or_entity
+655,Southern Region,Kerala,State Sector,PORINGALKUTTU HPS,,32.0,319,13,3.39,3.0,26.08,113,296,89.48,147.47,30.23,60.68,,,,,,,possible_plant_or_entity
+656,Southern Region,Kerala,State Sector,SABARIGIRI HPS,,300.0,1401,93,100.59,91.24,108.16,110.25,1134,885.3,1335.5,78.07,66.29,,,,,,,possible_plant_or_entity
+657,Southern Region,Kerala,State Sector,SENGULAM HPS,,48.0,182,18,9.47,0.0,52.61,0,146,115.0,126.55,78.77,90.87,,,,,,,possible_plant_or_entity
+658,Southern Region,Kerala,State Sector,SHOLAYAR HPS,,54.0,237,25,21.25,18.26,85.0,116.37,187,199.83,172.8,106.86,115.64,,,,,,,possible_plant_or_entity
+659,Southern Region,Kerala,State Sector,THOTTIYAR HPS,,0.0,99,0,0.0,0.0,0.0,0,99,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+662,Southern Region,Kerala,Pvt Sector,COCHIN CCPP (Liq.),,174.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+665,Southern Region,Kerala,Central Sector,R. GANDHI CCPP (Liq.),,359.58,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+672,Southern Region,Lakshadweep,State Sector,LAKSHDWEEP DG,,26.83,0,0,5.4,4.8,0.0,112.5,0,53.2,4.8,0.0,1108.33,,,,,,,possible_plant_or_entity
+678,Southern Region,Puducherry,State Sector,KARAIKAL CCPP,,32.5,250,19,15.88,16.3,83.58,97.42,213,193.48,193.12,90.84,100.19,,,,,,,possible_plant_or_entity
+683,Southern Region,Tamil Nadu,State Sector,ENNORE SCTPP,,,100,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+684,Southern Region,Tamil Nadu,State Sector,METTUR TPS,,840.0,5000,436,522.5,560.68,119.84,93.19,4141,4788.89,4461.66,115.65,107.33,69.76,83.61,89.71,67.13,77.63,72.32,possible_plant_or_entity
+685,Southern Region,Tamil Nadu,State Sector,METTUR TPS - II,,600.0,3000,264,296.63,251.53,112.36,117.93,2460,2652.95,2440.02,107.84,108.73,59.14,66.45,56.35,55.83,60.21,55.37,possible_plant_or_entity
+686,Southern Region,Tamil Nadu,State Sector,NORTH CHENNAI TPS,,1830.0,12450,1149,891.14,764.6,77.56,116.55,10184,7801.74,6713.01,76.61,116.22,58.72,65.45,56.16,52.73,58.05,49.95,possible_plant_or_entity
+687,Southern Region,Tamil Nadu,State Sector,TUTICORIN TPS,,1050.0,6000,491,493.76,622.36,100.56,79.34,4920,5165.32,4528.06,104.99,114.07,62.85,63.21,79.67,63.8,66.98,58.72,possible_plant_or_entity
+688,Southern Region,Tamil Nadu,State Sector,UDANGUDI TPP,,0.0,100,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+691,Southern Region,Tamil Nadu,State Sector,BASIN BRIDGE GT (Liq.),,120.0,0,0,0.0,0.0,0.0,0,0,0.0,0.83,0.0,0,,,,,,,possible_plant_or_entity
+692,Southern Region,Tamil Nadu,State Sector,KOVIKALPAL CCPP,,107.88,200,16,0.0,19.51,0.0,0,166,47.27,142.93,28.48,33.07,,,,,,,possible_plant_or_entity
+693,Southern Region,Tamil Nadu,State Sector,KUTTALAM CCPP,,100.0,450,38,66.31,56.86,174.5,116.62,371,577.05,403.27,155.54,143.09,,,,,,,possible_plant_or_entity
+694,Southern Region,Tamil Nadu,State Sector,VALUTHUR CCPP,,186.2,1250,107,102.99,72.78,96.25,141.51,1024,962.93,855.61,94.04,112.54,,,,,,,possible_plant_or_entity
+697,Southern Region,Tamil Nadu,State Sector,ALIYAR HPS,,60.0,130,11,4.72,17.52,42.91,26.94,114,92.22,156.07,80.89,59.09,,,,,,,possible_plant_or_entity
+698,Southern Region,Tamil Nadu,State Sector,BHAWANI BARRAGE-II HPS,,30.0,68,6,0.0,12.78,0.0,0,66,50.88,102.63,77.09,49.58,,,,,,,possible_plant_or_entity
+699,Southern Region,Tamil Nadu,State Sector,BHAWANI BARRAGE-III HPS,,30.0,68,6,0.0,10.81,0.0,0,66,33.45,65.09,50.68,51.39,,,,,,,possible_plant_or_entity
+700,Southern Region,Tamil Nadu,State Sector,BHAWANI KATTAL,,30.0,36,3,0.6,32.08,20.0,1.87,36,78.1,127.91,216.94,61.06,,,,,,,possible_plant_or_entity
+701,Southern Region,Tamil Nadu,State Sector,KADAMPARI HPS,,400.0,378,28,35.61,41.67,127.18,85.46,322,83.78,206.32,26.02,40.61,,,,,,,possible_plant_or_entity
+702,Southern Region,Tamil Nadu,State Sector,KODAYAR-I HPS,,60.0,10,0,17.97,24.42,0.0,73.59,0,92.86,221.68,0.0,41.89,,,,,,,possible_plant_or_entity
+703,Southern Region,Tamil Nadu,State Sector,KODAYAR-II HPS,,40.0,65,5,0.0,0.0,0.0,0,57,6.91,70.75,12.12,9.77,,,,,,,possible_plant_or_entity
+704,Southern Region,Tamil Nadu,State Sector,KUNDAH-I HPS,,60.0,212,16,16.73,33.54,104.56,49.88,178,211.69,218.14,118.93,97.04,,,,,,,possible_plant_or_entity
+705,Southern Region,Tamil Nadu,State Sector,KUNDAH-II HPS,,175.0,500,42,44.86,77.81,106.81,57.65,422,554.19,618.28,131.32,89.63,,,,,,,possible_plant_or_entity
+706,Southern Region,Tamil Nadu,State Sector,KUNDAH-III HPS,,180.0,331,22,29.63,48.08,134.68,61.63,287,343.28,389.87,119.61,88.05,,,,,,,possible_plant_or_entity
+707,Southern Region,Tamil Nadu,State Sector,KUNDAH-IV HPS,,100.0,150,12,4.4,6.91,36.67,63.68,128,88.26,150.36,68.95,58.7,,,,,,,possible_plant_or_entity
+708,Southern Region,Tamil Nadu,State Sector,KUNDAH-V HPS,,40.0,40,3,3.34,5.05,111.33,66.14,36,65.92,45.23,183.11,145.74,,,,,,,possible_plant_or_entity
+709,Southern Region,Tamil Nadu,State Sector,LOWER METTUR-I HPS,,30.0,62,6,0.06,12.81,1.0,0.47,58,48.53,96.58,83.67,50.25,,,,,,,possible_plant_or_entity
+710,Southern Region,Tamil Nadu,State Sector,LOWER METTUR-II HPS,,30.0,62,6,0.0,12.49,0.0,0,58,47.21,91.71,81.4,51.48,,,,,,,possible_plant_or_entity
+711,Southern Region,Tamil Nadu,State Sector,LOWER METTUR-III HPS,,30.0,62,6,0.0,12.01,0.0,0,58,46.92,86.2,80.9,54.43,,,,,,,possible_plant_or_entity
+712,Southern Region,Tamil Nadu,State Sector,LOWER METTUR-IV HPS,,30.0,62,6,0.0,9.71,0.0,0,58,38.74,66.47,66.79,58.28,,,,,,,possible_plant_or_entity
+713,Southern Region,Tamil Nadu,State Sector,METTUR DAM HPS,,50.0,130,7,3.68,18.6,52.57,19.78,118,72.94,209.76,61.81,34.77,,,,,,,possible_plant_or_entity
+714,Southern Region,Tamil Nadu,State Sector,METTUR TUNNEL HPS,,200.0,301,20,0.02,58.01,0.1,0.03,299,139.22,797.06,46.56,17.47,,,,,,,possible_plant_or_entity
+715,Southern Region,Tamil Nadu,State Sector,MOYAR HPS,,36.0,79,5,7.44,8.58,148.8,86.71,67,79.82,107.72,119.13,74.1,,,,,,,possible_plant_or_entity
+716,Southern Region,Tamil Nadu,State Sector,PAPANASAM HPS,,32.0,120,12,16.96,14.04,141.33,120.8,108,74.47,112.16,68.95,66.4,,,,,,,possible_plant_or_entity
+717,Southern Region,Tamil Nadu,State Sector,PARSON`S VALLEY HPS,,30.0,40,2,0.44,0.0,22.0,0,35,23.87,44.66,68.2,53.45,,,,,,,possible_plant_or_entity
+718,Southern Region,Tamil Nadu,State Sector,PERIYAR HPS,,161.0,475,45,52.91,88.59,117.58,59.72,448,332.33,597.26,74.18,55.64,,,,,,,possible_plant_or_entity
+719,Southern Region,Tamil Nadu,State Sector,PYKARA HPS,,59.2,35,3,0.0,3.24,0.0,0,30,3.07,30.9,10.23,9.94,,,,,,,possible_plant_or_entity
+720,Southern Region,Tamil Nadu,State Sector,PYKARA ULTMATE HPS,,150.0,301,28,24.39,35.92,87.11,67.9,255,268.02,395.07,105.11,67.84,,,,,,,possible_plant_or_entity
+721,Southern Region,Tamil Nadu,State Sector,SARKARPATHY HPS,,30.0,117,11,6.86,15.22,62.36,45.07,98,50.14,88.98,51.16,56.35,,,,,,,possible_plant_or_entity
+722,Southern Region,Tamil Nadu,State Sector,SHOLAYAR HPS (TN),,70.0,300,20,0.0,48.34,0.0,0,284,202.87,298.19,71.43,68.03,,,,,,,possible_plant_or_entity
+723,Southern Region,Tamil Nadu,State Sector,SURULIYAR HPS,,35.0,86,13,6.12,0.0,47.08,0,66,8.03,0.0,12.17,0,,,,,,,possible_plant_or_entity
+726,Southern Region,Tamil Nadu,Pvt Sector,MUTHIARA TPP,,1200.0,2000,193,503.86,100.25,261.07,502.6,1626,4323.19,1898.81,265.88,227.68,21.62,56.44,11.23,18.45,49.06,21.55,possible_plant_or_entity
+728,Southern Region,Tamil Nadu,Pvt Sector,TUTICORIN (P) TPP,,300.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+730,Southern Region,Tamil Nadu,Pvt Sector,ITPCL TPP,,1200.0,4000,346,732.26,0.47,211.64,155800,3272,5922.44,1999.46,181.0,296.2,38.75,82.02,0.05,37.13,67.2,22.69,possible_plant_or_entity
+732,Southern Region,Tamil Nadu,Pvt Sector,SAMAYANALLUR DG,,106.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+734,Southern Region,Tamil Nadu,Pvt Sector,OPG Power Generation Private Limited,,414.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+736,Southern Region,Tamil Nadu,Pvt Sector,SAMALPATTI DG,,105.7,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+738,Southern Region,Tamil Nadu,Pvt Sector,TUTICORIN TPP ST-IV,,525.0,2000,169,279.34,0.0,165.29,0,1647,2499.56,922.46,151.76,270.97,43.27,71.52,0.0,42.72,64.83,23.93,possible_plant_or_entity
+740,Southern Region,Tamil Nadu,Pvt Sector,NEYVELI TPS(Z),,250.0,1600,129,159.28,1.2,123.47,13273.33,1336,1181.18,986.5,88.41,119.73,69.35,85.63,0.65,72.77,64.33,53.73,possible_plant_or_entity
+743,Southern Region,Tamil Nadu,Pvt Sector,KARUPPUR CCPP,,119.8,200,16,0.0,0.0,0.0,0,166,0.0,55.15,0.0,0,,,,,,,possible_plant_or_entity
+745,Southern Region,Tamil Nadu,Pvt Sector,VALANTARVY CCPP,,52.8,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+747,Southern Region,Tamil Nadu,Pvt Sector,P.NALLUR CCPP,,330.5,100,8,0.0,0.0,0.0,0,83,0.0,69.11,0.0,0,,,,,,,possible_plant_or_entity
+750,Southern Region,Tamil Nadu,Central Sector,NEYVELI ( EXT) TPS,,420.0,3000,271,299.93,247.87,110.68,121,2451,2273.65,2602.15,92.76,87.38,86.73,95.98,79.32,79.46,73.71,84.36,possible_plant_or_entity
+751,Southern Region,Tamil Nadu,Central Sector,NEYVELI NEW TPP,,1000.0,6200,579,695.99,600.89,120.21,115.83,4982,5847.71,5847.86,117.38,100,77.82,93.55,80.76,67.84,79.63,79.63,possible_plant_or_entity
+752,Southern Region,Tamil Nadu,Central Sector,NEYVELI TPS-II,,1470.0,9100,773,517.31,544.74,66.92,94.96,7400,4464.48,6714.12,60.33,66.49,70.68,47.3,49.81,68.55,41.35,62.19,possible_plant_or_entity
+753,Southern Region,Tamil Nadu,Central Sector,NEYVELI TPS-II EXP,,500.0,2500,201,168.67,80.99,83.92,208.26,2014,1851.03,1682.8,91.91,110,54.03,45.34,21.77,54.85,50.41,45.83,possible_plant_or_entity
+755,Southern Region,Tamil Nadu,Central Sector,VALLUR TPP,,1500.0,9500,659,310.51,656.31,47.12,47.31,7819,6053.59,7711.96,77.42,78.5,59.05,27.82,58.81,70.98,54.95,70.01,possible_plant_or_entity
+757,Southern Region,Tamil Nadu,Central Sector,NTPL TUTICORIN TPP,,1000.0,7000,647,409.75,538.87,63.33,76.04,5736,4530.16,4844.92,78.98,93.5,86.96,55.08,72.43,78.1,61.69,65.97,possible_plant_or_entity
+760,Southern Region,Tamil Nadu,Central Sector,BHAVINI PFBR,,,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+762,Southern Region,Tamil Nadu,Central Sector,KUDANKULAM,,2000.0,12071,623,1435.49,1361.51,230.42,105.43,10105,11786.92,11358.02,116.64,103.78,41.87,96.47,91.5,68.8,80.25,77.33,possible_plant_or_entity
+763,Southern Region,Tamil Nadu,Central Sector,MADRAS A.P.S.,,440.0,1459,122,169.68,170.28,139.08,99.65,1209,1268.58,1499.81,104.93,84.58,37.27,51.83,52.02,37.41,39.26,46.41,possible_plant_or_entity
+771,Southern Region,Telangana,State Sector,SINGARENI TPP,,1200.0,9000,756,839.86,844.55,111.09,99.44,7487,7357.39,8064.54,98.27,91.23,84.68,94.07,94.6,84.96,83.49,91.51,possible_plant_or_entity
+773,Southern Region,Telangana,State Sector,BHADRADRI TPP,,1080.0,6500,469,677.54,697.48,144.46,97.14,5395,5690.91,4957.16,105.48,114.8,58.37,84.32,86.8,68.02,71.75,62.5,possible_plant_or_entity
+774,Southern Region,Telangana,State Sector,KAKATIYA TPS,,1100.0,7700,702,741.45,719.88,105.62,103,6317,6844.94,6142.31,108.36,111.44,85.78,90.6,87.96,78.2,84.73,76.03,possible_plant_or_entity
+775,Southern Region,Telangana,State Sector,KOTHAGUDEM TPS (NEW),,1000.0,7400,665,585.66,627.22,88.07,93.37,6096,5731.02,5940.28,94.01,96.48,89.38,78.72,84.3,83.01,78.04,80.89,possible_plant_or_entity
+776,Southern Region,Telangana,State Sector,KOTHAGUDEM TPS (STAGE-7),,800.0,6000,508,506.88,486.64,99.78,104.16,4984,5031.97,3266.95,100.96,154.03,85.35,85.16,81.76,84.83,85.65,55.61,possible_plant_or_entity
+777,Southern Region,Telangana,State Sector,RAMAGUNDEM-B TPS,,62.5,420,37,29.14,22.12,78.76,131.74,344,219.15,227.04,63.71,96.52,79.57,62.67,47.57,74.95,47.75,49.46,possible_plant_or_entity
+778,Southern Region,Telangana,State Sector,YADADRI TPS,,0.0,4700,741,0.0,0.0,0.0,0,3163,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+781,Southern Region,Telangana,State Sector,LOWER JURALA HPS,,240.0,320,10,0.16,0.7,1.6,22.86,320,111.61,431.69,34.88,25.85,,,,,,,possible_plant_or_entity
+782,Southern Region,Telangana,State Sector,NAGARJUN SGR HPS,,815.6,1400,47,74.71,79.0,158.96,94.57,1327,482.75,2241.42,36.38,21.54,,,,,,,possible_plant_or_entity
+783,Southern Region,Telangana,State Sector,NAGARJUN SGR LBC HPS,,60.0,69,5,0.0,21.8,0.0,0,65,0.0,129.86,0.0,0,,,,,,,possible_plant_or_entity
+784,Southern Region,Telangana,State Sector,POCHAMPAD HPS,,36.0,60,7,6.96,12.94,99.43,53.79,48,61.73,119.95,128.6,51.46,,,,,,,possible_plant_or_entity
+785,Southern Region,Telangana,State Sector,PRIYADARSHNI JURALA HPS,,234.0,320,10,0.0,0.0,0.0,0,320,101.15,452.87,31.61,22.34,,,,,,,possible_plant_or_entity
+786,Southern Region,Telangana,State Sector,PULICHINTALA HPS,,120.0,200,8,6.21,21.18,77.63,29.32,184,101.98,297.64,55.42,34.26,,,,,,,possible_plant_or_entity
+787,Southern Region,Telangana,State Sector,SRISAILAM LB HPS,,900.0,1600,68,10.24,45.44,15.06,22.54,1427,310.83,2097.73,21.78,14.82,,,,,,,possible_plant_or_entity
+790,Southern Region,Telangana,Central Sector,RAMAGUNDEM STPS,,2600.0,20150,1769,1612.52,1349.63,91.15,119.48,16841,14031.05,12871.6,83.31,109.01,91.45,83.36,69.77,88.2,73.48,67.41,possible_plant_or_entity
+791,Southern Region,Telangana,Central Sector,TELANGANA STPP PH-1,,800.0,7000,641,436.62,0.0,68.12,0,5638,1488.23,0.0,26.4,0,55.28,73.36,0.0,59.59,50.66,0.0,possible_plant_or_entity
+798,Eastern Region,Andaman and Nicobar Islands,State Sector,Andaman and Nicobar DG,,57.52,69,5,7.15,6.24,143.0,114.58,58,72.83,83.1,125.57,87.64,,,,,,,possible_plant_or_entity
+801,Eastern Region,Andaman and Nicobar Islands,Pvt Sector,Andaman and Nicobar Pvt. DG,,35.19,41,3,21.79,19.93,726.33,109.33,34,208.81,77.85,614.15,268.22,,,,,,,possible_plant_or_entity
+807,Eastern Region,Bihar,Central Sector,NABINAGAR TPP,,1000.0,6700,548,555.26,580.12,101.32,95.71,5477,5674.51,5869.59,103.61,96.68,73.66,74.63,77.97,74.58,77.27,79.92,possible_plant_or_entity
+809,Eastern Region,Bihar,Central Sector,MUZAFFARPUR TPS,,390.0,3000,271,219.36,273.12,80.94,80.32,2476,2379.25,2464.23,96.09,96.55,93.4,75.6,94.13,86.45,83.07,86.04,possible_plant_or_entity
+811,Eastern Region,Bihar,Central Sector,NABINAGAR STPP,,1980.0,14200,1310,841.38,1048.51,64.23,80.25,11614,12284.04,10290.37,105.77,119.37,88.93,57.12,71.18,79.87,84.48,75.32,possible_plant_or_entity
+813,Eastern Region,Bihar,Central Sector,BARAUNI TPS,,710.0,3300,292,307.69,344.22,105.37,89.39,2864,2558.12,3020.13,89.32,84.7,55.28,58.25,65.16,54.93,49.06,57.92,possible_plant_or_entity
+814,Eastern Region,Bihar,Central Sector,BARH STPS,,2640.0,17860,1302,1173.01,1207.71,90.09,97.13,14881,11522.79,11100.59,77.43,103.8,66.14,59.72,81.98,76.74,64.21,76.34,possible_plant_or_entity
+815,Eastern Region,Bihar,Central Sector,KAHALGAON TPS,,2340.0,17850,1216,1489.53,1244.4,122.49,119.7,15093,13434.58,13056.33,89.01,102.9,69.85,85.56,71.48,87.83,78.18,75.98,possible_plant_or_entity
+817,Eastern Region,Bihar,Central Sector,BUXAR TPP,,0.0,2000,332,0.0,0.0,0.0,0,1322,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+823,Eastern Region,Jharkhand,State Sector,TENUGHAT TPS,,420.0,2300,199,238.4,241.85,119.8,98.57,1898,1917.72,2221.22,101.04,86.34,63.68,76.29,77.4,61.53,62.17,72.01,possible_plant_or_entity
+826,Eastern Region,Jharkhand,State Sector,SUBERNREKHA-I HPS,,65.0,55,2,0.99,0.76,49.5,130.26,51,47.97,88.07,94.06,54.47,,,,,,,possible_plant_or_entity
+827,Eastern Region,Jharkhand,State Sector,SUBERNREKHA-II HPS,,65.0,55,2,0.98,0.69,49.0,142.03,51,45.99,71.91,90.18,63.95,,,,,,,possible_plant_or_entity
+830,Eastern Region,Jharkhand,Pvt Sector,MAHADEV PRASAD STPP,,540.0,3700,311,328.7,318.71,105.69,103.13,3045,3049.31,2957.53,100.14,103.1,77.41,81.82,79.33,76.78,76.89,74.58,possible_plant_or_entity
+832,Eastern Region,Jharkhand,Pvt Sector,MAITRISHI USHA TPS,,0.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+834,Eastern Region,Jharkhand,Pvt Sector,MAITHON RB TPP,,1050.0,7400,380,738.58,469.61,194.36,157.28,6059,6863.4,6566.68,113.28,104.52,48.64,94.54,60.11,78.57,89.01,85.16,possible_plant_or_entity
+836,Eastern Region,Jharkhand,Pvt Sector,JOJOBERA TPS,,240.0,1700,144,127.59,161.6,88.6,78.95,1408,1453.41,1485.24,103.23,97.86,80.65,71.45,90.5,79.88,82.46,84.27,possible_plant_or_entity
+839,Eastern Region,Jharkhand,Central Sector,BOKARO TPS `A` EXP,,500.0,3500,328,340.97,331.07,103.95,102.99,3221,2994.62,3148.81,92.97,95.1,88.17,91.66,89.0,87.72,81.55,85.75,possible_plant_or_entity
+840,Eastern Region,Jharkhand,Central Sector,CHANDRAPURA(DVC) TPS,,500.0,3500,296,336.14,344.83,113.56,97.48,2898,3161.06,3095.25,109.08,102.13,79.57,90.36,92.7,78.92,86.09,84.29,possible_plant_or_entity
+841,Eastern Region,Jharkhand,Central Sector,KODARMA TPP,,1000.0,7000,614,662.25,695.32,107.86,95.24,5764,5801.89,6034.66,100.66,96.14,82.53,89.01,93.46,78.49,79.0,82.17,possible_plant_or_entity
+843,Eastern Region,Jharkhand,Central Sector,NORTH KARANPURA TPP,,660.0,4500,506,481.69,0.0,95.2,0,3369,4270.61,0.0,126.76,0,57.23,98.1,0.0,60.53,88.11,0.0,possible_plant_or_entity
+845,Eastern Region,Jharkhand,Central Sector,PATRATU STPP,,,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+848,Eastern Region,Jharkhand,Central Sector,PANCHET HPS,,80.0,142,4,3.33,2.33,83.25,142.92,130,90.55,124.87,69.65,72.52,,,,,,,possible_plant_or_entity
+855,Eastern Region,Odisha,State Sector,IB VALLEY TPS,,1740.0,12800,1049,1114.81,904.42,106.27,123.26,10531,9936.62,9629.46,94.36,103.19,81.03,86.11,69.86,82.41,77.76,75.36,possible_plant_or_entity
+858,Eastern Region,Odisha,State Sector,MACHKUND HPS,,114.75,626,55,89.35,41.15,162.45,217.13,522,780.7,461.78,149.56,169.06,,,,,,,possible_plant_or_entity
+860,Eastern Region,Odisha,State Sector,BALIMELA HPS,,510.0,1183,70,69.81,41.17,99.73,169.57,1059,911.04,925.01,86.03,98.49,,,,,,,possible_plant_or_entity
+861,Eastern Region,Odisha,State Sector,CHIPLIMA HPS,,72.0,650,24,24.97,16.05,104.04,155.58,589,274.41,303.63,46.59,90.38,,,,,,,possible_plant_or_entity
+862,Eastern Region,Odisha,State Sector,HIRAKUD HPS,,287.8,330,15,31.01,25.35,206.73,122.33,295,819.69,869.39,277.86,94.28,,,,,,,possible_plant_or_entity
+863,Eastern Region,Odisha,State Sector,RENGALI HPS,,250.0,950,17,34.5,36.56,202.94,94.37,899,718.63,696.74,79.94,103.14,,,,,,,possible_plant_or_entity
+864,Eastern Region,Odisha,State Sector,UPPER INDRAVATI HPS,,600.0,1600,104,141.27,105.98,135.84,133.3,1311,1400.94,1157.06,106.86,121.08,,,,,,,possible_plant_or_entity
+865,Eastern Region,Odisha,State Sector,UPPER KOLAB HPS,,320.0,650,74,53.81,71.61,72.72,75.14,512,436.69,388.86,85.29,112.3,,,,,,,possible_plant_or_entity
+868,Eastern Region,Odisha,Pvt Sector,KAMALANGA TPS,,1050.0,7200,662,501.61,708.96,75.77,70.75,5874,6124.02,5775.64,104.26,106.03,84.74,64.21,90.75,76.17,79.42,74.9,possible_plant_or_entity
+870,Eastern Region,Odisha,Pvt Sector,UTKAL TPP (IND BARATH),,350.0,0,0,16.42,0.0,0.0,0,0,16.42,0.0,0.0,0,0.0,6.31,0.0,0.0,0.64,0.0,possible_plant_or_entity
+872,Eastern Region,Odisha,Pvt Sector,ICCL IMP,,0.0,250,21,32.04,23.89,152.57,134.11,209,285.3,261.83,136.51,108.96,,,,,,,possible_plant_or_entity
+874,Eastern Region,Odisha,Pvt Sector,DERANG TPP,,1200.0,6800,605,851.0,772.08,140.66,110.22,5566,7160.14,6448.48,128.64,111.04,67.76,95.32,86.48,63.16,81.25,73.17,possible_plant_or_entity
+876,Eastern Region,Odisha,Pvt Sector,LANCO BABANDH TPP,,0.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+878,Eastern Region,Odisha,Pvt Sector,NALCO IMP,,0.0,100,8,0.94,10.13,11.75,9.28,83,65.57,10.13,79.0,647.29,,,,,,,possible_plant_or_entity
+880,Eastern Region,Odisha,Pvt Sector,VEDANTA TPP,,600.0,3000,238,282.45,247.76,118.68,114,2501,2282.08,2658.11,91.25,85.85,53.32,63.27,55.5,56.76,51.79,60.32,possible_plant_or_entity
+883,Eastern Region,Odisha,Central Sector,ROURKELA PP-II EXPANSION,,0.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+885,Eastern Region,Odisha,Central Sector,DARLIPALI STPS,,1600.0,12700,925,1160.52,1115.49,125.46,104.04,10431,9797.52,9223.28,93.93,106.23,77.7,97.49,93.71,88.77,83.38,78.49,possible_plant_or_entity
+886,Eastern Region,Odisha,Central Sector,TALCHER STPS,,3000.0,24125,2167,1814.53,1903.93,83.73,95.3,19926,18736.63,19271.9,94.03,97.22,97.09,81.3,85.3,90.44,85.04,87.47,possible_plant_or_entity
+893,Eastern Region,Sikkim,State Sector,TEESTA-III HPS,,1200.0,5652,179,0.0,156.31,0.0,0,5274,4292.76,5858.79,81.39,73.27,,,,,,,possible_plant_or_entity
+896,Eastern Region,Sikkim,Pvt Sector,JORETHANG LOOP,,96.0,412,12,6.34,9.92,52.83,63.91,392,356.93,416.66,91.05,85.66,,,,,,,possible_plant_or_entity
+898,Eastern Region,Sikkim,Pvt Sector,CHUZACHEN HPS,,110.0,537,14,8.78,7.21,62.71,121.78,520,460.65,490.18,88.59,93.98,,,,,,,possible_plant_or_entity
+900,Eastern Region,Sikkim,Pvt Sector,RONGNICHU HPS,,113.0,442,18,7.44,7.86,41.33,94.66,425,386.16,420.93,90.86,91.74,,,,,,,possible_plant_or_entity
+902,Eastern Region,Sikkim,Pvt Sector,TASHIDING HPS,,97.0,436,11,12.77,9.76,116.09,130.84,416,410.81,435.09,98.75,94.42,,,,,,,possible_plant_or_entity
+904,Eastern Region,Sikkim,Pvt Sector,DIKCHU HPS,,96.0,463,8,0.0,8.09,0.0,0,445,394.08,515.17,88.56,76.5,,,,,,,possible_plant_or_entity
+907,Eastern Region,Sikkim,Central Sector,RANGIT HPS,,60.0,318,13,11.83,5.08,91.0,232.87,296,272.14,319.37,91.94,85.21,,,,,,,possible_plant_or_entity
+908,Eastern Region,Sikkim,Central Sector,TEESTA V HPS,,510.0,2694,67,0.0,75.43,0.0,0,2527,1965.98,2682.33,77.8,73.29,,,,,,,possible_plant_or_entity
+914,Eastern Region,West Bengal,State Sector,D.P.L. TPS,,550.0,2500,186,129.47,333.35,69.61,38.84,2047,1724.19,2290.29,84.23,75.28,45.45,31.64,81.46,50.68,42.69,56.7,possible_plant_or_entity
+916,Eastern Region,West Bengal,State Sector,BAKRESWAR TPS,,1050.0,8425,758,754.77,795.24,99.57,94.91,6957,6666.23,6992.65,95.82,95.33,97.03,96.62,101.8,90.22,86.45,90.68,possible_plant_or_entity
+917,Eastern Region,West Bengal,State Sector,BANDEL TPS,,270.0,1750,156,53.26,181.1,34.14,29.41,1435,1422.35,1526.27,99.12,93.19,77.66,26.51,90.15,72.37,71.73,76.97,possible_plant_or_entity
+918,Eastern Region,West Bengal,State Sector,KOLAGHAT TPS,,840.0,4500,359,562.53,498.65,156.69,112.81,3799,4450.3,4079.58,117.14,109.09,57.44,90.01,79.79,61.58,72.14,66.13,possible_plant_or_entity
+919,Eastern Region,West Bengal,State Sector,SAGARDIGHI TPP ST-III,,,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+920,Eastern Region,West Bengal,State Sector,SAGARDIGHI TPS,,1600.0,11000,988,1013.95,1198.15,102.63,84.63,9003,9220.76,10310.83,102.42,89.43,83.0,85.18,100.65,76.62,78.47,87.75,possible_plant_or_entity
+921,Eastern Region,West Bengal,State Sector,SANTALDIH TPS,,500.0,3500,206,326.78,372.99,158.63,87.61,2873,3342.75,3285.3,116.35,101.75,55.38,87.84,100.27,78.24,91.03,89.47,possible_plant_or_entity
+924,Eastern Region,West Bengal,State Sector,HALDIA GT (Liq.),,40.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+925,Eastern Region,West Bengal,State Sector,KASBA GT (Liq.),,40.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+928,Eastern Region,West Bengal,State Sector,JALDHAKA HPS ST-I,,36.0,142,0,0.16,3.53,0.0,4.53,137,148.79,164.32,108.61,90.55,,,,,,,possible_plant_or_entity
+929,Eastern Region,West Bengal,State Sector,PURULIA PSS HPS,,900.0,1200,110,162.11,202.55,147.37,80.03,1010,1156.58,1325.7,114.51,87.24,,,,,,,possible_plant_or_entity
+930,Eastern Region,West Bengal,State Sector,RAMMAM HPS,,50.0,218,8,8.22,9.57,102.75,85.89,218,144.94,228.78,66.49,63.35,,,,,,,possible_plant_or_entity
+933,Eastern Region,West Bengal,Pvt Sector,BUDGE BUDGE TPS,,750.0,5900,520,323.22,470.49,62.16,68.7,4893,4817.27,4450.22,98.45,108.25,93.19,57.92,84.32,88.83,87.46,80.8,possible_plant_or_entity
+934,Eastern Region,West Bengal,Pvt Sector,SOUTHERN REPL. TPS,,135.0,360,29,36.59,0.0,126.17,0,300,626.18,571.93,208.73,109.49,28.87,36.43,0.0,30.26,63.16,57.69,possible_plant_or_entity
+935,Eastern Region,West Bengal,Pvt Sector,TITAGARH TPS,,240.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,possible_plant_or_entity
+937,Eastern Region,West Bengal,Pvt Sector,DISHERGARH TPP,,12.0,0,0,8.4,1.47,0.0,571.43,0,41.56,26.71,0.0,155.6,0.0,94.09,16.47,0.0,47.16,30.31,possible_plant_or_entity
+939,Eastern Region,West Bengal,Pvt Sector,HALDIA TPP,,600.0,4500,277,380.35,195.17,137.31,194.88,3717,3833.02,3542.88,103.12,108.19,62.05,85.2,43.72,84.35,86.99,80.4,possible_plant_or_entity
+941,Eastern Region,West Bengal,Pvt Sector,HIRANMAYE TPP,,300.0,1800,143,149.98,184.24,104.88,81.4,1502,1521.21,1590.06,101.28,95.67,64.07,67.2,82.54,68.17,69.05,72.17,possible_plant_or_entity
+944,Eastern Region,West Bengal,Central Sector,DURGAPUR STEEL TPS,,1000.0,6900,606,454.88,653.15,75.06,69.64,5675,6013.73,5762.38,105.97,104.36,81.45,61.14,87.79,77.27,81.89,78.46,possible_plant_or_entity
+945,Eastern Region,West Bengal,Central Sector,DURGAPUR TPS,,0.0,0,0,0.0,0.0,0.0,0,0,0.0,135.12,0.0,0,0.0,0.0,0.0,0.0,0.0,9.75,possible_plant_or_entity
+946,Eastern Region,West Bengal,Central Sector,MEJIA TPS,,2340.0,16100,1093,1398.37,1424.78,127.94,98.15,13272,12897.25,12996.23,97.18,99.24,62.78,80.32,81.84,77.23,75.05,75.63,possible_plant_or_entity
+947,Eastern Region,West Bengal,Central Sector,RAGHUNATHPUR TPP,,1200.0,6700,595,665.08,378.63,111.78,175.65,5481,6001.23,4382.13,109.49,136.95,66.64,74.49,42.41,62.19,68.1,49.72,possible_plant_or_entity
+949,Eastern Region,West Bengal,Central Sector,FARAKKA STPS,,2100.0,13700,1090,1157.71,1180.95,106.21,98.03,11238,11519.32,10004.56,102.5,115.14,69.76,74.1,75.59,72.87,74.69,64.87,possible_plant_or_entity
+952,Eastern Region,West Bengal,Central Sector,MAITHON HPS,,63.2,144,4,1.82,4.55,45.5,40,130,72.74,89.65,55.95,81.14,,,,,,,possible_plant_or_entity
+954,Eastern Region,West Bengal,Central Sector,TEESTA LOW DAM-III HPS,,132.0,559,12,0.26,6.28,2.17,4.14,532,405.54,577.22,76.23,70.26,,,,,,,possible_plant_or_entity
+955,Eastern Region,West Bengal,Central Sector,TEESTA LOW DAM-IV HPS,,160.0,720,15,13.21,11.15,88.07,118.48,688,609.95,713.25,88.66,85.52,,,,,,,possible_plant_or_entity
+962,North Eastern Region,Arunachal Pradesh,Central Sector,KAMENG HPS,,600.0,2500,100,104.41,124.25,104.41,84.03,2265,2402.02,2682.95,106.05,89.53,,,,,,,possible_plant_or_entity
+963,North Eastern Region,Arunachal Pradesh,Central Sector,PARE,,110.0,480,12,12.49,14.97,104.08,83.43,456,416.14,498.59,91.26,83.46,,,,,,,possible_plant_or_entity
+964,North Eastern Region,Arunachal Pradesh,Central Sector,RANGANADI HPS,,405.0,1233,36,31.69,39.12,88.03,81.01,1168,1083.41,1281.57,92.76,84.54,,,,,,,possible_plant_or_entity
+966,North Eastern Region,Arunachal Pradesh,Central Sector,LOWER SUBANSIRI HEP,,0.0,5429,243,0.0,0.0,0.0,0,5059,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+972,North Eastern Region,Assam,State Sector,LAKWA GT,,97.2,500,42,0.0,38.89,0.0,0,424,335.49,445.13,79.13,75.37,,,,,,,possible_plant_or_entity
+973,North Eastern Region,Assam,State Sector,LAKWA REPLACEMENT POWER PROJECT,,69.76,560,46,43.02,48.99,93.52,87.81,470,400.1,419.44,85.13,95.39,,,,,,,possible_plant_or_entity
+974,North Eastern Region,Assam,State Sector,NAMRUP CCPP,,139.4,775,67,76.56,67.29,114.27,113.78,660,683.01,538.27,103.49,126.89,,,,,,,possible_plant_or_entity
+977,North Eastern Region,Assam,State Sector,KARBI LANGPI HPS,,100.0,380,10,0.0,18.49,0.0,0,369,315.66,454.02,85.54,69.53,,,,,,,possible_plant_or_entity
+978,North Eastern Region,Assam,State Sector,LOWER KOPILI HPS,,,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+981,North Eastern Region,Assam,Central Sector,BONGAIGAON TPP,,750.0,5650,317,399.79,442.9,126.12,90.27,4688,4330.34,4259.88,92.37,101.65,56.81,71.65,79.37,85.11,78.62,77.34,possible_plant_or_entity
+984,North Eastern Region,Assam,Central Sector,KATHALGURI CCPP,,291.0,1800,152,159.62,134.37,105.01,118.79,1501,1402.18,1407.42,93.42,99.63,,,,,,,possible_plant_or_entity
+987,North Eastern Region,Assam,Central Sector,KHONDONG HPS,,50.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+988,North Eastern Region,Assam,Central Sector,KOPILI HPS,,200.0,338,20,39.85,0.0,199.25,0,302,242.71,0.0,80.37,0,,,,,,,possible_plant_or_entity
+995,North Eastern Region,Manipur,State Sector,LEIMAKHONG DG,,36.0,0,0,0.0,0.0,0.0,0,0,0.0,0.0,0.0,0,,,,,,,possible_plant_or_entity
+998,North Eastern Region,Manipur,Central Sector,LOKTAK HPS,,105.0,304,0,25.15,14.06,0.0,178.88,304,273.87,460.49,90.09,59.47,,,,,,,possible_plant_or_entity
+1005,North Eastern Region,Meghalaya,State Sector,KYRDEMKULAI HPS,,60.0,139,10,8.72,7.28,87.2,119.78,123,99.19,116.66,80.64,85.02,,,,,,,possible_plant_or_entity
+1006,North Eastern Region,Meghalaya,State Sector,MYNTDU(LESHKA) St-1 HPS,,126.0,461,4,6.53,1.14,163.25,572.81,453,297.08,351.6,65.58,84.49,,,,,,,possible_plant_or_entity
+1007,North Eastern Region,Meghalaya,State Sector,NEW UMTRU HPS,,40.0,183,10,8.35,8.47,83.5,98.58,169,151.55,181.98,89.67,83.28,,,,,,,possible_plant_or_entity
+1008,North Eastern Region,Meghalaya,State Sector,UMIAM HPS ST-I,,36.0,116,7,7.12,5.86,101.71,121.5,103,75.8,106.64,73.59,71.08,,,,,,,possible_plant_or_entity
+1009,North Eastern Region,Meghalaya,State Sector,UMIAM HPS ST-IV,,60.0,207,12,9.35,7.7,77.92,121.43,188,130.57,161.32,69.45,80.94,,,,,,,possible_plant_or_entity
+1015,North Eastern Region,Mizoram,Central Sector,TUIRIAL HPS,,60.0,170,14,16.34,16.14,116.71,101.24,154,98.05,182.63,63.67,53.69,,,,,,,possible_plant_or_entity
+1021,North Eastern Region,Nagaland,Central Sector,DOYANG HPS,,75.0,216,4,4.73,4.78,118.25,98.95,209,160.26,169.24,76.68,94.69,,,,,,,possible_plant_or_entity
+1027,North Eastern Region,Tripura,State Sector,BARAMURA GT,,42.0,200,17,13.48,27.2,79.29,49.56,164,137.0,269.68,83.54,50.8,,,,,,,possible_plant_or_entity
+1028,North Eastern Region,Tripura,State Sector,ROKHIA GT,,63.0,300,27,27.27,26.74,101.0,101.98,246,268.73,194.88,109.24,137.9,,,,,,,possible_plant_or_entity
+1031,North Eastern Region,Tripura,Central Sector,AGARTALA GT,,135.0,1000,78,41.26,68.45,52.9,60.28,844,564.47,717.06,66.88,78.72,,,,,,,possible_plant_or_entity
+1032,North Eastern Region,Tripura,Central Sector,MONARCHAK CCPP,,101.0,600,56,58.9,72.15,105.18,81.64,486,566.09,614.2,116.48,92.17,,,,,,,possible_plant_or_entity
+1034,North Eastern Region,Tripura,Central Sector,TRIPURA CCPP,,726.6,4800,426,356.26,442.44,83.63,80.52,3934,3906.6,4047.85,99.3,96.51,,,,,,,possible_plant_or_entity
