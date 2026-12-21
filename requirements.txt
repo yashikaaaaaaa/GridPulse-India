@@ -10,6 +10,7 @@ openpyxl
 xlrd
 pdfplumber
 pypdf
+pypdfium2
 duckdb
 scikit-learn
 joblib

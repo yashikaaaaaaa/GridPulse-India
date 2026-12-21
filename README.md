@@ -399,6 +399,15 @@ needed for secure account sessions and real email verification.
 On Render, configure these values as environment secrets and use a persistent
 disk path for `GRIDPULSE_ACCOUNT_DB`.
 
+### Local electricity-bill OCR
+
+Scanned electricity bills are processed locally with Tesseract OCR. Install
+the Tesseract application on the machine running Streamlit and add it to `PATH`,
+or set `TESSERACT_CMD` in `.env` to the full executable path. PDF page
+rasterization uses `pypdfium2`. GridPulse does not upload bills to an OCR
+service; bill fields remain in the current Streamlit session and require user
+review before a summary is shown.
+
 ### Internal Project Data Laboratory
 
 The developer/faculty data viewer is disabled by default. To enable it for a trusted local demonstration, set `GRIDPULSE_ENABLE_DATA_LAB=true` in the process environment before starting Streamlit. It inspects the existing `data/processed/gridpulse.duckdb`, raw inputs, processed outputs, and catalogue metadata without modifying them. Keep it disabled on public deployments unless access to the application is restricted.

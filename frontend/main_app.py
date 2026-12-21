@@ -66,6 +66,12 @@ from frontend.account_ui import (
     render_history,
     render_settings,
 )
+from frontend.bill_extraction import (
+    BILL_FIELD_GROUPS,
+    BILL_FIELD_LABELS,
+    extract_electricity_bill,
+    validate_bill_fields,
+)
 from frontend.data_laboratory import render_project_data_lab
 from backend.services.account_service import AccountError, AccountService
 from streamlit_cookies_controller import CookieController
@@ -1962,54 +1968,154 @@ def read_energy_upload(uploaded):
         return pd.read_csv(uploaded), "CSV"
     if name.endswith((".xlsx", ".xls")):
         return pd.read_excel(uploaded), "Excel"
-    if name.endswith(".pdf"):
-        try:
-            from pypdf import PdfReader
-        except ImportError as exc:
-            raise RuntimeError("PDF support needs pypdf. Install it with: pip install pypdf") from exc
-        reader = PdfReader(uploaded)
-        pages = [page.extract_text() or "" for page in reader.pages]
-        text_content = "\n".join(pages).strip()
-        if not text_content:
-            raise RuntimeError("This PDF has no selectable text. Scanned PDFs need OCR before they can be analysed.")
-        lines = [line.strip() for line in text_content.splitlines() if line.strip()]
-        parsed = []
-        for line in lines:
-            parts = re.split(r"\s{2,}|\t|,", line)
-            if len(parts) >= 2:
-                parsed.append(parts)
-        if len(parsed) < 2:
-            return pd.DataFrame({"Extracted text": lines}), "PDF text"
-        width = max(map(len, parsed))
-        parsed = [row + [""] * (width-len(row)) for row in parsed]
-        return pd.DataFrame(parsed[1:], columns=[str(x) for x in parsed[0]]), "PDF extracted table"
-    if name.endswith((".png", ".jpg", ".jpeg")):
-        try:
-            from PIL import Image
-            import pytesseract
-        except ImportError as exc:
-            raise RuntimeError("Image OCR needs Pillow and pytesseract. Install with: pip install pillow pytesseract, and install the Tesseract OCR application on Windows.") from exc
-        image = Image.open(uploaded)
-        text_content = pytesseract.image_to_string(image)
-        lines = [line.strip() for line in text_content.splitlines() if line.strip()]
-        if not lines:
-            raise RuntimeError("No readable text was detected in this image. Try a clearer image or a CSV/Excel file.")
-        rows = [re.split(r"\s{2,}|\t", line) for line in lines]
-        if len(rows) >= 2 and max(map(len, rows)) >= 2:
-            width = max(map(len, rows))
-            rows = [row + [""] * (width-len(row)) for row in rows]
-            return pd.DataFrame(rows[1:], columns=rows[0]), "Image OCR table"
-        return pd.DataFrame({"Extracted text": lines}), "Image OCR text"
-    raise ValueError("Unsupported file format.")
+    raise ValueError("Upload CSV or Excel data for the consumption table analysis.")
+
+
+def extract_uploaded_bill(uploaded):
+    content = uploaded.getvalue()
+    fingerprint = hashlib.sha256(
+        uploaded.name.casefold().encode("utf-8") + b"\0" + content
+    ).hexdigest()
+    active_key = "_energy_advisor_bill_fingerprint"
+    previous_fingerprint = st.session_state.get(active_key)
+    if previous_fingerprint and previous_fingerprint != fingerprint:
+        st.session_state.pop(
+            f"_energy_advisor_bill_{previous_fingerprint}",
+            None,
+        )
+    st.session_state[active_key] = fingerprint
+
+    cache_key = f"_energy_advisor_bill_{fingerprint}"
+    if cache_key not in st.session_state:
+        with st.spinner("Reading bill text and checking for scanned pages..."):
+            st.session_state[cache_key] = extract_electricity_bill(
+                content,
+                uploaded.name,
+            )
+    return st.session_state[cache_key], fingerprint
+
+
+def show_bill_review(uploaded):
+    extraction, fingerprint = extract_uploaded_bill(uploaded)
+    st.success(
+        f"Bill text extracted · {extraction['source_type']} · "
+        f"{extraction['page_count']} page(s)"
+    )
+    if extraction["ocr_used"]:
+        confidence = extraction["ocr_confidence"]
+        if confidence is None or confidence < 60:
+            st.warning(
+                "OCR confidence is low or unavailable. Verify every extracted "
+                "value against the uploaded bill before confirming."
+            )
+        else:
+            st.info(
+                f"Local OCR mean word confidence: {confidence:.1f}%. "
+                "Please still verify each field."
+            )
+    else:
+        st.info(
+            "Selectable PDF text was used. Review every field; missing values "
+            "are left blank rather than inferred."
+        )
+
+    with st.expander("Review extracted source text"):
+        st.text(extraction["text"])
+
+    form_key = f"energy_bill_review_{fingerprint[:16]}"
+    with st.form(form_key):
+        reviewed_values = {}
+        for group, field_names in BILL_FIELD_GROUPS.items():
+            with st.container(border=True):
+                st.markdown(f"#### {group}")
+                columns = st.columns(2)
+                for index, field_name in enumerate(field_names):
+                    with columns[index % 2]:
+                        detected = extraction["fields"].get(field_name) or ""
+                        reviewed_values[field_name] = st.text_input(
+                            BILL_FIELD_LABELS[field_name],
+                            value=detected,
+                            placeholder="Not detected — enter only if shown on the bill",
+                            key=f"{form_key}_{field_name}",
+                        )
+        confirmed_review = st.checkbox(
+            "I checked these fields against the bill and corrected any errors.",
+            key=f"{form_key}_confirmed",
+        )
+        submitted = st.form_submit_button("Confirm bill details")
+
+    if not submitted:
+        st.caption(
+            "No bill summary is shown until you review and confirm the extracted fields."
+        )
+        return
+    if not confirmed_review:
+        st.warning("Review the fields and check the confirmation box before continuing.")
+        return
+
+    errors, warnings = validate_bill_fields(reviewed_values)
+    for field_name, message in errors.items():
+        st.error(f"{BILL_FIELD_LABELS[field_name]}: {message}")
+    for warning in warnings:
+        st.warning(warning)
+    if errors:
+        return
+
+    if not any(
+        reviewed_values.get(field_name, "").strip()
+        for field_name in ("units_consumed", "total_payable")
+    ):
+        st.error(
+            "Units consumed or total payable is required for a bill summary. "
+            "No missing value has been estimated."
+        )
+        return
+
+    st.markdown("#### Confirmed bill details")
+    st.dataframe(
+        pd.DataFrame(
+            [
+                {
+                    "Field": BILL_FIELD_LABELS[field_name],
+                    "Value": (
+                        reviewed_values.get(field_name, "").strip()
+                        or "Blank — not detected or entered"
+                    ),
+                }
+                for field_names in BILL_FIELD_GROUPS.values()
+                for field_name in field_names
+            ]
+        ),
+        use_container_width=True,
+        hide_index=True,
+    )
+    st.caption(
+        "Displayed values come from the bill or your corrections. GridPulse "
+        "does not infer missing readings, charges, or dates."
+    )
 
 
 def show_energy_advisor():
     st.markdown('<div class="gp-hero"><h1>Personalised <span class="gp-cyan">Energy Advisor</span></h1><p>Upload household electricity data and review the extracted information.</p></div>', unsafe_allow_html=True)
-    uploaded = st.file_uploader("Upload consumption data", type=["csv", "xlsx", "xls", "pdf", "png", "jpg", "jpeg"], help="CSV and Excel are best for analysis. PDFs and images are extracted for review; OCR may require local Tesseract installation.")
+    uploaded = st.file_uploader(
+        "Upload consumption data or an electricity bill",
+        type=["csv", "xlsx", "xls", "pdf", "png", "jpg", "jpeg"],
+        help=(
+            "CSV and Excel support the existing consumption analysis. "
+            "PDFs and bill images are read locally; scanned pages use Tesseract OCR."
+        ),
+    )
     if uploaded is None:
-        st.info("Supported formats: CSV, Excel, PDF, JPG and PNG. For reliable calculations, use a table with date and electricity consumption columns.")
+        st.info(
+            "Supported formats: CSV, Excel, PDF, JPG and PNG. Bill fields are "
+            "reviewed before they are used; missing values are not estimated."
+        )
         return
     try:
+        if uploaded.name.lower().endswith((".pdf", ".png", ".jpg", ".jpeg")):
+            show_bill_review(uploaded)
+            return
+
         df, source_type = read_energy_upload(uploaded)
         st.success(f"File read successfully · {source_type}")
         st.markdown("#### Extracted data preview")
