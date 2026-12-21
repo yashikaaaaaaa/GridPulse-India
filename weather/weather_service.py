@@ -4,6 +4,8 @@ This module does not estimate electricity demand or claim a validated weather/gr
 """
 from __future__ import annotations
 
+import math
+import re
 import time
 
 import requests
@@ -56,24 +58,53 @@ def request_weather(url: str, params: dict, timeout: int = 12) -> requests.Respo
     raise RuntimeError("Weather request retries were exhausted.")
 
 
-def fetch_weather(latitude: float, longitude: float, timeout: int = 12) -> dict:
-    """Fetch current conditions and a three-day forecast from Open-Meteo."""
+def fetch_weather(
+    latitude: float,
+    longitude: float,
+    timeout: int = 12,
+    forecast_days: int = 5,
+) -> dict:
+    """Fetch Open-Meteo current conditions and the requested forecast days."""
+    if (
+        not isinstance(forecast_days, int)
+        or isinstance(forecast_days, bool)
+        or not 1 <= forecast_days <= 16
+    ):
+        raise ValueError("forecast_days must be an integer from 1 to 16.")
+    latitude = float(latitude)
+    longitude = float(longitude)
+    if (
+        not math.isfinite(latitude)
+        or not math.isfinite(longitude)
+        or not -90 <= latitude <= 90
+        or not -180 <= longitude <= 180
+    ):
+        raise ValueError("Weather coordinates must be valid latitude/longitude values.")
+
     params = {
-        "latitude": float(latitude),
-        "longitude": float(longitude),
+        "latitude": latitude,
+        "longitude": longitude,
         "current": (
             "temperature_2m,relative_humidity_2m,apparent_temperature,"
             "precipitation,weather_code,wind_speed_10m"
         ),
-        "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max",
-        "forecast_days": 3,
+        "daily": (
+            "temperature_2m_max,temperature_2m_min,"
+            "precipitation_probability_max,precipitation_sum"
+        ),
+        "forecast_days": forecast_days,
         "timezone": "Asia/Kolkata",
         "wind_speed_unit": "kmh",
     }
     response = request_weather(
         "https://api.open-meteo.com/v1/forecast", params, timeout=timeout
     )
-    payload = response.json()
+    try:
+        payload = response.json()
+    except ValueError as error:
+        raise ValueError("Open-Meteo returned invalid JSON.") from error
+    if not isinstance(payload, dict):
+        raise ValueError("Open-Meteo returned an invalid response payload.")
 
     current = payload.get("current")
     daily = payload.get("daily")
@@ -85,93 +116,54 @@ def fetch_weather(latitude: float, longitude: float, timeout: int = 12) -> dict:
     ]
     required_daily = [
         "time", "temperature_2m_min", "temperature_2m_max",
-        "precipitation_probability_max",
+        "precipitation_probability_max", "precipitation_sum",
     ]
     if any(key not in current for key in required_current):
         raise ValueError("Current weather fields are missing from the provider response.")
     if any(key not in daily for key in required_daily):
         raise ValueError("Forecast fields are missing from the provider response.")
-    if not daily["time"] or len(daily["time"]) != 3:
-        raise ValueError("The provider did not return the expected three-day forecast.")
+    if not isinstance(daily["time"], list) or len(daily["time"]) != forecast_days:
+        raise ValueError(
+            f"The provider did not return the expected {forecast_days}-day forecast."
+        )
+    if any(not isinstance(day, str) or not day.strip() for day in daily["time"]):
+        raise ValueError("Forecast dates are missing or invalid.")
+    for field in required_daily[1:]:
+        if not isinstance(daily[field], list) or len(daily[field]) != forecast_days:
+            raise ValueError(
+                f"Forecast field {field} does not match the returned forecast dates."
+            )
 
     result = dict(payload)
-    result["condition"] = WEATHER_CODES.get(int(current["weather_code"]), "Weather conditions unavailable")
+    try:
+        weather_code = int(current["weather_code"])
+    except (TypeError, ValueError):
+        weather_code = None
+    result["condition"] = WEATHER_CODES.get(
+        weather_code, "Weather conditions unavailable"
+    )
     result["provider"] = "Open-Meteo"
     result["observation_time"] = current["time"]
+    result["data_type"] = "current_conditions_and_forecast"
+    result["http_status"] = response.status_code
     return result
 
 
-def fetch_weatherapi(
-    latitude: float,
-    longitude: float,
-    api_key: str,
-    days: int = 3,
-    timeout: int = 12,
-) -> dict:
-    """Fetch WeatherAPI.com current observations and the Free-plan forecast."""
-    if not api_key or not api_key.strip():
-        raise ValueError("WEATHERAPI_KEY is required to use WeatherAPI.com.")
-    if not 1 <= days <= 3:
-        raise ValueError("WeatherAPI.com Free-plan forecast supports up to three days.")
-
-    location_query = f"{float(latitude)},{float(longitude)}"
-    auth_params = {"key": api_key.strip(), "q": location_query, "aqi": "no"}
-    current_response = request_weather(
-        "https://api.weatherapi.com/v1/current.json",
-        auth_params,
-        timeout=timeout,
-    )
-    forecast_response = request_weather(
-        "https://api.weatherapi.com/v1/forecast.json",
-        {**auth_params, "days": days, "alerts": "no"},
-        timeout=timeout,
-    )
-    current_payload = current_response.json()
-    forecast_payload = forecast_response.json()
-    current = current_payload.get("current")
-    forecast_days = forecast_payload.get("forecast", {}).get("forecastday")
-    location = current_payload.get("location", {})
-    if not isinstance(current, dict) or not isinstance(forecast_days, list):
-        raise ValueError("WeatherAPI.com returned an incomplete current/forecast response.")
-    if not forecast_days:
-        raise ValueError("WeatherAPI.com returned no forecast days.")
-
-    condition = current.get("condition")
-    current_values = {
-        "temperature_2m": current.get("temp_c"),
-        "relative_humidity_2m": current.get("humidity"),
-        "apparent_temperature": current.get("feelslike_c"),
-        "precipitation": current.get("precip_mm"),
-        "weather_code": None,
-        "wind_speed_10m": current.get("wind_kph"),
-        "condition_text": condition.get("text") if isinstance(condition, dict) else None,
-        "time": current.get("last_updated") or location.get("localtime"),
-    }
-    daily = {
-        "time": [],
-        "temperature_2m_min": [],
-        "temperature_2m_max": [],
-        "precipitation_probability_max": [],
-        "precipitation_sum": [],
-    }
-    for day in forecast_days:
-        if not isinstance(day, dict):
-            continue
-        values = day.get("day") if isinstance(day.get("day"), dict) else {}
-        daily["time"].append(day.get("date"))
-        daily["temperature_2m_min"].append(values.get("mintemp_c"))
-        daily["temperature_2m_max"].append(values.get("maxtemp_c"))
-        daily["precipitation_probability_max"].append(
-            values.get("daily_chance_of_rain")
-        )
-        daily["precipitation_sum"].append(values.get("totalprecip_mm"))
-    if any(not value for value in daily["time"]):
-        raise ValueError("WeatherAPI.com returned a forecast day without a date.")
-
-    return {
-        "current": current_values,
-        "daily": daily,
-        "provider": "WeatherAPI.com",
-        "observation_time": current_values["time"],
-        "location": location,
-    }
+def weather_request_error(error: Exception) -> str:
+    """Format Open-Meteo network errors without suggesting another provider."""
+    if isinstance(error, requests.Timeout):
+        return "Open-Meteo did not respond before the request timeout. Please try again."
+    if isinstance(error, requests.ConnectionError):
+        return "Could not connect to Open-Meteo. Check internet access and try again."
+    if isinstance(error, requests.HTTPError):
+        response = error.response
+        status = response.status_code if response is not None else "unknown"
+        detail = ""
+        if response is not None:
+            detail = re.sub(r"\s+", " ", response.text or "").strip()
+            if detail.startswith("<"):
+                detail = ""
+            detail = detail[:240]
+        suffix = f" Provider message: {detail}" if detail else ""
+        return f"Open-Meteo returned HTTP {status}.{suffix}"
+    return f"Open-Meteo could not be reached: {error}"

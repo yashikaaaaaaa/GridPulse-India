@@ -7,18 +7,25 @@ from agent.multi_intent_agent import (
     normalize_conversational_question,
     predict_intents,
     run_agent,
+    select_tools,
 )
+from discovery.knn_discovery import GridPulseDiscovery
+from translation.translation_service import build_english_answer
 
 
 INFORMAL_QUERY_CASES = (
     ("coal vs hydro", ["fuel_generation"]),
     ("what is the energy score?", ["energy_shortage"]),
+    ("energy score?", ["energy_shortage"]),
     ("how much power did we make last week?", ["fuel_generation"]),
     ("which state has shortage?", ["energy_shortage"]),
     ("is electricity enough?", ["energy_shortage"]),
     ("show Karnataka", []),
     ("what happened yesterday?", []),
     ("bijli kitni bani?", ["fuel_generation"]),
+    ("bijli kitni generated?", ["fuel_generation"]),
+    ("show me power generation", ["fuel_generation"]),
+    ("which state has the highest shortage?", ["energy_shortage"]),
     ("power ka shortage kitna hai?", ["energy_shortage"]),
     ("how much electricity was generated yesterday", ["fuel_generation"]),
     ("tell me coal generation", ["fuel_generation"]),
@@ -52,6 +59,10 @@ INFORMAL_QUERY_CASES = (
 
 
 class AgentQueryUnderstandingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.discovery = GridPulseDiscovery()
+
     def test_informal_supply_gap_is_normalized_and_classified(self):
         question = "Hey, can you show me where power supply is falling short?"
         normalized = normalize_conversational_question(question)
@@ -86,6 +97,61 @@ class AgentQueryUnderstandingTests(unittest.TestCase):
                 mismatches.append((question, expected, actual))
         self.assertEqual(mismatches, [])
 
+    def test_generation_paraphrases_discover_and_select_the_same_mcp_tool(self):
+        questions = (
+            "bijli kitni bani?",
+            "bijli kitni generated?",
+            "bijli kitni genrated?",
+            "how much power did we make?",
+            "show me power generation",
+        )
+        canonical_queries = {
+            normalize_conversational_question(question)
+            for question in questions
+        }
+        self.assertEqual(canonical_queries, {"electricity generation"})
+
+        discovered = self.discovery.discover(
+            canonical_queries.pop(),
+            top_k=3,
+        )["results"]
+        self.assertTrue(discovered)
+        selected_tools = {
+            tuple(
+                select_tools(
+                    question,
+                    predict_intents(question),
+                    discovered,
+                )
+            )
+            for question in questions
+        }
+        self.assertEqual(len(selected_tools), 1)
+        self.assertEqual(
+            next(iter(selected_tools)),
+            ("query_daily_fuel_generation",),
+        )
+
+    def test_examples_select_supported_dataset_and_mcp_tools(self):
+        examples = (
+            ("coal vs hydro", "query_daily_fuel_generation"),
+            ("which state has the highest shortage?", "query_energy_shortage"),
+            ("show me power generation", "query_daily_fuel_generation"),
+            ("energy score?", "query_energy_shortage"),
+        )
+        for question, expected_tool in examples:
+            with self.subTest(question=question):
+                discovery = self.discovery.discover(
+                    normalize_conversational_question(question),
+                    top_k=3,
+                )
+                tools = select_tools(
+                    question,
+                    predict_intents(question),
+                    discovery["results"],
+                )
+                self.assertEqual(tools, [expected_tool])
+
     def test_relative_week_scope_is_recognized_without_claiming_data(self):
         self.assertEqual(
             identify_time_scope("how much power did we make last week?"),
@@ -96,6 +162,11 @@ class AgentQueryUnderstandingTests(unittest.TestCase):
             "daily",
         )
 
+    def test_time_only_question_requests_a_metric_clarification(self):
+        result = asyncio.run(run_agent("what happened yesterday?"))
+        self.assertTrue(result["clarification_required"])
+        self.assertIn("electricity metric", result["message"])
+
     def test_state_names_and_common_abbreviations_are_recognized(self):
         self.assertEqual(
             extract_state_mentions("show Karnataka and demand for TN"),
@@ -105,6 +176,27 @@ class AgentQueryUnderstandingTests(unittest.TestCase):
             "Uttar Pradesh",
             extract_state_mentions("shortage in UP"),
         )
+
+    def test_agent_answer_names_source_reporting_date_and_units(self):
+        answer = build_english_answer({
+            "success": True,
+            "question": "daily generation by fuel",
+            "results": [{
+                "success": True,
+                "tool": "query_daily_fuel_generation",
+                "data": {
+                    "reporting_date": "2026-12-17",
+                    "results": [{
+                        "record_type": "fuel_category",
+                        "fuel_category": "Hydro",
+                        "today_actual_mu": 12.5,
+                    }],
+                },
+            }],
+        })
+        self.assertIn("Source: National Power Portal (NPP).", answer)
+        self.assertIn("17 December 2026", answer)
+        self.assertIn("12.50 MU", answer)
 
     def test_vidyut_queries_do_not_fall_back_to_cea_or_npp(self):
         for question in (

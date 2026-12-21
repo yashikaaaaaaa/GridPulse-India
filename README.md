@@ -395,7 +395,6 @@ http://localhost:8501
 Copy `.env.example` to `.env` for local development and keep secrets out of
 version control. `AUTH_SECRET_KEY` and the `GRIDPULSE_SMTP_*` settings are
 needed for secure account sessions and real email verification.
-`WEATHERAPI_KEY` is optional; when blank, Weather Insights uses Open-Meteo.
 `DATA_GOV_API_KEY` is only needed by connectors that use data.gov.in.
 On Render, configure these values as environment secrets and use a persistent
 disk path for `GRIDPULSE_ACCOUNT_DB`.

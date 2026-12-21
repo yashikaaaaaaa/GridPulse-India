@@ -69,7 +69,11 @@ from frontend.account_ui import (
 from frontend.data_laboratory import render_project_data_lab
 from backend.services.account_service import AccountError, AccountService
 from streamlit_cookies_controller import CookieController
-from weather.weather_service import fetch_weatherapi, request_weather
+from weather.weather_service import (
+    fetch_weather,
+    request_weather,
+    weather_request_error,
+)
 
 
 # ============================================================
@@ -1676,12 +1680,40 @@ def search_weather_locations(query):
         "https://geocoding-api.open-meteo.com/v1/search",
         {"name": query, "count": 30, "language": "en", "format": "json"},
     )
-    results = response.json().get("results", []) or []
-    india = [item for item in results if item.get("country_code") == "IN"]
+    try:
+        payload = response.json()
+    except ValueError as error:
+        raise ValueError("Open-Meteo location search returned invalid JSON.") from error
+    if not isinstance(payload, dict):
+        raise ValueError("Open-Meteo location search returned an invalid response.")
+    results = payload.get("results", []) or []
+    if not isinstance(results, list):
+        raise ValueError("Open-Meteo location search returned invalid results.")
+    india = [
+        item
+        for item in results
+        if isinstance(item, dict) and item.get("country_code") == "IN"
+    ]
     # Keep city/town/village and administrative places, de-duplicated by coordinates.
     unique, seen = [], set()
     for item in india:
-        key = (round(float(item.get("latitude", 0)), 3), round(float(item.get("longitude", 0)), 3))
+        if not isinstance(item, dict):
+            continue
+        try:
+            latitude = float(item["latitude"])
+            longitude = float(item["longitude"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if (
+            not math.isfinite(latitude)
+            or not math.isfinite(longitude)
+            or not -90 <= latitude <= 90
+            or not -180 <= longitude <= 180
+        ):
+            continue
+        item["latitude"] = latitude
+        item["longitude"] = longitude
+        key = (round(latitude, 3), round(longitude, 3))
         if key in seen:
             continue
         seen.add(key)
@@ -1691,32 +1723,7 @@ def search_weather_locations(query):
 
 @st.cache_data(ttl=20 * 60, show_spinner=False)
 def get_weather_payload(latitude, longitude):
-    weatherapi_key = os.getenv("WEATHERAPI_KEY", "").strip()
-    if weatherapi_key:
-        return fetch_weatherapi(
-            latitude,
-            longitude,
-            weatherapi_key,
-            days=3,
-        )
-
-    response = request_weather(
-        "https://api.open-meteo.com/v1/forecast",
-        {
-            "latitude": latitude, "longitude": longitude,
-            "current": "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m",
-            "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum",
-            "forecast_days": 5, "timezone": "Asia/Kolkata",
-        },
-    )
-    payload = response.json()
-    if not isinstance(payload, dict) or not isinstance(payload.get("current"), dict):
-        raise ValueError("Open-Meteo returned an incomplete current-conditions payload.")
-    if not isinstance(payload.get("daily"), dict):
-        raise ValueError("Open-Meteo returned an incomplete forecast payload.")
-    payload["provider"] = "Open-Meteo"
-    payload["observation_time"] = payload["current"].get("time")
-    return payload
+    return fetch_weather(latitude, longitude, forecast_days=5)
 
 
 def weather_number(current, field):
@@ -1728,27 +1735,6 @@ def weather_number(current, field):
     except (TypeError, ValueError):
         return None
     return number if math.isfinite(number) else None
-
-
-def weather_request_error(error):
-    response = getattr(error, "response", None)
-    request = getattr(error, "request", None)
-    url = getattr(response, "url", "") or getattr(request, "url", "")
-    provider = "WeatherAPI.com" if "weatherapi.com" in url else "Open-Meteo"
-    if isinstance(error, requests.Timeout):
-        return f"{provider} did not respond before the request timeout. Please try again."
-    if isinstance(error, requests.ConnectionError):
-        return f"Could not connect to {provider}. Check internet access and try again."
-    if isinstance(error, requests.HTTPError):
-        status = error.response.status_code if error.response is not None else "unknown"
-        if provider == "Open-Meteo" and status == 469:
-            return (
-                "Open-Meteo returned HTTP 469, which this response does not "
-                "explain further. Configure WEATHERAPI_KEY to use WeatherAPI.com "
-                "as an alternative provider."
-            )
-        return f"{provider} returned HTTP {status}. Please try again later."
-    return f"{provider} could not be reached. Check the connection and try again."
 
 
 def weather_condition(current):
@@ -1813,7 +1799,10 @@ def render_weather_impact_card():
             st.markdown("<div class='gp-insight'>⚡ " + "</div><div class='gp-insight'>🌧️ ".join(html.escape(x) for x in effects) + "</div>", unsafe_allow_html=True)
         else:
             st.info("The provider returned no numeric current conditions for impact context.")
-        st.caption("Indicative weather context only — not a trained or validated electricity-demand prediction.")
+        st.caption(
+            "Based on current Open-Meteo conditions only — not a trained or "
+            "validated electricity-demand prediction."
+        )
         if st.button("View weather forecast", key="dashboard_view_weather", use_container_width=True):
             st.session_state["_pending_navigation"] = "Weather Insights"
             st.rerun()
@@ -1850,6 +1839,8 @@ def render_weather_card(compact=False, key_prefix="weather"):
                     st.warning("No matching area found. Try the district headquarters or a nearby city.")
             except requests.RequestException as exc:
                 st.error("Location search unavailable. " + weather_request_error(exc))
+            except ValueError as exc:
+                st.error(f"Location search returned invalid data: {exc}")
     matches = st.session_state.get(result_key, [])
     selected = None
     if matches:
@@ -1876,6 +1867,7 @@ def render_weather_card(compact=False, key_prefix="weather"):
         hero_content = f'<div class="gp-weather-place">{html.escape(place)}</div>'
         if temperature is not None:
             hero_content += f'<div class="gp-weather-temp">{temperature:.1f}°C</div>'
+        st.markdown("#### Current conditions")
         description_parts = []
         if desc:
             description_parts.append(desc)
@@ -1925,12 +1917,14 @@ def render_weather_card(compact=False, key_prefix="weather"):
             else ""
         )
         st.caption(
-            f"Weather observations from {provider}.{observation_note} "
-            "These are indicative relationships, not a trained local "
-            "electricity-demand forecast or measured grid impact."
+            f"Current conditions from {provider}.{observation_note} "
+            "The outlook below is forecast data, not historical observations. "
+            "Weather relationships shown here are indicative, not a trained "
+            "local electricity-demand forecast or measured grid impact."
         )
         if daily.get("time"):
             with st.expander(f"View {len(daily['time'])}-day weather outlook"):
+                st.caption("Forecast data; not historical observations.")
                 dates = daily["time"]
                 forecast_columns = {"Date": dates}
                 for source_column, label in [
@@ -1954,7 +1948,7 @@ def render_weather_card(compact=False, key_prefix="weather"):
 
 
 def show_weather():
-    st.markdown('<div class="gp-hero"><h1>Weather <span class="gp-cyan">Insights</span></h1><p>Explore current observations and available forecasts for cities, towns and districts across India.</p></div>', unsafe_allow_html=True)
+    st.markdown('<div class="gp-hero"><h1>Weather <span class="gp-cyan">Insights</span></h1><p>Explore current Open-Meteo conditions and forecasts for cities, towns and districts across India.</p></div>', unsafe_allow_html=True)
     render_weather_card(compact=False, key_prefix="weather_page")
 
 

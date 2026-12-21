@@ -372,7 +372,11 @@ def query_daily_station_generation(limit: int = 10) -> dict:
             capacity_under_outage_mw,
             source_excel_row
         FROM npp_daily_generation_stations
-        WHERE today_actual_mu IS NOT NULL
+        WHERE reporting_date = (
+            SELECT MAX(reporting_date)
+            FROM npp_daily_generation_stations
+        )
+          AND today_actual_mu IS NOT NULL
         ORDER BY today_actual_mu DESC
         LIMIT ?
     """
@@ -383,7 +387,7 @@ def query_daily_station_generation(limit: int = 10) -> dict:
         "success": True,
         "dataset": "NPP Daily Generation Detail",
         "table": "npp_daily_generation_stations",
-        "reporting_date": "2026-12-17",
+        "reporting_date": records[0]["reporting_date"] if records else None,
         "records_found": len(records),
         "interpretation_note": (
             "Station candidates are provisional classifications. "
@@ -427,6 +431,10 @@ def query_daily_unit_status(limit: int = 10) -> dict:
             expected_sync_date,
             remarks
         FROM npp_daily_generation_units
+        WHERE reporting_date = (
+            SELECT MAX(reporting_date)
+            FROM npp_daily_generation_units
+        )
         ORDER BY
             capacity_under_outage_mw DESC NULLS LAST,
             station_name,
@@ -440,7 +448,7 @@ def query_daily_unit_status(limit: int = 10) -> dict:
         "success": True,
         "dataset": "NPP Daily Generation Unit Detail",
         "table": "npp_daily_generation_units",
-        "reporting_date": "2026-12-17",
+        "reporting_date": records[0]["reporting_date"] if records else None,
         "records_found": len(records),
         "interpretation_note": (
             "These are unit-level records. "
@@ -483,6 +491,10 @@ def query_daily_fuel_generation(limit: int = 10) -> dict:
             fy_program_mu,
             fy_actual_mu
         FROM npp_daily_fuel_generation
+        WHERE reporting_date = (
+            SELECT MAX(reporting_date)
+            FROM npp_daily_fuel_generation
+        )
         ORDER BY
             CASE record_type
                 WHEN 'national_total' THEN 0
@@ -501,7 +513,7 @@ def query_daily_fuel_generation(limit: int = 10) -> dict:
         "success": True,
         "dataset": "NPP Daily Fuel Generation",
         "table": "npp_daily_fuel_generation",
-        "reporting_date": "2026-12-17",
+        "reporting_date": records[0]["reporting_date"] if records else None,
         "records_found": len(records),
         "interpretation_note": (
             "Do not add the thermal subtotal to its fuel categories, "

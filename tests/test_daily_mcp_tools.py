@@ -118,6 +118,20 @@ async def main():
                             "Results must be a list."
                         )
 
+                    result_dates = {
+                        row.get("reporting_date")
+                        for row in data["results"]
+                        if isinstance(row, dict)
+                    }
+                    if len(result_dates) > 1:
+                        raise AssertionError(
+                            "Daily results contain multiple reporting dates."
+                        )
+                    if result_dates and data.get("reporting_date") not in result_dates:
+                        raise AssertionError(
+                            "Response reporting_date does not match its records."
+                        )
+
                     print(
                         "Records returned:",
                         data.get("records_found")

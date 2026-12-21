@@ -90,10 +90,14 @@ CONVERSATIONAL_FILLER = re.compile(
 DOMAIN_SPELLING_FIXES = {
     "electricty": "electricity",
     "eletricity": "electricity",
+    "eletricty": "electricity",
     "generaton": "generation",
     "genration": "generation",
+    "genereted": "generated",
+    "genrated": "generated",
     "shrotage": "shortage",
     "shortgae": "shortage",
+    "shortge": "shortage",
     "demmand": "demand",
     "hydroo": "hydro",
 }
@@ -221,8 +225,29 @@ def normalize_conversational_question(question):
         flags=re.IGNORECASE,
     )
     normalized = re.sub(
-        r"\b(?:bijli|power) kitni bani\b",
-        "electricity generation amount",
+        r"\b(?:what is (?:the )?)?energy score\b",
+        "energy shortage",
+        normalized,
+        flags=re.IGNORECASE,
+    )
+    normalized = re.sub(
+        r"\bwhich states? (?:has |have )?(?:the )?"
+        r"(?:highest|most|largest) shortage\b",
+        "state wise electricity shortage",
+        normalized,
+        flags=re.IGNORECASE,
+    )
+    normalized = re.sub(
+        r"\b(?:bijli|power|electricity)\s+(?:kitni\s+)?"
+        r"(?:bani|generated|produced|made)\b",
+        "electricity generation",
+        normalized,
+        flags=re.IGNORECASE,
+    )
+    normalized = re.sub(
+        r"\bhow much (?:power|electricity|bijli)"
+        r"(?:\s+(?:was|is|did we))?\s+(?:generated|produced|made)\b",
+        "electricity generation",
         normalized,
         flags=re.IGNORECASE,
     )
@@ -248,7 +273,7 @@ def normalize_conversational_question(question):
         flags=re.IGNORECASE,
     )
     normalized = re.sub(
-        r"\b(?:electricity|power) generation amount\b",
+        r"\bpower generation\b",
         "electricity generation",
         normalized,
         flags=re.IGNORECASE,
@@ -266,7 +291,7 @@ def normalize_conversational_question(question):
         normalized,
         flags=re.IGNORECASE,
     )
-    return re.sub(r"\s+", " ", normalized).strip()
+    return re.sub(r"\s+", " ", normalized).strip().rstrip("?!.,")
 
 
 def extract_state_mentions(question):

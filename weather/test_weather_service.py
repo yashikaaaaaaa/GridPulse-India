@@ -5,7 +5,10 @@ for city in ("Bengaluru", "New Delhi"):
     latitude, longitude = WEATHER_CITIES[city]
     report = fetch_weather(latitude, longitude)
     current = report["current"]
-    print(f"\n{city} | {report['condition']} | {current['time']}")
+    print(
+        f"\nHTTP {report['http_status']} | {city} | "
+        f"{report['condition']} | {current['time']}"
+    )
     print(f"Temperature: {current['temperature_2m']} °C")
     print(f"Feels like: {current['apparent_temperature']} °C")
     print(f"Humidity: {current['relative_humidity_2m']}%")

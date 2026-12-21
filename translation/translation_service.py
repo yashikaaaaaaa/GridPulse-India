@@ -154,6 +154,19 @@ def build_english_answer(agent_response):
         if not isinstance(rows, list):
             rows = []
 
+        source_labels = {
+            "query_energy_shortage": "CEA Power Supply Position Report (Energy)",
+            "query_peak_demand": "CEA Power Supply Position Report (Peak)",
+            "query_generation_by_fuel": "National Power Portal (NPP)",
+            "query_top_power_stations": "National Power Portal (NPP)",
+            "query_daily_station_generation": "National Power Portal (NPP)",
+            "query_daily_unit_status": "National Power Portal (NPP)",
+            "query_daily_fuel_generation": "National Power Portal (NPP)",
+        }
+        source_label = source_labels.get(tool_name)
+        if source_label:
+            answer_lines.extend([f"Source: {source_label}.", ""])
+
         # ----------------------------------------------------
         # A. DAILY POWER STATION GENERATION
         # ----------------------------------------------------
@@ -330,8 +343,12 @@ def build_english_answer(agent_response):
 
         elif tool_name == "query_daily_unit_status":
 
+            report_date = format_report_date(
+                data.get("reporting_date")
+            )
+
             answer_lines.append(
-                "Power station unit status and reported outages:"
+                f"Power station unit status and reported outages: {report_date}"
             )
 
             answer_lines.append("")
