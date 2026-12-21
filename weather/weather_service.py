@@ -4,6 +4,8 @@ This module does not estimate electricity demand or claim a validated weather/gr
 """
 from __future__ import annotations
 
+import time
+
 import requests
 
 WEATHER_CITIES = {
@@ -35,6 +37,25 @@ WEATHER_CODES = {
 }
 
 
+def request_weather(url: str, params: dict, timeout: int = 12) -> requests.Response:
+    """Retry transient Open-Meteo connection and availability failures."""
+    transient_statuses = {429, 500, 502, 503, 504}
+    for attempt in range(3):
+        try:
+            response = requests.get(url, params=params, timeout=timeout)
+            if response.status_code in transient_statuses and attempt < 2:
+                time.sleep(0.5 * (2 ** attempt))
+                continue
+            response.raise_for_status()
+            return response
+        except (requests.ConnectionError, requests.Timeout):
+            if attempt == 2:
+                raise
+            time.sleep(0.5 * (2 ** attempt))
+
+    raise RuntimeError("Weather request retries were exhausted.")
+
+
 def fetch_weather(latitude: float, longitude: float, timeout: int = 12) -> dict:
     """Fetch current conditions and a three-day forecast from Open-Meteo."""
     params = {
@@ -49,8 +70,9 @@ def fetch_weather(latitude: float, longitude: float, timeout: int = 12) -> dict:
         "timezone": "Asia/Kolkata",
         "wind_speed_unit": "kmh",
     }
-    response = requests.get("https://api.open-meteo.com/v1/forecast", params=params, timeout=timeout)
-    response.raise_for_status()
+    response = request_weather(
+        "https://api.open-meteo.com/v1/forecast", params, timeout=timeout
+    )
     payload = response.json()
 
     current = payload.get("current")

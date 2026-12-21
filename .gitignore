@@ -23,6 +23,7 @@ env/
 *.zip
 *.log
 *.duckdb.wal
+data/accounts.sqlite3*
 .DS_Store
 '@ | Set-Content .gitignore
 # Not required for Streamlit deployment

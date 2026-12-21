@@ -1,5 +1,6 @@
 
 import asyncio
+import re
 import sys
 import joblib
 
@@ -77,6 +78,60 @@ DATASET_TOOL_MAPPING = {
 # STEP 4: INTENT CLASSIFICATION
 # ============================================================
 
+CONVERSATIONAL_FILLER = re.compile(
+    r"\b(?:hey|hi|hello|please|could you|can you|would you|"
+    r"will you|i was wondering if|i wonder if|i'd like to know|"
+    r"i would like to know|could i see|can i see|show me|"
+    r"tell me|give me|help me find|help me understand|"
+    r"give me a quick look at)\b",
+    re.IGNORECASE,
+)
+
+
+def normalize_conversational_question(question):
+    """Reduce conversational phrasing while keeping the user's domain terms."""
+    normalized = CONVERSATIONAL_FILLER.sub(" ", question)
+    normalized = re.sub(
+        r"\b(?:couldn't|could not|didn't|did not|cannot|can't) "
+        r"(?:get|receive) (?:all|enough|the full amount of) "
+        r"(?:the )?(?:power|electricity)(?: they needed)?\b",
+        "energy shortage",
+        normalized,
+        flags=re.IGNORECASE,
+    )
+    normalized = re.sub(
+        r"\b(?:demand|requirement) "
+        r"(?:(?:was|is|has been) )?"
+        r"(?:(?:not|never)|(?:wasn't|isn't|hasn't been)) "
+        r"(?:fully |completely )?met\b",
+        "energy shortage",
+        normalized,
+        flags=re.IGNORECASE,
+    )
+    normalized = re.sub(
+        r"\b(?:power|electricity) supply (?:is )?(?:falling short|fell short|"
+        r"comes up short|is short)\b",
+        "energy shortage",
+        normalized,
+        flags=re.IGNORECASE,
+    )
+    normalized = re.sub(
+        r"\b(?:power )?generators? (?:are |were )?"
+        r"(?:producing|making|generating) (?:the )?most (?:electricity|power)\b",
+        "top power stations",
+        normalized,
+        flags=re.IGNORECASE,
+    )
+    normalized = re.sub(
+        r"\b(?:power|electricity) (?:gap|shortfall|deficit)\b",
+        "energy shortage",
+        normalized,
+        flags=re.IGNORECASE,
+    )
+    normalized = re.sub(r"\bjuice\b", "electricity generation", normalized, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", normalized).strip()
+
+
 def predict_intents(question):
     """
     Predict user intents using the trained SVM classifier.
@@ -86,7 +141,7 @@ def predict_intents(question):
     into a normal list of intent strings.
     """
 
-    prediction = intent_model.predict([question])
+    prediction = intent_model.predict([normalize_conversational_question(question)])
 
     decoded_intents = label_encoder.inverse_transform(prediction)
 
@@ -304,6 +359,7 @@ async def run_agent(question):
         return response
 
     question = question.strip()
+    discovery_question = normalize_conversational_question(question)
 
     response["question"] = question
 
@@ -379,7 +435,7 @@ async def run_agent(question):
             discovery_result = await client.call_tool(
                 "discover_datasets",
                 {
-                    "question": question,
+                    "question": discovery_question,
                     "top_k": 3
                 }
             )

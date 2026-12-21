@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import Mock, patch
 
-from weather.weather_service import fetch_weather
+from weather.weather_service import fetch_weather, request_weather
 
 
 class WeatherServiceTests(unittest.TestCase):
@@ -43,6 +43,19 @@ class WeatherServiceTests(unittest.TestCase):
         mock_get.return_value = response
         with self.assertRaises(ValueError):
             fetch_weather(12.9716, 77.5946)
+
+    @patch("weather.weather_service.time.sleep")
+    @patch("weather.weather_service.requests.get")
+    def test_transient_provider_failure_is_retried(self, mock_get, _mock_sleep):
+        unavailable = Mock(status_code=503)
+        available = Mock(status_code=200)
+        available.raise_for_status.return_value = None
+        mock_get.side_effect = [unavailable, available]
+
+        result = request_weather("https://api.open-meteo.com/v1/forecast", {})
+
+        self.assertIs(result, available)
+        self.assertEqual(mock_get.call_count, 2)
 
 
 if __name__ == "__main__":

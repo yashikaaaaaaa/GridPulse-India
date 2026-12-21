@@ -4,9 +4,13 @@ import hashlib
 import html
 import io
 import json
+import math
+import os
 import re
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from uuid import uuid4
 
 import duckdb
 import pandas as pd
@@ -26,6 +30,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from dotenv import load_dotenv
+
+load_dotenv(ROOT / ".env")
+
 st.set_page_config(
     page_title="GridPulse India | Electricity Intelligence",
     page_icon="⚡",
@@ -44,6 +52,19 @@ except Exception:
 
 from translation.language_config import LANGUAGES
 from translation.translation_service import GridPulseTranslationService
+from frontend.reporting import (
+    available_week_ranges,
+    weekly_fuel_generation,
+)
+from frontend.account_ui import (
+    AUTH_COOKIE_NAME,
+    clear_sensitive_form_state,
+    render_history,
+    render_settings,
+)
+from backend.services.account_service import AccountError, AccountService
+from streamlit_cookies_controller import CookieController
+from weather.weather_service import request_weather
 
 
 # ============================================================
@@ -84,6 +105,46 @@ for state_key, default_value in DEFAULT_STATE.items():
     if state_key not in st.session_state:
         st.session_state[state_key] = default_value
 
+ACCOUNT_SERVICE = AccountService()
+COOKIE_CONTROLLER = CookieController(key="gridpulse_identity_cookies")
+COOKIE_SECURE = os.getenv("AUTH_COOKIE_SECURE", "true").strip().lower() in {
+    "1", "true", "yes",
+}
+GUEST_COOKIE_NAME = "gp_guest_identity"
+COOKIE_VALUES = COOKIE_CONTROLLER.getAll()
+IDENTITY_READY = isinstance(COOKIE_VALUES, dict)
+if IDENTITY_READY:
+    GUEST_TOKEN = COOKIE_VALUES.get(GUEST_COOKIE_NAME)
+    if not GUEST_TOKEN or not ACCOUNT_SERVICE.resolve_guest(str(GUEST_TOKEN)):
+        GUEST_TOKEN, CURRENT_GUEST_ID = ACCOUNT_SERVICE.create_guest()
+        COOKIE_CONTROLLER.set(
+            GUEST_COOKIE_NAME,
+            GUEST_TOKEN,
+            expires=datetime.now(timezone.utc) + timedelta(days=365),
+            secure=COOKIE_SECURE,
+            same_site="strict",
+        )
+    else:
+        CURRENT_GUEST_ID = ACCOUNT_SERVICE.resolve_guest(str(GUEST_TOKEN))
+    SESSION_TOKEN = COOKIE_VALUES.get(AUTH_COOKIE_NAME)
+    CURRENT_USER = ACCOUNT_SERVICE.resolve_session(
+        str(SESSION_TOKEN) if SESSION_TOKEN else None
+    )
+    if SESSION_TOKEN and not CURRENT_USER:
+        ACCOUNT_SERVICE.revoke_session(str(SESSION_TOKEN))
+        COOKIE_CONTROLLER.remove(
+            AUTH_COOKIE_NAME,
+            secure=COOKIE_SECURE,
+            same_site="strict",
+        )
+        SESSION_TOKEN = None
+else:
+    GUEST_TOKEN = None
+    CURRENT_GUEST_ID = ""
+    SESSION_TOKEN = None
+    CURRENT_USER = None
+
+clear_sensitive_form_state()
 
 # ============================================================
 # 4. DECORATIVE SVG ARTWORK
@@ -742,12 +803,30 @@ def execute_query(question, language, response_key):
     if not question or not question.strip():
         st.warning("Please type or speak a question first.")
         return
+    if not IDENTITY_READY:
+        st.warning("Enable browser cookies to use the Agent with persistent guest history.")
+        return
+    if CURRENT_USER is None and ACCOUNT_SERVICE.guest_queries_remaining(
+        CURRENT_GUEST_ID
+    ) <= 0:
+        st.warning("Your four free guest queries have been used. Register or log in in Settings to continue.")
+        return
     try:
         service = GridPulseTranslationService()
         with st.spinner("GridPulse is translating and analysing your question..."):
             response = asyncio.run(service.ask(question.strip(), language))
         st.session_state[response_key] = response
         st.session_state[f"{response_key}_question"] = question.strip()
+        try:
+            ACCOUNT_SERVICE.record_interaction(
+                question=question.strip(),
+                response=response,
+                user_id=CURRENT_USER["user_id"] if CURRENT_USER else None,
+                guest_id=CURRENT_GUEST_ID if CURRENT_USER is None else None,
+                interaction_id=str(uuid4()),
+            )
+        except AccountError as error:
+            st.error(f"The Agent response completed, but history could not be saved: {error}")
     except Exception as exc:
         st.error(f"GridPulse query failed: {exc}")
 
@@ -810,6 +889,30 @@ def display_agent_response(response):
 
 def render_agent_panel(question_key, response_key, compact=False):
     with st.container(border=True):
+        remaining_queries = None
+        if not IDENTITY_READY:
+            st.warning("Enable browser cookies to use the Agent and save its history.")
+        elif CURRENT_USER is None:
+            remaining_queries = ACCOUNT_SERVICE.guest_queries_remaining(
+                CURRENT_GUEST_ID
+            )
+            st.info(
+                f"{remaining_queries} free "
+                f"{'query' if remaining_queries == 1 else 'queries'} remaining."
+            )
+            if remaining_queries == 0:
+                st.warning(
+                    "Your four free guest queries are complete. Register or log in "
+                    "to continue using the GridPulse Agent."
+                )
+                if st.button(
+                    "Open account settings",
+                    key=f"{question_key}_account_prompt",
+                ):
+                    st.session_state["_pending_navigation"] = "Settings"
+                    st.rerun()
+        else:
+            st.caption(f"Signed in as {CURRENT_USER['email']}. Agent history is saved to your account.")
         header_cols = st.columns([4, 1])
         with header_cols[0]:
             st.markdown('<div class="gp-panel-title">🤖 GridPulse Agent</div>', unsafe_allow_html=True)
@@ -854,7 +957,11 @@ def render_agent_panel(question_key, response_key, compact=False):
                 "Ask GridPulse", key=question_key,
                 placeholder="Type your question...", label_visibility="collapsed",
             )
-            submitted = st.form_submit_button("➤  Send to GridPulse", use_container_width=True)
+            submitted = st.form_submit_button(
+                "➤  Send to GridPulse",
+                use_container_width=True,
+                disabled=not IDENTITY_READY or remaining_queries == 0,
+            )
         if submitted:
             execute_query(question, st.session_state.global_language, response_key)
         response = st.session_state.get(response_key)
@@ -1092,52 +1199,60 @@ def show_dashboard():
         st.info("NPP daily station data is unavailable.")
 
     if not fuel.empty and "today_actual_mu" in fuel.columns:
-        fuel_rows = fuel.copy()
-        if "record_type" in fuel_rows.columns:
-            fuel_rows = fuel_rows[fuel_rows["record_type"].isin(["fuel_category", "import_category"])]
-        category_col = "fuel_category" if "fuel_category" in fuel_rows.columns else "fuel_group"
-        if not fuel_rows.empty and category_col in fuel_rows.columns:
+        weeks = available_week_ranges(fuel, "reporting_date")
+        if weeks:
             st.markdown('<div class="gp-panel-title">Daily Generation by Fuel</div>', unsafe_allow_html=True)
-            fuel_rows["today_actual_mu"] = pd.to_numeric(fuel_rows["today_actual_mu"], errors="coerce")
-            fuel_rows = fuel_rows.dropna(subset=["today_actual_mu"])
-            fuel_rows = fuel_rows[fuel_rows["today_actual_mu"] >= 0]
+            selected_week = st.selectbox(
+                "NPP reporting week",
+                weeks,
+                format_func=lambda item: item[0],
+                key="dashboard_fuel_week",
+            )
+            fuel_rows = weekly_fuel_generation(fuel, selected_week[1], selected_week[2])
+            if fuel_rows.empty:
+                st.info("No fuel-category generation records are available for this week.")
+            else:
+                st.caption(f"Fuel-wise generation reported during {selected_week[0]} (MU).")
             # Plotly has no native 3D pie trace, so stack darker, slightly
             # lower pie layers beneath the bright top face to create an
             # extruded 3D-style pie while keeping real hover values.
-            fuel_palette = ["#19B8F2", "#8B7CFF", "#21C7A8", "#F5A742", "#F06B91", "#62A7FF", "#B18CFF", "#55C6D8"]
-            labels = fuel_rows[category_col].astype(str).tolist()
-            values = fuel_rows["today_actual_mu"].astype(float).tolist()
-            def shade_hex(hex_color, factor=0.52):
-                raw = hex_color.lstrip("#")
-                rgb = [int(raw[i:i+2], 16) for i in (0, 2, 4)]
-                return "#" + "".join(f"{int(channel * factor):02X}" for channel in rgb)
-            top_colors = [fuel_palette[i % len(fuel_palette)] for i in range(len(labels))]
-            side_colors = [shade_hex(color) for color in top_colors]
-            fuel_fig = go.Figure()
-            for y0 in (0.015, 0.045, 0.075):
+            if not fuel_rows.empty:
+                fuel_palette = ["#19B8F2", "#8B7CFF", "#21C7A8", "#F5A742", "#F06B91", "#62A7FF", "#B18CFF", "#55C6D8"]
+                labels = fuel_rows["fuel_category"].astype(str).tolist()
+                values = fuel_rows["today_actual_mu"].astype(float).tolist()
+
+                def shade_hex(hex_color, factor=0.52):
+                    raw = hex_color.lstrip("#")
+                    rgb = [int(raw[i:i+2], 16) for i in (0, 2, 4)]
+                    return "#" + "".join(f"{int(channel * factor):02X}" for channel in rgb)
+
+                top_colors = [fuel_palette[i % len(fuel_palette)] for i in range(len(labels))]
+                side_colors = [shade_hex(color) for color in top_colors]
+                fuel_fig = go.Figure()
+                for y0 in (0.015, 0.045, 0.075):
+                    fuel_fig.add_trace(go.Pie(
+                        labels=labels, values=values, sort=False, direction="clockwise",
+                        rotation=18, hole=0, domain={"x": [0.04, 0.76], "y": [y0, y0 + 0.80]},
+                        marker={"colors": side_colors, "line": {"color": "rgba(4,18,35,.95)", "width": 1}},
+                        textinfo="none", showlegend=False, hoverinfo="skip",
+                    ))
                 fuel_fig.add_trace(go.Pie(
                     labels=labels, values=values, sort=False, direction="clockwise",
-                    rotation=18, hole=0, domain={"x": [0.04, 0.76], "y": [y0, y0 + 0.80]},
-                    marker={"colors": side_colors, "line": {"color": "rgba(4,18,35,.95)", "width": 1}},
-                    textinfo="none", showlegend=False, hoverinfo="skip",
+                    rotation=18, hole=0, domain={"x": [0.04, 0.76], "y": [0.12, 0.92]},
+                    marker={"colors": top_colors, "line": {"color": "#07182B", "width": 2}},
+                    textposition="inside", textinfo="percent+label",
+                    hovertemplate="<b>%{label}</b><br>Generation: <b>%{value:,.2f} MU</b><br>Share: %{percent}<extra></extra>",
+                    showlegend=True,
                 ))
-            fuel_fig.add_trace(go.Pie(
-                labels=labels, values=values, sort=False, direction="clockwise",
-                rotation=18, hole=0, domain={"x": [0.04, 0.76], "y": [0.12, 0.92]},
-                marker={"colors": top_colors, "line": {"color": "#07182B", "width": 2}},
-                textposition="inside", textinfo="percent+label",
-                hovertemplate="<b>%{label}</b><br>Generation: <b>%{value:,.2f} MU</b><br>Share: %{percent}<extra></extra>",
-                showlegend=True,
-            ))
-            fuel_light = st.session_state.get("ui_theme", "Dark") == "Light"
-            fuel_fig.update_layout(
-                template="plotly_white" if fuel_light else "plotly_dark",
-                paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                font_color="#173653" if fuel_light else "#EAF4FF", height=460,
-                legend_title_text="Fuel type", legend=dict(font=dict(size=12)),
-                margin=dict(l=12, r=18, t=18, b=12),
-            )
-            st.plotly_chart(fuel_fig, use_container_width=True, config={"displayModeBar": False})
+                fuel_light = st.session_state.get("ui_theme", "Dark") == "Light"
+                fuel_fig.update_layout(
+                    template="plotly_white" if fuel_light else "plotly_dark",
+                    paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                    font_color="#173653" if fuel_light else "#EAF4FF", height=460,
+                    legend_title_text="Fuel type", legend=dict(font=dict(size=12)),
+                    margin=dict(l=12, r=18, t=18, b=12),
+                )
+                st.plotly_chart(fuel_fig, use_container_width=True, config={"displayModeBar": False})
 
 
 # ============================================================
@@ -1547,12 +1662,10 @@ INDIA_WEATHER_LOCATIONS = {
 @st.cache_data(ttl=60 * 60, show_spinner=False)
 def search_weather_locations(query):
     """Search worldwide Open-Meteo geocoding, then restrict results to India."""
-    response = requests.get(
+    response = request_weather(
         "https://geocoding-api.open-meteo.com/v1/search",
-        params={"name": query, "count": 30, "language": "en", "format": "json"},
-        timeout=12,
+        {"name": query, "count": 30, "language": "en", "format": "json"},
     )
-    response.raise_for_status()
     results = response.json().get("results", []) or []
     india = [item for item in results if item.get("country_code") == "IN"]
     # Keep city/town/village and administrative places, de-duplicated by coordinates.
@@ -1568,17 +1681,43 @@ def search_weather_locations(query):
 
 @st.cache_data(ttl=20 * 60, show_spinner=False)
 def get_weather_payload(latitude, longitude):
-    response = requests.get(
+    response = request_weather(
         "https://api.open-meteo.com/v1/forecast",
-        params={
+        {
             "latitude": latitude, "longitude": longitude,
             "current": "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m",
             "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum",
             "forecast_days": 5, "timezone": "Asia/Kolkata",
-        }, timeout=12,
+        },
     )
-    response.raise_for_status()
-    return response.json()
+    payload = response.json()
+    if not isinstance(payload, dict) or not isinstance(payload.get("current"), dict):
+        raise ValueError("Open-Meteo returned an incomplete current-conditions payload.")
+    if not isinstance(payload.get("daily"), dict):
+        raise ValueError("Open-Meteo returned an incomplete forecast payload.")
+    return payload
+
+
+def weather_number(current, field):
+    value = current.get(field)
+    if value is None:
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) else None
+
+
+def weather_request_error(error):
+    if isinstance(error, requests.Timeout):
+        return "Open-Meteo did not respond before the request timeout. Please try again."
+    if isinstance(error, requests.ConnectionError):
+        return "Could not connect to Open-Meteo. Check internet access and try again."
+    if isinstance(error, requests.HTTPError):
+        status = error.response.status_code if error.response is not None else "unknown"
+        return f"Open-Meteo returned HTTP {status}. Please try again later."
+    return "Open-Meteo could not be reached. Check the connection and try again."
 
 
 def weather_description(code):
@@ -1601,33 +1740,42 @@ def render_weather_impact_card():
         if not current:
             st.info("Weather impact context is temporarily unavailable.")
             return
-        temp = float(current.get("temperature_2m", 0) or 0)
-        humidity = float(current.get("relative_humidity_2m", 0) or 0)
-        rain = float(current.get("precipitation", 0) or 0)
-        a, b, c = st.columns(3)
-        a.metric("Temperature", f"{temp:.1f}°C")
-        b.metric("Humidity", f"{humidity:.0f}%")
-        c.metric("Rainfall", f"{rain:.1f} mm")
+        temp = weather_number(current, "temperature_2m")
+        humidity = weather_number(current, "relative_humidity_2m")
+        rain = weather_number(current, "precipitation")
+        available_metrics = [
+            ("Temperature", f"{temp:.1f}°C") if temp is not None else None,
+            ("Humidity", f"{humidity:.0f}%") if humidity is not None else None,
+            ("Rainfall", f"{rain:.1f} mm") if rain is not None else None,
+        ]
+        available_metrics = [metric for metric in available_metrics if metric]
+        if available_metrics:
+            metric_columns = st.columns(len(available_metrics))
+            for column, (label, value) in zip(metric_columns, available_metrics):
+                column.metric(label, value)
         effects = []
-        if temp >= 32:
+        if temp is not None and temp >= 32:
             effects.append("High temperature may increase cooling and air-conditioning demand.")
-        elif temp <= 18:
+        elif temp is not None and temp <= 18:
             effects.append("Cooler conditions may shift household and commercial electricity-use patterns.")
-        else:
+        elif temp is not None:
             effects.append("Temperature is moderate; no strong heat-related demand pressure is indicated by this simple rule.")
-        if humidity >= 75:
+        if humidity is not None and humidity >= 75:
             effects.append("High humidity can make conditions feel hotter and may increase cooling use.")
-        if rain >= 5:
+        if rain is not None and rain >= 5:
             effects.append("Rain may reduce rooftop-solar output temporarily; cloud and rainfall effects vary by location.")
-        else:
+        elif rain is not None:
             effects.append("No substantial current rainfall is reported; solar output still depends on cloud cover and sunlight.")
-        st.markdown("<div class='gp-insight'>⚡ " + "</div><div class='gp-insight'>🌧️ ".join(html.escape(x) for x in effects) + "</div>", unsafe_allow_html=True)
+        if effects:
+            st.markdown("<div class='gp-insight'>⚡ " + "</div><div class='gp-insight'>🌧️ ".join(html.escape(x) for x in effects) + "</div>", unsafe_allow_html=True)
+        else:
+            st.info("The provider returned no numeric current conditions for impact context.")
         st.caption("Indicative weather context only — not a trained or validated electricity-demand prediction.")
         if st.button("View weather forecast", key="dashboard_view_weather", use_container_width=True):
             st.session_state["_pending_navigation"] = "Weather Insights"
             st.rerun()
-    except requests.RequestException:
-        st.info("Weather service unavailable. Connect to the internet to load weather-impact context.")
+    except requests.RequestException as exc:
+        st.info(weather_request_error(exc))
     except Exception as exc:
         # Do not expose Streamlit widget/session-state internals in the dashboard.
         st.info("Weather impact details are temporarily unavailable. The dashboard's other published electricity data remains available.")
@@ -1657,8 +1805,8 @@ def render_weather_card(compact=False, key_prefix="weather"):
                 st.session_state[result_key] = filtered or matches
                 if not (filtered or matches):
                     st.warning("No matching area found. Try the district headquarters or a nearby city.")
-            except requests.RequestException:
-                st.error("Location search is unavailable. Check your internet connection and try again.")
+            except requests.RequestException as exc:
+                st.error("Location search unavailable. " + weather_request_error(exc))
     matches = st.session_state.get(result_key, [])
     selected = None
     if matches:
@@ -1675,31 +1823,83 @@ def render_weather_card(compact=False, key_prefix="weather"):
         if not current:
             st.info("Weather data is temporarily unavailable for this location.")
             return
-        desc, icon = weather_description(current.get("weather_code"))
+        temperature = weather_number(current, "temperature_2m")
+        feels_like = weather_number(current, "apparent_temperature")
+        humidity = weather_number(current, "relative_humidity_2m")
+        rainfall = weather_number(current, "precipitation")
+        wind_speed = weather_number(current, "wind_speed_10m")
+        raw_weather_code = current.get("weather_code")
+        try:
+            weather_code = int(raw_weather_code) if raw_weather_code is not None else None
+        except (TypeError, ValueError):
+            weather_code = None
+        desc, icon = weather_description(weather_code) if weather_code is not None else (None, None)
         place = ", ".join(str(part) for part in [selected.get("name"), selected.get("admin1") or state, "India"] if part)
-        st.markdown(f"""<div class="gp-weather-hero"><div><div class="gp-weather-place">{html.escape(place)}</div><div class="gp-weather-temp">{current.get('temperature_2m','—')}°C</div><div class="gp-weather-desc">{desc} · Feels like {current.get('apparent_temperature','—')}°C</div></div><div class="gp-weather-icon">{icon}</div></div>""", unsafe_allow_html=True)
-        a,b,c,d=st.columns(4,gap="medium")
-        a.metric("Humidity",f"{current.get('relative_humidity_2m','—')}%")
-        b.metric("Rainfall",f"{current.get('precipitation','—')} mm")
-        c.metric("Wind",f"{current.get('wind_speed_10m','—')} km/h")
-        d.metric("Feels like",f"{current.get('apparent_temperature','—')}°C")
-        temp=float(current.get("temperature_2m",0) or 0); humidity=float(current.get("relative_humidity_2m",0) or 0); rain=float(current.get("precipitation",0) or 0)
+        hero_content = f'<div class="gp-weather-place">{html.escape(place)}</div>'
+        if temperature is not None:
+            hero_content += f'<div class="gp-weather-temp">{temperature:.1f}°C</div>'
+        description_parts = []
+        if desc:
+            description_parts.append(desc)
+        if feels_like is not None:
+            description_parts.append(f"Feels like {feels_like:.1f}°C")
+        if description_parts:
+            hero_content += (
+                '<div class="gp-weather-desc">'
+                + html.escape(" · ".join(description_parts))
+                + "</div>"
+            )
+        icon_markup = (
+            f'<div class="gp-weather-icon">{icon}</div>' if icon else ""
+        )
+        st.markdown(
+            f'<div class="gp-weather-hero"><div>{hero_content}</div>{icon_markup}</div>',
+            unsafe_allow_html=True,
+        )
+        available_metrics = [
+            ("Humidity", f"{humidity:.0f}%") if humidity is not None else None,
+            ("Rainfall", f"{rainfall:.1f} mm") if rainfall is not None else None,
+            ("Wind", f"{wind_speed:.1f} km/h") if wind_speed is not None else None,
+            ("Feels like", f"{feels_like:.1f}°C") if feels_like is not None else None,
+        ]
+        available_metrics = [metric for metric in available_metrics if metric]
+        if available_metrics:
+            metric_columns = st.columns(len(available_metrics), gap="medium")
+            for column, (label, value) in zip(metric_columns, available_metrics):
+                column.metric(label, value)
+        temp = temperature
+        rain = rainfall
         impacts=[]
-        if temp>=32: impacts.append("High temperature may increase air-conditioning and cooling demand, especially during afternoon peak hours.")
-        elif temp<=18: impacts.append("Cooler temperatures may reduce cooling demand; local heating and appliance patterns can still affect consumption.")
-        else: impacts.append("Temperature is moderate; no strong heat-related demand pressure is indicated by this simple rule.")
-        if humidity>=75: impacts.append("High humidity can increase perceived heat and may extend cooling use.")
-        if rain>=2: impacts.append("Rain and cloud cover can temporarily reduce rooftop-solar generation; the actual effect depends on cloud thickness and sunlight.")
-        else: impacts.append("Little current rainfall is reported. Solar generation still depends on cloud cover and daylight, not rainfall alone.")
-        st.markdown("#### ⚡ What this weather could mean for electricity")
-        for impact in impacts: st.info(impact)
+        if temp is not None and temp>=32: impacts.append("High temperature may increase air-conditioning and cooling demand, especially during afternoon peak hours.")
+        elif temp is not None and temp<=18: impacts.append("Cooler temperatures may reduce cooling demand; local heating and appliance patterns can still affect consumption.")
+        elif temp is not None: impacts.append("Temperature is moderate; no strong heat-related demand pressure is indicated by this simple rule.")
+        if humidity is not None and humidity>=75: impacts.append("High humidity can increase perceived heat and may extend cooling use.")
+        if rain is not None and rain>=2: impacts.append("Rain and cloud cover can temporarily reduce rooftop-solar generation; the actual effect depends on cloud thickness and sunlight.")
+        elif rain is not None: impacts.append("Little current rainfall is reported. Solar generation still depends on cloud cover and daylight, not rainfall alone.")
+        if impacts:
+            st.markdown("#### ⚡ What this weather could mean for electricity")
+            for impact in impacts: st.info(impact)
         st.caption("Weather context from Open-Meteo. These are indicative relationships, not a trained local electricity-demand forecast or measured grid impact.")
         if daily.get("time"):
             with st.expander("View 5-day weather outlook"):
-                forecast=pd.DataFrame({"Date":daily["time"],"Min °C":daily.get("temperature_2m_min",[]),"Max °C":daily.get("temperature_2m_max",[]),"Rain chance %":daily.get("precipitation_probability_max",[]),"Rainfall mm":daily.get("precipitation_sum",[])})
-                st.dataframe(forecast,use_container_width=True,hide_index=True)
-    except requests.RequestException:
-        st.warning("Weather service could not be reached. Check your internet connection and try again.")
+                dates = daily["time"]
+                forecast_columns = {"Date": dates}
+                for source_column, label in [
+                    ("temperature_2m_min", "Min °C"),
+                    ("temperature_2m_max", "Max °C"),
+                    ("precipitation_probability_max", "Rain chance %"),
+                    ("precipitation_sum", "Rainfall mm"),
+                ]:
+                    values = daily.get(source_column)
+                    if isinstance(values, list) and len(values) == len(dates):
+                        forecast_columns[label] = values
+                st.dataframe(
+                    pd.DataFrame(forecast_columns),
+                    use_container_width=True,
+                    hide_index=True,
+                )
+    except requests.RequestException as exc:
+        st.warning(weather_request_error(exc))
     except Exception as exc:
         st.warning(f"Weather data could not be displayed: {exc}")
 
@@ -1800,82 +2000,28 @@ def show_energy_advisor():
 
 
 # ============================================================
-# 19. REPORTS PAGE
-# ============================================================
-
-def show_reports():
-    st.markdown('<div class="gp-hero"><h1>Reports <span class="gp-cyan">& Catalogue</span></h1><p>Explore integrated dataset metadata and provenance.</p></div>', unsafe_allow_html=True)
-    path = ROOT / "data" / "catalogue" / "integrated_catalogue.json"
-    if path.exists():
-        try:
-            with open(path, "r", encoding="utf-8") as f:
-                st.json(json.load(f))
-        except Exception as exc:
-            st.error(f"Could not load catalogue: {exc}")
-    else:
-        st.warning("Integrated catalogue not found.")
-
-
-# ============================================================
 # 20. SETTINGS PAGE
 # ============================================================
 
 def show_settings():
-    st.markdown('<div class="gp-hero"><h1>Settings <span class="gp-cyan">& Profile</span></h1><p>Manage your profile, appearance and personal recommendations.</p></div>', unsafe_allow_html=True)
-    if "profile_name" not in st.session_state: st.session_state.profile_name = ""
-    if "profile_email" not in st.session_state: st.session_state.profile_email = ""
-    if "profile_location" not in st.session_state: st.session_state.profile_location = "Bengaluru, Karnataka"
-    if "profile_role" not in st.session_state: st.session_state.profile_role = "Student"
-    if "profile_interests" not in st.session_state: st.session_state.profile_interests = ["Electricity demand", "Generation trends"]
-    if "ui_theme" not in st.session_state: st.session_state.ui_theme = "Dark"
-    if "ui_brightness" not in st.session_state: st.session_state.ui_brightness = 100
+    render_settings(
+        ACCOUNT_SERVICE,
+        COOKIE_CONTROLLER,
+        CURRENT_USER,
+        CURRENT_GUEST_ID,
+        str(SESSION_TOKEN) if SESSION_TOKEN else None,
+        COOKIE_SECURE,
+        IDENTITY_READY,
+    )
 
-    left, right = st.columns([1, 1], gap="large")
-    with left:
-        with st.container(border=True):
-            st.subheader("Personal information")
-            st.text_input("Full name", key="profile_name", placeholder="Enter your name")
-            st.text_input("Email address", key="profile_email", placeholder="name@example.com")
-            location_options = [
-                "Bengaluru, Karnataka", "Mysuru, Karnataka", "Mangaluru, Karnataka", "Hubballi, Karnataka",
-                "New Delhi, Delhi", "Mumbai, Maharashtra", "Pune, Maharashtra", "Nagpur, Maharashtra",
-                "Chennai, Tamil Nadu", "Coimbatore, Tamil Nadu", "Hyderabad, Telangana", "Warangal, Telangana",
-                "Kolkata, West Bengal", "Siliguri, West Bengal", "Bhubaneswar, Odisha", "Cuttack, Odisha",
-                "Puri, Odisha", "Ahmedabad, Gujarat", "Surat, Gujarat", "Jaipur, Rajasthan", "Jodhpur, Rajasthan",
-                "Lucknow, Uttar Pradesh", "Varanasi, Uttar Pradesh", "Patna, Bihar", "Ranchi, Jharkhand",
-                "Raipur, Chhattisgarh", "Bhopal, Madhya Pradesh", "Indore, Madhya Pradesh", "Kochi, Kerala",
-                "Thiruvananthapuram, Kerala", "Guwahati, Assam", "Shillong, Meghalaya", "Imphal, Manipur",
-                "Aizawl, Mizoram", "Kohima, Nagaland", "Agartala, Tripura", "Itanagar, Arunachal Pradesh",
-                "Gangtok, Sikkim", "Chandigarh", "Srinagar, Jammu and Kashmir", "Leh, Ladakh",
-                "Port Blair, Andaman and Nicobar Islands", "Kavaratti, Lakshadweep", "Daman, Dadra and Nagar Haveli and Daman and Diu",
-                "Panaji, Goa", "Amritsar, Punjab", "Ludhiana, Punjab", "Dehradun, Uttarakhand", "Shimla, Himachal Pradesh",
-                "Gurugram, Haryana", "Puducherry"
-            ]
-            if st.session_state.profile_location not in location_options:
-                st.session_state.profile_location = "Bengaluru, Karnataka"
-            st.selectbox("Location · City / State", location_options, key="profile_location", help="Type to search or scroll through locations.")
-            st.selectbox("Profile type", ["Student", "Household user", "Business user", "Researcher", "Other"], key="profile_role")
-            st.caption("These details are kept in this app session; no account or email service is connected yet.")
-    with right:
-        with st.container(border=True):
-            st.subheader("Appearance")
-            st.radio("Display mode", ["Dark", "Light"], horizontal=True, key="ui_theme")
-            st.slider("Brightness", min_value=70, max_value=120, step=5, key="ui_brightness")
-            if st.session_state.ui_theme == "Light":
-                st.caption("Light mode uses the app-wide high-contrast pastel-blue theme.")
-            else:
-                st.markdown("<style>.stApp{filter:brightness("+str(st.session_state.ui_brightness/100)+")}</style>", unsafe_allow_html=True)
-            st.caption("Appearance changes apply to the current session.")
-    st.divider()
-    with st.container(border=True):
-        st.subheader("Personalization & recommendations")
-        st.multiselect(
-            "Topics you want to see more often",
-            ["Electricity demand", "Peak demand", "Energy shortages", "Power generation", "Renewable energy", "Power stations", "Weather context", "Energy conservation"],
-            key="profile_interests",
-        )
-        st.selectbox("Recommendation style", ["Balanced", "More analytical detail", "Simple explanations", "Action-oriented tips"], key="recommendation_style")
-        st.caption("Your choices guide the dashboard's future recommendation layout. They do not change official report data or model outputs.")
+
+def show_history():
+    flash = st.session_state.pop("history_flash", None)
+    if flash:
+        st.success(flash)
+    render_history(
+        ACCOUNT_SERVICE, CURRENT_USER, CURRENT_GUEST_ID, IDENTITY_READY
+    )
 
 
 # ============================================================
@@ -1883,20 +2029,124 @@ def show_settings():
 # ============================================================
 
 def show_about():
-    st.markdown('<div class="gp-hero"><h1>About <span class="gp-cyan">GridPulse India</span></h1><p>India-wide public electricity analytics and machine-learning platform.</p></div>', unsafe_allow_html=True)
-    st.markdown("""
-    **Discovery:** KNN-based public dataset discovery.
+    st.markdown(
+        '<div class="gp-hero"><h1>About <span class="gp-cyan">GridPulse India</span></h1>'
+        "<p>Public-data intelligence for understanding India’s electricity system.</p></div>",
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        "GridPulse India brings published electricity reports, data discovery and "
+        "analysis together in one application. It helps users find, interpret and "
+        "explore power-sector information that is otherwise spread across report "
+        "portals and technical datasets."
+    )
+    purpose_col, objective_col = st.columns(2, gap="large")
+    with purpose_col:
+        with st.container(border=True):
+            st.markdown("### 🎯 Purpose")
+            st.write(
+                "Make public electricity information easier to discover and use "
+                "for students, researchers and other interested users."
+            )
+    with objective_col:
+        with st.container(border=True):
+            st.markdown("### ⚡ The problem it addresses")
+            st.write(
+                "Official reports can be difficult to locate and compare. GridPulse "
+                "organizes these datasets and presents their published values with "
+                "their reporting periods and provenance."
+            )
+    st.markdown("## Three application levels")
+    discovery_col, translation_col, execution_col = st.columns(3, gap="medium")
+    level_cards = [
+        (
+            discovery_col,
+            "⌕ Discovery",
+            "Ranks relevant datasets using TF-IDF text features and a "
+            "nearest-neighbor search.",
+        ),
+        (
+            translation_col,
+            "✦ Translation",
+            "Classifies supported electricity question intents with a "
+            "TF-IDF / LinearSVC model and provides the existing multilingual "
+            "question-and-answer flow.",
+        ),
+        (
+            execution_col,
+            "▥ Execution",
+            "Runs data queries, visualizations and forecasting workflows over "
+            "integrated electricity datasets.",
+        ),
+    ]
+    for column, heading, description in level_cards:
+        with column:
+            with st.container(border=True):
+                st.markdown(f"### {heading}")
+                st.write(description)
 
-    **Translation:** SVM intent classification and multilingual question/answer translation.
+    st.markdown("## How the levels work together")
+    with st.container(border=True):
+        st.write(
+            "A user’s question is translated when needed and classified by the "
+            "Agent. MCP exposes the dataset-discovery and registered electricity "
+            "query tools; the Agent uses those tools to select relevant data and "
+            "return structured results. The interface then presents the answer "
+            "and its available source details."
+        )
 
-    **Execution:** Data processing, analytics and machine-learning experiments.
+    sources_col, methods_col = st.columns(2, gap="large")
+    with sources_col:
+        with st.container(border=True):
+            st.markdown("### 🏛️ Public electricity data sources")
+            st.markdown(
+                "- Central Electricity Authority (CEA)\n"
+                "- National Power Portal (NPP), including published daily and monthly reports"
+            )
+            st.caption(
+                "Published report data is not continuous real-time grid telemetry. "
+                "Weather context is fetched separately from Open-Meteo."
+            )
+    with methods_col:
+        with st.container(border=True):
+            st.markdown("### 🧠 Implemented ML techniques")
+            st.markdown(
+                "- TF-IDF with nearest-neighbor retrieval for dataset discovery\n"
+                "- TF-IDF features with a multi-label LinearSVC classifier for Agent intents\n"
+                "- Random Forest regression in the NPP generation forecasting workflow"
+            )
 
-    **MCP:** Structured access to electricity datasets and official reports.
+    st.markdown("## What users can do")
+    capability_col, capability_col2 = st.columns(2, gap="large")
+    with capability_col:
+        with st.container(border=True):
+            st.markdown("### 📊 Explore")
+            st.write(
+                "Review state-level CEA energy and peak indicators, inspect NPP "
+                "generation by fuel or station, and use the existing date/week "
+                "selection on generation charts."
+            )
+    with capability_col2:
+        with st.container(border=True):
+            st.markdown("### 💬 Ask and analyze")
+            st.write(
+                "Discover datasets, ask the multilingual GridPulse Agent, inspect "
+                "weather context for selected Indian locations, and use the Energy "
+                "Advisor and forecasting workflows."
+            )
 
-    **Data publishers:** Central Electricity Authority and National Power Portal.
-
-    Published reports are distinguished from real-time grid telemetry. Cross-sectional generation estimation is distinguished from future forecasting.
-    """)
+    with st.container(border=True):
+        st.markdown("### 🧰 Technologies")
+        st.write(
+            "Python · Streamlit · pandas · DuckDB · Plotly · scikit-learn · "
+            "FastAPI · FastMCP · SQLite · Argon2"
+        )
+    with st.container(border=True):
+        st.markdown("### 👥 Project team and institution")
+        st.info(
+            "Team member names and institution details were not present in the "
+            "project files inspected for this update, so they are not guessed here."
+        )
 
 
 # ============================================================
@@ -1955,7 +2205,9 @@ st.sidebar.markdown(
 
 # Apply deferred navigation before the sidebar radio widget binds its session-state key.
 _pending_page = st.session_state.pop("_pending_navigation", None)
-if _pending_page in {"Dashboard", "Discovery", "Execution", "GridPulse Agent", "Weather Insights", "Energy Advisor", "Reports", "Settings", "About"}:
+if st.session_state.get("current_page") == "Reports":
+    st.session_state["current_page"] = "Dashboard"
+if _pending_page in {"Dashboard", "Discovery", "Execution", "GridPulse Agent", "History", "Weather Insights", "Energy Advisor", "Settings", "About"}:
     st.session_state["current_page"] = _pending_page
 
 NAV_ITEMS = {
@@ -1963,9 +2215,9 @@ NAV_ITEMS = {
     "Discovery": "⌕  Discovery",
     "Execution": "▥  Execution",
     "GridPulse Agent": "✦  Ask GridPulse Agent",
+    "History": "◷  History",
     "Weather Insights": "☼  Weather Insights",
     "Energy Advisor": "♧  Energy Advisor",
-    "Reports": "▤  Reports",
     "Settings": "⚙  Settings",
     "About": "ⓘ  About",
 }
@@ -1977,6 +2229,16 @@ page = st.sidebar.radio(
     key="current_page",
     label_visibility="collapsed",
 )
+
+if not IDENTITY_READY:
+    st.sidebar.caption("Enable browser cookies to use Agent accounts and history.")
+elif CURRENT_USER:
+    st.sidebar.success(f"Signed in · {CURRENT_USER['full_name']}")
+else:
+    st.sidebar.caption(
+        f"Guest Agent queries remaining: "
+        f"{ACCOUNT_SERVICE.guest_queries_remaining(CURRENT_GUEST_ID)}"
+    )
 
 st.sidebar.markdown(
     """
@@ -2015,12 +2277,12 @@ elif page == "Execution":
     show_execution()
 elif page == "GridPulse Agent":
     show_agent()
+elif page == "History":
+    show_history()
 elif page == "Weather Insights":
     show_weather()
 elif page == "Energy Advisor":
     show_energy_advisor()
-elif page == "Reports":
-    show_reports()
 elif page == "Settings":
     show_settings()
 elif page == "About":
