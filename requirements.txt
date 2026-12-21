@@ -1,4 +1,5 @@
-﻿streamlit
+﻿
+streamlit
 plotly
 fastapi
 uvicorn[standard]
@@ -8,6 +9,7 @@ numpy
 openpyxl
 xlrd
 pdfplumber
+pypdf
 duckdb
 scikit-learn
 joblib
@@ -18,3 +20,4 @@ SpeechRecognition
 gTTS
 Pillow
 pytesseract
+python-dotenv
