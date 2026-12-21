@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import json
 import tempfile
-from dataclasses import asdict, dataclass
-from datetime import datetime
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import duckdb
 import pandas as pd
+import plotly.express as px
 import streamlit as st
 from pypdf import PdfReader
 from pypdf.errors import PdfReadError
@@ -16,6 +17,8 @@ import xlrd
 
 PREVIEW_ROW_LIMIT = 500
 EXPORT_FORMATS = ("CSV", "Excel", "JSON", "Parquet")
+DATA_SOURCES = ("CEA", "NPP", "Vidyut PRAVAH", "All Sources")
+REPORTING_FREQUENCIES = ("Daily", "Weekly", "Monthly", "Yearly")
 FORMAT_DETAILS = {
     "CSV": ("csv", "text/csv"),
     "Excel": (
@@ -218,6 +221,156 @@ def read_table_preview(
         ).df()
 
 
+def read_period_preview(
+    database_path: Path,
+    schema: str,
+    table_name: str,
+    period_column: str,
+    limit: int,
+    period_value: str | None = None,
+    start_date: date | None = None,
+    end_date: date | None = None,
+) -> pd.DataFrame:
+    if not 1 <= limit <= PREVIEW_ROW_LIMIT:
+        raise ValueError(f"Preview limit must be between 1 and {PREVIEW_ROW_LIMIT}.")
+    qualified_table = (
+        f"{quote_identifier(schema)}.{quote_identifier(table_name)}"
+    )
+    qualified_column = quote_identifier(period_column)
+    if period_value is not None:
+        predicate = f"CAST({qualified_column} AS VARCHAR) = ?"
+        parameters = [period_value, limit]
+    elif start_date is not None and end_date is not None:
+        if end_date < start_date:
+            raise ValueError("The period end date must not precede its start date.")
+        predicate = f"TRY_CAST({qualified_column} AS DATE) BETWEEN ? AND ?"
+        parameters = [start_date.isoformat(), end_date.isoformat(), limit]
+    else:
+        return read_table_preview(database_path, schema, table_name, limit)
+
+    with duckdb.connect(str(database_path), read_only=True) as connection:
+        _validate_table(connection, schema, table_name)
+        column_exists = connection.execute(
+            """
+            SELECT 1
+            FROM information_schema.columns
+            WHERE table_schema = ? AND table_name = ? AND column_name = ?
+            """,
+            [schema, table_name, period_column],
+        ).fetchone()
+        if column_exists is None:
+            raise ValueError(f"Unknown period column: {period_column}")
+        return connection.execute(
+            f"SELECT * FROM {qualified_table} WHERE {predicate} LIMIT ?",
+            parameters,
+        ).df()
+
+
+def source_for_table(table_name: str) -> str:
+    name = table_name.casefold()
+    if name.startswith("cea_"):
+        return "CEA"
+    if name.startswith("npp_"):
+        return "NPP"
+    if "vidyut" in name or name.startswith("vp_"):
+        return "Vidyut PRAVAH"
+    return "Unknown"
+
+
+def period_column_for_table(table: TableInfo) -> str | None:
+    column_names = {column.name.casefold(): column.name for column in table.columns}
+    for candidate in ("reporting_date", "reporting_month", "reporting_period", "reporting_year"):
+        if candidate in column_names:
+            return column_names[candidate]
+    return None
+
+
+def frequency_for_table(table: TableInfo) -> str | None:
+    column_name = period_column_for_table(table)
+    if column_name is None:
+        return None
+    normalized = column_name.casefold()
+    if normalized.endswith("_date"):
+        return "Daily"
+    if normalized.endswith("_month") or normalized.endswith("_period"):
+        return "Monthly"
+    if normalized.endswith("_year"):
+        return "Yearly"
+    return None
+
+
+def canonical_period(value: object, frequency: str) -> str | None:
+    text = str(value).strip()
+    if not text:
+        return None
+    if frequency == "Daily":
+        try:
+            return pd.to_datetime(text, errors="raise").date().isoformat()
+        except (TypeError, ValueError):
+            return None
+    if frequency == "Monthly":
+        for date_format in ("%Y-%m", "%b-%Y", "%B-%Y"):
+            try:
+                return datetime.strptime(text, date_format).strftime("%Y-%m")
+            except ValueError:
+                continue
+        return None
+    if frequency == "Yearly":
+        try:
+            year = int(text)
+        except ValueError:
+            return None
+        return f"{year:04d}" if 1 <= year <= 9999 else None
+    return None
+
+
+def _period_values(
+    database_path: Path, table: TableInfo, frequency: str
+) -> dict[str, str]:
+    period_column = period_column_for_table(table)
+    if period_column is None or frequency_for_table(table) != frequency:
+        return {}
+    qualified_table = f"{quote_identifier(table.schema)}.{quote_identifier(table.name)}"
+    qualified_column = quote_identifier(period_column)
+    with duckdb.connect(str(database_path), read_only=True) as connection:
+        rows = connection.execute(
+            f"""
+            SELECT DISTINCT CAST({qualified_column} AS VARCHAR)
+            FROM {qualified_table}
+            WHERE {qualified_column} IS NOT NULL
+            ORDER BY 1
+            """
+        ).fetchall()
+    periods = {}
+    for (raw_value,) in rows:
+        canonical = canonical_period(raw_value, frequency)
+        if canonical is not None:
+            periods[canonical] = raw_value
+    return periods
+
+
+def _complete_week_ranges(
+    database_path: Path, tables: list[TableInfo]
+) -> dict[str, tuple[date, date]]:
+    complete_ranges = {}
+    for table in tables:
+        periods = _period_values(database_path, table, "Daily")
+        observed_dates = {date.fromisoformat(value) for value in periods}
+        if not observed_dates:
+            continue
+        current = min(observed_dates)
+        last = max(observed_dates)
+        current += timedelta(days=(-current.weekday()) % 7)
+        while current + timedelta(days=6) <= last:
+            week_end = current + timedelta(days=6)
+            week = {current + timedelta(days=offset) for offset in range(7)}
+            if week <= observed_dates:
+                label = f"{current.isoformat()} — {week_end.isoformat()}"
+                complete_ranges[label] = (current, week_end)
+            current += timedelta(days=1)
+    return dict(sorted(complete_ranges.items()))
+
+
 def export_table(
     database_path: Path,
     schema: str,
@@ -391,8 +544,10 @@ def _show_database_tab(database_path: Path, database_info: DatabaseInfo | None) 
         [
             {
                 "Schema": table.schema,
+                "Source": source_for_table(table.name),
                 "Table": table.name,
                 "Type": table.table_type,
+                "Frequency": frequency_for_table(table) or "Unclassified",
                 "Rows": table.row_count,
                 "Columns": len(table.columns),
             }
@@ -404,18 +559,249 @@ def _show_database_tab(database_path: Path, database_info: DatabaseInfo | None) 
         st.info("No user tables were found in this DuckDB database.")
         return
 
-    table_by_label = {
-        f"{table.schema}.{table.name}": table for table in database_info.tables
-    }
-    selected_label = st.selectbox(
-        "Table to inspect",
-        list(table_by_label),
-        format_func=lambda label: (
-            f"{label} · {table_by_label[label].row_count:,} rows"
-        ),
-        key="project_data_lab_table",
+    source_selection = st.selectbox(
+        "Data source",
+        DATA_SOURCES,
+        key="project_data_lab_source",
     )
-    selected_table = table_by_label[selected_label]
+    source_tables = [
+        table
+        for table in database_info.tables
+        if source_selection == "All Sources"
+        or source_for_table(table.name) == source_selection
+    ]
+    frequency_selection = st.selectbox(
+        "Reporting frequency",
+        REPORTING_FREQUENCIES,
+        index=REPORTING_FREQUENCIES.index("Monthly"),
+        key="project_data_lab_frequency",
+    )
+    frequency_tables = [
+        table
+        for table in source_tables
+        if frequency_for_table(table) == frequency_selection
+    ]
+    if frequency_selection == "Weekly" and not frequency_tables:
+        frequency_tables = [
+            table
+            for table in source_tables
+            if frequency_for_table(table) == "Daily"
+        ]
+    all_frequencies = sorted(
+        {
+            frequency_for_table(table)
+            for table in source_tables
+            if frequency_for_table(table)
+        }
+    )
+
+    selected_table = None
+    selected_label = ""
+    selected_period = None
+    selected_week = None
+    if not frequency_tables:
+        if source_selection == "Vidyut PRAVAH":
+            st.info(
+                "No Vidyut PRAVAH records are stored in this database. "
+                "The public dashboard currently exposes current/previous-day "
+                "summaries, but a documented historical API or download was "
+                "not verified; see the availability report."
+            )
+        elif frequency_selection == "Yearly":
+            st.info(
+                f"No yearly records are stored for {source_selection}. "
+                "Monthly records are not summed to manufacture annual "
+                "source data."
+            )
+        elif frequency_selection == "Weekly" and not any(
+            frequency_for_table(table) == "Daily" for table in source_tables
+        ):
+            st.info(
+                f"No weekly or daily source records are available for "
+                f"{source_selection}; weekly aggregation cannot be calculated."
+            )
+        elif all_frequencies:
+            st.info(
+                f"{frequency_selection} records are not available for "
+                f"{source_selection}. Frequencies present in this database: "
+                f"{', '.join(all_frequencies)}."
+            )
+        else:
+            st.info("No source records with a recognized reporting period are available.")
+    else:
+        periods_by_table = {
+            table: _period_values(
+                database_path,
+                table,
+                "Daily" if frequency_selection == "Weekly" else frequency_selection,
+            )
+            for table in frequency_tables
+        }
+        selectable_tables = frequency_tables
+        if frequency_selection == "Daily":
+            period_values = sorted(
+                {
+                    period
+                    for period_map in periods_by_table.values()
+                    for period in period_map
+                }
+            )
+            if not period_values:
+                st.info("No daily dates are recorded for the selected source.")
+            else:
+                selected_date = st.date_input(
+                    "Reporting date",
+                    value=date.fromisoformat(period_values[0]),
+                    min_value=date.fromisoformat(period_values[0]),
+                    max_value=date.fromisoformat(period_values[-1]),
+                    key="project_data_lab_daily_date",
+                )
+                selected_period = selected_date.isoformat()
+                if selected_period not in period_values:
+                    st.info(
+                        f"No {source_selection} daily report exists for "
+                        f"{selected_period}. Choose a date with stored records."
+                    )
+                    selectable_tables = []
+                else:
+                    selectable_tables = [
+                        table
+                        for table in frequency_tables
+                        if selected_period in periods_by_table[table]
+                    ]
+        elif frequency_selection == "Weekly":
+            weekly_ranges = _complete_week_ranges(
+                database_path, frequency_tables
+            )
+            if not weekly_ranges:
+                st.info(
+                    "No complete seven-day reporting week is available for "
+                    f"{source_selection} in this database. A weekly result is "
+                    "not calculated because the underlying daily coverage is "
+                    "incomplete. Available source frequencies: "
+                    f"{', '.join(all_frequencies) or 'none'}."
+                )
+                selectable_tables = []
+            else:
+                selected_week_label = st.selectbox(
+                    "Complete reporting week",
+                    list(weekly_ranges),
+                    key="project_data_lab_week",
+                )
+                selected_week = weekly_ranges[selected_week_label]
+                st.caption(
+                    f"Selected date range: {selected_week[0].isoformat()} "
+                    f"to {selected_week[1].isoformat()} (inclusive). "
+                    "Showing the underlying source records, not a fabricated "
+                    "source-published weekly report."
+                )
+                selectable_tables = [
+                    table
+                    for table in frequency_tables
+                    if selected_week_label
+                    in _complete_week_ranges(database_path, [table])
+                ]
+        elif frequency_selection == "Monthly":
+            available_months = sorted(
+                {
+                    period
+                    for period_map in periods_by_table.values()
+                    for period in period_map
+                }
+            )
+            if not available_months:
+                st.info("No monthly reporting periods are recorded.")
+                selectable_tables = []
+            else:
+                available_years = sorted(
+                    {period[:4] for period in available_months}
+                )
+                year_columns = st.columns(2)
+                with year_columns[0]:
+                    selected_year = st.selectbox(
+                        "Reporting year",
+                        available_years,
+                        key="project_data_lab_month_year",
+                    )
+                year_months = [
+                    period
+                    for period in available_months
+                    if period.startswith(f"{selected_year}-")
+                ]
+                month_names = {
+                    period: datetime.strptime(period, "%Y-%m").strftime("%B")
+                    for period in year_months
+                }
+                with year_columns[1]:
+                    selected_period = st.selectbox(
+                        "Reporting month",
+                        year_months,
+                        format_func=lambda period: month_names[period],
+                        key="project_data_lab_month",
+                    )
+                selectable_tables = [
+                    table
+                    for table in frequency_tables
+                    if selected_period in periods_by_table[table]
+                ]
+        else:
+            years = sorted(
+                {
+                    period
+                    for period_map in periods_by_table.values()
+                    for period in period_map
+                }
+            )
+            if not years:
+                st.info(
+                    f"No yearly records are stored for {source_selection}. "
+                    "Monthly records are not summed to manufacture annual "
+                    "source data."
+                )
+                selectable_tables = []
+            else:
+                selected_period = st.selectbox(
+                    "Reporting year",
+                    years,
+                    key="project_data_lab_year",
+                )
+                selectable_tables = [
+                    table
+                    for table in frequency_tables
+                    if selected_period in periods_by_table[table]
+                ]
+
+        if selectable_tables:
+            table_by_label = {
+                f"{source_for_table(table.name)} · {table.schema}.{table.name}": table
+                for table in selectable_tables
+            }
+            selected_label = st.selectbox(
+                "Dataset / table",
+                list(table_by_label),
+                format_func=lambda label: (
+                    f"{label} · {table_by_label[label].row_count:,} total rows"
+                ),
+                key="project_data_lab_table",
+            )
+            selected_table = table_by_label[selected_label]
+            st.caption(
+                f"Original source: {source_for_table(selected_table.name)} · "
+                + (
+                    "Daily source observations shown for a GridPulse-calculated "
+                    "complete-week window."
+                    if frequency_selection == "Weekly"
+                    else f"Reporting frequency: {frequency_selection}."
+                )
+            )
+
+    if selected_table is not None:
+        period_column = period_column_for_table(selected_table)
+        selected_raw_period = (
+            periods_by_table[selected_table].get(selected_period)
+            if selected_period is not None
+            else None
+        )
     schema_frame = pd.DataFrame(
         [
             {
@@ -426,29 +812,37 @@ def _show_database_tab(database_path: Path, database_info: DatabaseInfo | None) 
             }
             for column in selected_table.columns
         ]
-    )
-    st.markdown("#### Schema")
-    st.dataframe(schema_frame, width="stretch", hide_index=True)
+    ) if selected_table is not None else pd.DataFrame()
+    if selected_table is not None:
+        st.markdown("#### Schema")
+        st.dataframe(schema_frame, width="stretch", hide_index=True)
 
-    preview_limit = st.number_input(
-        "Preview rows",
-        min_value=1,
-        max_value=PREVIEW_ROW_LIMIT,
-        value=100,
-        step=25,
-        key="project_data_lab_preview_limit",
-    )
-    preview = read_table_preview(
-        database_path,
-        selected_table.schema,
-        selected_table.name,
-        int(preview_limit),
-    )
-    st.markdown("#### Processed records")
-    st.dataframe(preview, width="stretch", hide_index=True)
-    st.caption(
-        f"Showing {len(preview):,} of {selected_table.row_count:,} rows."
-    )
+        preview_limit = st.number_input(
+            "Preview rows",
+            min_value=1,
+            max_value=PREVIEW_ROW_LIMIT,
+            value=100,
+            step=25,
+            key="project_data_lab_preview_limit",
+        )
+        preview = read_period_preview(
+            database_path,
+            selected_table.schema,
+            selected_table.name,
+            period_column,
+            int(preview_limit),
+            period_value=selected_raw_period,
+            start_date=selected_week[0] if selected_week else None,
+            end_date=selected_week[1] if selected_week else None,
+        )
+        if source_selection == "All Sources":
+            preview.insert(0, "Original source", source_for_table(selected_table.name))
+        st.markdown("#### Processed records")
+        st.dataframe(preview, width="stretch", hide_index=True)
+        st.caption(
+            f"Showing {len(preview):,} matching preview rows; "
+            f"{selected_table.row_count:,} rows total in this table."
+        )
 
     st.markdown("#### Export")
     export_format = st.selectbox(
@@ -457,23 +851,26 @@ def _show_database_tab(database_path: Path, database_info: DatabaseInfo | None) 
         key="project_data_lab_export_format",
     )
     if st.button("Prepare table export", key="project_data_lab_prepare_export"):
-        try:
-            payload, filename, mime_type = export_table(
-                database_path,
-                selected_table.schema,
-                selected_table.name,
-                export_format,
-            )
-        except (duckdb.Error, OSError, ValueError, ImportError) as error:
-            st.error(f"Could not export {selected_label}: {error}")
+        if selected_table is None:
+            st.info("Select an available source, frequency, period, and table first.")
         else:
-            st.session_state["project_data_lab_export"] = (
-                selected_label,
-                export_format,
-                payload,
-                filename,
-                mime_type,
-            )
+            try:
+                payload, filename, mime_type = export_table(
+                    database_path,
+                    selected_table.schema,
+                    selected_table.name,
+                    export_format,
+                )
+            except (duckdb.Error, OSError, ValueError, ImportError) as error:
+                st.error(f"Could not export {selected_label}: {error}")
+            else:
+                st.session_state["project_data_lab_export"] = (
+                    selected_label,
+                    export_format,
+                    payload,
+                    filename,
+                    mime_type,
+                )
 
     prepared = st.session_state.get("project_data_lab_export")
     if prepared and prepared[:2] == (selected_label, export_format):
@@ -498,6 +895,242 @@ def _show_database_tab(database_path: Path, database_info: DatabaseInfo | None) 
             file_name=database_path.name,
             mime="application/octet-stream",
             key="project_data_lab_download_database",
+        )
+
+
+def _show_source_comparison(
+    database_path: Path, database_info: DatabaseInfo
+) -> None:
+    st.subheader("Source coverage and comparison")
+    st.caption(
+        "Published measures are shown in source-specific panels. Unlike metrics "
+        "or reporting periods are not merged or added together."
+    )
+    coverage_rows = []
+    for source in DATA_SOURCES[:-1]:
+        source_tables = [
+            table
+            for table in database_info.tables
+            if source_for_table(table.name) == source
+        ]
+        if not source_tables:
+            detail = (
+                "No records in DuckDB; public dashboard exposes current/previous "
+                "day, but historical API/download is not verified."
+                if source == "Vidyut PRAVAH"
+                else "No source tables in DuckDB."
+            )
+            coverage_rows.append(
+                {"Source": source, "Dataset": "—", "Frequency": "—", "Stored period": detail}
+            )
+            continue
+        for table in source_tables:
+            frequency = frequency_for_table(table) or "Unclassified"
+            periods = _period_values(database_path, table, frequency)
+            coverage_rows.append(
+                {
+                    "Source": source,
+                    "Dataset": table.name,
+                    "Frequency": frequency,
+                    "Stored period": (
+                        ", ".join(sorted(periods))
+                        if periods
+                        else "No period values"
+                    ),
+                }
+            )
+    st.dataframe(
+        pd.DataFrame(coverage_rows), width="stretch", hide_index=True
+    )
+    st.info(
+        "No cross-source values are directly comparable in the current stored "
+        "periods. CEA energy supplied/required (MU), CEA peak demand/met (MW), "
+        "and NPP generation (MU/GWh) are separate measures. Generation is not "
+        "electricity supplied."
+    )
+
+    chart_template = (
+        "plotly_white"
+        if st.session_state.get("ui_theme", "Dark") == "Light"
+        else "plotly_dark"
+    )
+    energy_table = next(
+        (table for table in database_info.tables if table.name == "cea_energy"),
+        None,
+    )
+    if energy_table is not None:
+        energy = read_table_preview(
+            database_path, energy_table.schema, energy_table.name, limit=500
+        )
+        states = energy.loc[
+            (energy["geography_type"] == "state_or_ut")
+            & energy["energy_requirement_current"].notna()
+        ]
+        st.markdown("#### CEA · monthly energy position")
+        st.caption(
+            f"Published {energy_table.name} · "
+            f"{', '.join(_period_values(database_path, energy_table, 'Monthly'))} · "
+            "MU. This is not daily energy consumption."
+        )
+        if not states.empty:
+            chart_data = states.sort_values(
+                "energy_requirement_current", ascending=False
+            )
+            figure = px.bar(
+                chart_data,
+                x="geography",
+                y=["energy_requirement_current", "energy_supplied_current"],
+                barmode="group",
+                labels={
+                    "geography": "State / UT",
+                    "value": "Energy (MU)",
+                    "variable": "Published measure",
+                },
+                title="CEA energy requirement and energy supplied",
+            )
+            figure.update_layout(template=chart_template)
+            st.plotly_chart(figure, width="stretch")
+            st.dataframe(
+                states[
+                    [
+                        "geography",
+                        "reporting_month",
+                        "energy_requirement_current",
+                        "energy_supplied_current",
+                        "energy_not_supplied_current",
+                        "measurement_unit",
+                    ]
+                ],
+                width="stretch",
+                hide_index=True,
+            )
+
+    peak_table = next(
+        (table for table in database_info.tables if table.name == "cea_peak"),
+        None,
+    )
+    if peak_table is not None:
+        peak = read_table_preview(
+            database_path, peak_table.schema, peak_table.name, limit=500
+        )
+        states = peak.loc[
+            (peak["geography_type"] == "state_or_ut")
+            & peak["peak_demand_current"].notna()
+        ]
+        st.markdown("#### CEA · monthly peak position")
+        st.caption(
+            f"Published {peak_table.name} · "
+            f"{', '.join(_period_values(database_path, peak_table, 'Monthly'))} "
+            "· MW. Peak demand is power, not energy."
+        )
+        if not states.empty:
+            chart_data = states.sort_values("peak_demand_current", ascending=False)
+            figure = px.bar(
+                chart_data,
+                x="geography",
+                y=["peak_demand_current", "peak_met_current"],
+                barmode="group",
+                labels={
+                    "geography": "State / UT",
+                    "value": "Peak power (MW)",
+                    "variable": "Published measure",
+                },
+                title="CEA peak demand and peak met",
+            )
+            figure.update_layout(template=chart_template)
+            st.plotly_chart(figure, width="stretch")
+            st.dataframe(
+                states[
+                    [
+                        "geography",
+                        "reporting_month",
+                        "peak_demand_current",
+                        "peak_met_current",
+                        "peak_demand_not_met_current",
+                        "measurement_unit",
+                    ]
+                ],
+                width="stretch",
+                hide_index=True,
+            )
+
+    fuel_table = next(
+        (
+            table
+            for table in database_info.tables
+            if table.name == "npp_daily_fuel_generation"
+        ),
+        None,
+    )
+    if fuel_table is not None:
+        fuel = read_table_preview(
+            database_path, fuel_table.schema, fuel_table.name, limit=500
+        )
+        fuel_categories = fuel.loc[fuel["record_type"] == "fuel_category"]
+        st.markdown("#### NPP · daily fuel generation")
+        st.caption(
+            f"Published NPP daily report · "
+            f"{', '.join(_period_values(database_path, fuel_table, 'Daily'))} "
+            "· actual generation in MU. Category subtotals are excluded from "
+            "the chart to avoid counting the same generation twice."
+        )
+        if not fuel_categories.empty:
+            figure = px.bar(
+                fuel_categories,
+                x="fuel_category",
+                y="today_actual_mu",
+                labels={
+                    "fuel_category": "Published fuel category",
+                    "today_actual_mu": "Actual generation (MU)",
+                },
+                title="NPP actual generation by published fuel category",
+            )
+            figure.update_layout(template=chart_template)
+            st.plotly_chart(figure, width="stretch")
+            st.dataframe(
+                fuel_categories[
+                    [
+                        "reporting_date",
+                        "fuel_group",
+                        "fuel_category",
+                        "today_actual_mu",
+                        "source_publisher",
+                    ]
+                ],
+                width="stretch",
+                hide_index=True,
+            )
+
+    monthly_table = next(
+        (table for table in database_info.tables if table.name == "npp_generation"),
+        None,
+    )
+    if monthly_table is not None:
+        monthly = read_table_preview(
+            database_path, monthly_table.schema, monthly_table.name, limit=500
+        )
+        st.markdown("#### NPP · monthly actual generation")
+        st.caption(
+            "Source rows retained at their published hierarchy. No sum is "
+            "calculated across station, fuel, sector, or summary rows."
+        )
+        display_columns = [
+            column
+            for column in (
+                "reporting_period",
+                "state",
+                "record_type",
+                "record_name",
+                "fuel_category",
+                "monthly_actual_generation_gwh",
+                "source_publisher",
+            )
+            if column in monthly.columns
+        ]
+        st.dataframe(
+            monthly[display_columns].head(100),
+            width="stretch",
+            hide_index=True,
         )
 
 
@@ -602,11 +1235,16 @@ def render_project_data_lab(project_root: Path, database_path: Path) -> None:
         f"{len(raw_files):,} / {len(processed_files):,}",
     )
 
-    database_tab, raw_tab, processed_tab = st.tabs(
-        ["DuckDB Tables", "Raw Data", "Processed Outputs"]
+    database_tab, comparison_tab, raw_tab, processed_tab = st.tabs(
+        ["DuckDB Tables", "Source Comparison", "Raw Data", "Processed Outputs"]
     )
     with database_tab:
         _show_database_tab(database_path, database_info)
+    with comparison_tab:
+        if database_info is None:
+            st.error("Source comparison requires the configured DuckDB database.")
+        else:
+            _show_source_comparison(database_path, database_info)
     with raw_tab:
         st.subheader("Original source files")
         st.caption("Files are opened read-only; the originals are never modified.")

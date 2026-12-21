@@ -140,9 +140,14 @@ The project uses publicly available electricity-related information from Indian 
 
 - Central Electricity Authority (CEA).
 - National Power Portal (NPP).
-- Other relevant public electricity data sources.
+- Vidyut PRAVAH is a referenced public dashboard, but is not currently an
+  integrated GridPulse data source.
 
-The datasets cover electricity generation, demand, peak demand, power stations, generating units and fuel-related information.
+The locally ingested CEA and NPP datasets cover electricity supply position,
+generation, peak demand, power stations, generating units and fuel-related
+information. No Vidyut PRAVAH connector or records are currently available in
+the application database. The Agent reports this limitation rather than
+substituting CEA or NPP results for Vidyut data.
 
 Data formats may include CSV, Excel and PDF files.
 
@@ -217,7 +222,7 @@ The integrated application includes the following sections:
 | GridPulse Agent | Coordinated query workflow |
 | Weather Insights | Weather-related contextual information, where available |
 | Energy Advisor | Electricity-related insights |
-| Reports | Analytical and project outputs |
+| Project Data Laboratory | Internal, read-only view of project datasets and DuckDB |
 | Settings | Application configuration |
 | About | Project information |
 
@@ -385,6 +390,16 @@ The application will be available at the local URL displayed in the terminal, us
 http://localhost:8501
 ```
 
+### Environment configuration
+
+Copy `.env.example` to `.env` for local development and keep secrets out of
+version control. `AUTH_SECRET_KEY` and the `GRIDPULSE_SMTP_*` settings are
+needed for secure account sessions and real email verification.
+`WEATHERAPI_KEY` is optional; when blank, Weather Insights uses Open-Meteo.
+`DATA_GOV_API_KEY` is only needed by connectors that use data.gov.in.
+On Render, configure these values as environment secrets and use a persistent
+disk path for `GRIDPULSE_ACCOUNT_DB`.
+
 ### Internal Project Data Laboratory
 
 The developer/faculty data viewer is disabled by default. To enable it for a trusted local demonstration, set `GRIDPULSE_ENABLE_DATA_LAB=true` in the process environment before starting Streamlit. It inspects the existing `data/processed/gridpulse.duckdb`, raw inputs, processed outputs, and catalogue metadata without modifying them. Keep it disabled on public deployments unless access to the application is restricted.
@@ -437,12 +452,14 @@ The integration of machine learning, structured data processing, DuckDB, MCP and
 
 1. Central Electricity Authority (CEA), Government of India – https://cea.nic.in/
 2. National Power Portal, Government of India – https://npp.gov.in/
-3. Scikit-learn Documentation – https://scikit-learn.org/
-4. Streamlit Documentation – https://docs.streamlit.io/
-5. DuckDB Documentation – https://duckdb.org/docs/
-6. Model Context Protocol Documentation – https://modelcontextprotocol.io/
-7. FastAPI Documentation – https://fastapi.tiangolo.com/
-8. Plotly Documentation – https://plotly.com/python/
+3. Vidyut PRAVAH public dashboard – https://vidyutpravah.in/ (referenced, not integrated)
+4. India Climate & Energy Dashboard API root – https://icedapi.niti.gov.in/ (current public API contract not verified)
+5. Scikit-learn Documentation – https://scikit-learn.org/
+6. Streamlit Documentation – https://docs.streamlit.io/
+7. DuckDB Documentation – https://duckdb.org/docs/
+8. Model Context Protocol Documentation – https://modelcontextprotocol.io/
+9. FastAPI Documentation – https://fastapi.tiangolo.com/
+10. Plotly Documentation – https://plotly.com/python/
 
 ---
 

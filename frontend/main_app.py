@@ -69,7 +69,7 @@ from frontend.account_ui import (
 from frontend.data_laboratory import render_project_data_lab
 from backend.services.account_service import AccountError, AccountService
 from streamlit_cookies_controller import CookieController
-from weather.weather_service import request_weather
+from weather.weather_service import fetch_weatherapi, request_weather
 
 
 # ============================================================
@@ -365,33 +365,38 @@ footer {{ visibility:hidden; }}
 # Apply the selected appearance on every page, not only while Settings is open.
 if st.session_state.get("ui_theme", "Dark") == "Light":
     st.markdown("""<style>
-    .stApp{background:linear-gradient(135deg,#d5e5f3,#c2d8eb)!important;color:#15324f!important}
-    [data-testid='stHeader']{background:rgba(207,224,240,.97)!important}
-    .stApp p,.stApp label,.stApp h1,.stApp h2,.stApp h3,.stApp h4,.stApp li,.stApp span{color:#183653}
-    [data-testid='stVerticalBlockBorderWrapper']>div{background:linear-gradient(145deg,#c5dced,#b5cfe4)!important;border:1px solid #789bb9!important;box-shadow:0 3px 12px rgba(25,57,88,.13)!important}
-    [data-testid='stSidebar']{background:linear-gradient(180deg,#c7dced,#b5cce1)!important;border-right:1px solid #89a9c5!important}
-    [data-testid='stSidebar'] p,[data-testid='stSidebar'] label{color:#173653!important}
-    .gp-kpi{background:linear-gradient(145deg,#b8d2e8,#a8c5df)!important;border-color:#789fbe!important}
-    .gp-kpi-title,.gp-kpi-sub{color:#294c6d!important}.gp-kpi-value{color:#102d4b!important}
-    .gp-panel-title{color:#075b91!important}.gp-panel-sub,.gp-muted{color:#355675!important}
-    .gp-answer,.gp-chat-bubble,.gp-agent-welcome{background:#a9c6df!important;color:#102f4c!important;border-color:#648eaf!important}
-    .gp-answer,.gp-answer *{color:#102f4c!important;-webkit-text-fill-color:#102f4c!important}
-    .gp-user-bubble{background:#397da9!important;color:#fff!important}
-    .gp-weather-hero{background:linear-gradient(115deg,#9dbbd6,#83a9ca)!important;border-color:#5e87aa!important}
-    .gp-weather-place,.gp-weather-desc,.gp-weather-temp{color:#102f4c!important}
-    .stApp [data-testid='stMarkdownContainer'],.stApp [data-testid='stMarkdownContainer'] p,.stApp [data-testid='stMarkdownContainer'] li{color:#173653!important}
-    .stApp [data-testid='stCaptionContainer'],.stApp [data-testid='stCaptionContainer'] *{color:#355675!important}
-    .stApp [data-testid='stSelectbox'] label,.stApp [data-testid='stTextInput'] label,.stApp [data-testid='stRadio'] label{color:#173653!important}
-    .stApp [data-baseweb='select'] *, .stApp [data-baseweb='input'] *{color:#173451!important}
-    .stApp [data-testid='stTabs'] button{color:#173653!important}
-    .stApp [data-testid='stMetricDelta']{color:#315675!important}
+    .stApp{background:linear-gradient(135deg,#f6f4ef,#eeece6)!important;color:#282621!important;color-scheme:light}
+    [data-testid='stHeader']{background:rgba(248,247,243,.98)!important}
+    .stApp p,.stApp label,.stApp h1,.stApp h2,.stApp h3,.stApp h4,.stApp li,.stApp span{color:#292821}
+    [data-testid='stVerticalBlockBorderWrapper']>div{background:#fffefa!important;border:1px solid #d5d0c5!important;box-shadow:0 3px 12px rgba(45,40,30,.08)!important}
+    [data-testid='stSidebar']{background:linear-gradient(180deg,#f3f0e9,#e9e5dc)!important;border-right:1px solid #d0c9bc!important}
+    [data-testid='stSidebar'] p,[data-testid='stSidebar'] label{color:#292821!important}
+    [data-testid='stSidebar'] div[role='radiogroup'] label{background:#f8f6f1!important;border-color:transparent!important}
+    [data-testid='stSidebar'] div[role='radiogroup'] label:has(input:checked){background:#e2ddd2!important;border-color:#8f382e!important;box-shadow:inset 3px 0 #8f382e!important}
+    .gp-brand-name,.gp-brand-sub{color:#292821!important;text-shadow:none!important}
+    .gp-brand-country,.gp-sidebar-motto{color:#85382f!important;text-shadow:none!important}
+    .gp-kpi{background:#fffefa!important;border-color:#c9c1b4!important}
+    .gp-kpi-title,.gp-kpi-sub{color:#514d45!important}.gp-kpi-value{color:#292821!important}
+    .gp-panel-title{color:#075b91!important}.gp-panel-sub,.gp-muted{color:#514d45!important}
+    .gp-answer,.gp-chat-bubble,.gp-agent-welcome{background:#f2efe8!important;color:#292821!important;border-color:#c9c1b4!important}
+    .gp-answer,.gp-answer *{color:#292821!important;-webkit-text-fill-color:#292821!important}
+    .gp-user-bubble{background:#315c7a!important;color:#fff!important}
+    .gp-weather-hero{background:linear-gradient(115deg,#f0ede5,#e6e2d8)!important;border-color:#bcb4a7!important}
+    .gp-weather-place,.gp-weather-desc,.gp-weather-temp{color:#292821!important}
+    .stApp [data-testid='stMarkdownContainer'],.stApp [data-testid='stMarkdownContainer'] p,.stApp [data-testid='stMarkdownContainer'] li{color:#292821!important}
+    .stApp [data-testid='stCaptionContainer'],.stApp [data-testid='stCaptionContainer'] *{color:#514d45!important}
+    .stApp [data-testid='stSelectbox'] label,.stApp [data-testid='stTextInput'] label,.stApp [data-testid='stRadio'] label{color:#292821!important}
+    .stApp [data-baseweb='select'] *, .stApp [data-baseweb='input'] *{color:#292821!important}
+    .stApp [data-testid='stTabs'] button{color:#292821!important}
+    .stApp [data-testid='stMetricDelta']{color:#514d45!important}
     .stApp .stButton>button{color:#FFFFFF!important}
-    .gp-forecast-day{background:#a9c5dd!important;border-color:#7298b8!important;color:#183653!important}
-    .gp-forecast-day strong,.gp-forecast-day span,.gp-forecast-day small{color:#173653!important}
-    .gp-insight,.gp-tip{color:#183653!important}
-    .stTextInput input,.stTextArea textarea{background:#e0ebf5!important;color:#173451!important;-webkit-text-fill-color:#173451!important;border-color:#829fba!important}
-    [data-baseweb='select']>div{background:#dce8f3!important;color:#173451!important;border-color:#829fba!important}
-    [data-testid='stMetricValue'],[data-testid='stMetricLabel']{color:#173451!important}
+    .gp-forecast-day{background:#fffefa!important;border-color:#c9c1b4!important;color:#292821!important}
+    .gp-forecast-day strong,.gp-forecast-day span,.gp-forecast-day small{color:#292821!important}
+    .gp-insight,.gp-tip{color:#292821!important}
+    .stTextInput input,.stTextArea textarea{background:#fffefa!important;color:#292821!important;-webkit-text-fill-color:#292821!important;border-color:#bcb4a7!important}
+    [data-baseweb='select']>div{background:#fffefa!important;color:#292821!important;border-color:#bcb4a7!important}
+    [data-testid='stMetricValue'],[data-testid='stMetricLabel']{color:#292821!important}
+    [data-testid='stDataFrame']{background:#fffefa!important;border-color:#c9c1b4!important}
     </style>""", unsafe_allow_html=True)
 
 
@@ -1686,6 +1691,15 @@ def search_weather_locations(query):
 
 @st.cache_data(ttl=20 * 60, show_spinner=False)
 def get_weather_payload(latitude, longitude):
+    weatherapi_key = os.getenv("WEATHERAPI_KEY", "").strip()
+    if weatherapi_key:
+        return fetch_weatherapi(
+            latitude,
+            longitude,
+            weatherapi_key,
+            days=3,
+        )
+
     response = request_weather(
         "https://api.open-meteo.com/v1/forecast",
         {
@@ -1700,6 +1714,8 @@ def get_weather_payload(latitude, longitude):
         raise ValueError("Open-Meteo returned an incomplete current-conditions payload.")
     if not isinstance(payload.get("daily"), dict):
         raise ValueError("Open-Meteo returned an incomplete forecast payload.")
+    payload["provider"] = "Open-Meteo"
+    payload["observation_time"] = payload["current"].get("time")
     return payload
 
 
@@ -1715,14 +1731,36 @@ def weather_number(current, field):
 
 
 def weather_request_error(error):
+    response = getattr(error, "response", None)
+    request = getattr(error, "request", None)
+    url = getattr(response, "url", "") or getattr(request, "url", "")
+    provider = "WeatherAPI.com" if "weatherapi.com" in url else "Open-Meteo"
     if isinstance(error, requests.Timeout):
-        return "Open-Meteo did not respond before the request timeout. Please try again."
+        return f"{provider} did not respond before the request timeout. Please try again."
     if isinstance(error, requests.ConnectionError):
-        return "Could not connect to Open-Meteo. Check internet access and try again."
+        return f"Could not connect to {provider}. Check internet access and try again."
     if isinstance(error, requests.HTTPError):
         status = error.response.status_code if error.response is not None else "unknown"
-        return f"Open-Meteo returned HTTP {status}. Please try again later."
-    return "Open-Meteo could not be reached. Check the connection and try again."
+        if provider == "Open-Meteo" and status == 469:
+            return (
+                "Open-Meteo returned HTTP 469, which this response does not "
+                "explain further. Configure WEATHERAPI_KEY to use WeatherAPI.com "
+                "as an alternative provider."
+            )
+        return f"{provider} returned HTTP {status}. Please try again later."
+    return f"{provider} could not be reached. Check the connection and try again."
+
+
+def weather_condition(current):
+    condition_text = current.get("condition_text")
+    if isinstance(condition_text, str) and condition_text.strip():
+        return condition_text.strip(), "🌡️"
+    raw_code = current.get("weather_code")
+    try:
+        code = int(raw_code) if raw_code is not None else None
+    except (TypeError, ValueError):
+        code = None
+    return weather_description(code) if code is not None else (None, None)
 
 
 def weather_description(code):
@@ -1833,12 +1871,7 @@ def render_weather_card(compact=False, key_prefix="weather"):
         humidity = weather_number(current, "relative_humidity_2m")
         rainfall = weather_number(current, "precipitation")
         wind_speed = weather_number(current, "wind_speed_10m")
-        raw_weather_code = current.get("weather_code")
-        try:
-            weather_code = int(raw_weather_code) if raw_weather_code is not None else None
-        except (TypeError, ValueError):
-            weather_code = None
-        desc, icon = weather_description(weather_code) if weather_code is not None else (None, None)
+        desc, icon = weather_condition(current)
         place = ", ".join(str(part) for part in [selected.get("name"), selected.get("admin1") or state, "India"] if part)
         hero_content = f'<div class="gp-weather-place">{html.escape(place)}</div>'
         if temperature is not None:
@@ -1884,9 +1917,20 @@ def render_weather_card(compact=False, key_prefix="weather"):
         if impacts:
             st.markdown("#### ⚡ What this weather could mean for electricity")
             for impact in impacts: st.info(impact)
-        st.caption("Weather context from Open-Meteo. These are indicative relationships, not a trained local electricity-demand forecast or measured grid impact.")
+        provider = payload.get("provider", "Weather provider")
+        observed_at = payload.get("observation_time")
+        observation_note = (
+            f" Observation time: {observed_at}."
+            if observed_at
+            else ""
+        )
+        st.caption(
+            f"Weather observations from {provider}.{observation_note} "
+            "These are indicative relationships, not a trained local "
+            "electricity-demand forecast or measured grid impact."
+        )
         if daily.get("time"):
-            with st.expander("View 5-day weather outlook"):
+            with st.expander(f"View {len(daily['time'])}-day weather outlook"):
                 dates = daily["time"]
                 forecast_columns = {"Date": dates}
                 for source_column, label in [
@@ -1910,7 +1954,7 @@ def render_weather_card(compact=False, key_prefix="weather"):
 
 
 def show_weather():
-    st.markdown('<div class="gp-hero"><h1>Weather <span class="gp-cyan">Insights</span></h1><p>Explore current conditions and five-day forecasts for cities, towns and districts across India.</p></div>', unsafe_allow_html=True)
+    st.markdown('<div class="gp-hero"><h1>Weather <span class="gp-cyan">Insights</span></h1><p>Explore current observations and available forecasts for cities, towns and districts across India.</p></div>', unsafe_allow_html=True)
     render_weather_card(compact=False, key_prefix="weather_page")
 
 
@@ -2106,11 +2150,14 @@ def show_about():
             st.markdown("### 🏛️ Public electricity data sources")
             st.markdown(
                 "- Central Electricity Authority (CEA)\n"
-                "- National Power Portal (NPP), including published daily and monthly reports"
+                "- National Power Portal (NPP), including published daily and monthly reports\n"
+                "- Vidyut PRAVAH public dashboard (current/previous-day reference; no data is stored locally)"
             )
             st.caption(
                 "Published report data is not continuous real-time grid telemetry. "
-                "Weather context is fetched separately from Open-Meteo."
+                "A documented historical Vidyut PRAVAH API or bulk download was "
+                "not verified. Weather context is fetched separately from the "
+                "configured weather provider."
             )
     with methods_col:
         with st.container(border=True):
@@ -2148,9 +2195,17 @@ def show_about():
         )
     with st.container(border=True):
         st.markdown("### 👥 Project team and institution")
-        st.info(
-            "Team member names and institution details were not present in the "
-            "project files inspected for this update, so they are not guessed here."
+        st.markdown(
+            "| Team member | USN |\n"
+            "|---|---|\n"
+            "| Chiranjeevi Chiranth L | 1DT24CD010 |\n"
+            "| Samarth A N | 1DT25CD406 |\n"
+            "| Yashika Mohanty | 1DT25CD408 |"
+        )
+        st.caption(
+            "Department: Computer Science and Engineering (Data Science) · "
+            "Dayananda Sagar Academy of Technology and Management. "
+            "The README lists the project guide as “To be updated.”"
         )
 
 

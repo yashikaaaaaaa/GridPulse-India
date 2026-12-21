@@ -96,4 +96,82 @@ def fetch_weather(latitude: float, longitude: float, timeout: int = 12) -> dict:
 
     result = dict(payload)
     result["condition"] = WEATHER_CODES.get(int(current["weather_code"]), "Weather conditions unavailable")
+    result["provider"] = "Open-Meteo"
+    result["observation_time"] = current["time"]
     return result
+
+
+def fetch_weatherapi(
+    latitude: float,
+    longitude: float,
+    api_key: str,
+    days: int = 3,
+    timeout: int = 12,
+) -> dict:
+    """Fetch WeatherAPI.com current observations and the Free-plan forecast."""
+    if not api_key or not api_key.strip():
+        raise ValueError("WEATHERAPI_KEY is required to use WeatherAPI.com.")
+    if not 1 <= days <= 3:
+        raise ValueError("WeatherAPI.com Free-plan forecast supports up to three days.")
+
+    location_query = f"{float(latitude)},{float(longitude)}"
+    auth_params = {"key": api_key.strip(), "q": location_query, "aqi": "no"}
+    current_response = request_weather(
+        "https://api.weatherapi.com/v1/current.json",
+        auth_params,
+        timeout=timeout,
+    )
+    forecast_response = request_weather(
+        "https://api.weatherapi.com/v1/forecast.json",
+        {**auth_params, "days": days, "alerts": "no"},
+        timeout=timeout,
+    )
+    current_payload = current_response.json()
+    forecast_payload = forecast_response.json()
+    current = current_payload.get("current")
+    forecast_days = forecast_payload.get("forecast", {}).get("forecastday")
+    location = current_payload.get("location", {})
+    if not isinstance(current, dict) or not isinstance(forecast_days, list):
+        raise ValueError("WeatherAPI.com returned an incomplete current/forecast response.")
+    if not forecast_days:
+        raise ValueError("WeatherAPI.com returned no forecast days.")
+
+    condition = current.get("condition")
+    current_values = {
+        "temperature_2m": current.get("temp_c"),
+        "relative_humidity_2m": current.get("humidity"),
+        "apparent_temperature": current.get("feelslike_c"),
+        "precipitation": current.get("precip_mm"),
+        "weather_code": None,
+        "wind_speed_10m": current.get("wind_kph"),
+        "condition_text": condition.get("text") if isinstance(condition, dict) else None,
+        "time": current.get("last_updated") or location.get("localtime"),
+    }
+    daily = {
+        "time": [],
+        "temperature_2m_min": [],
+        "temperature_2m_max": [],
+        "precipitation_probability_max": [],
+        "precipitation_sum": [],
+    }
+    for day in forecast_days:
+        if not isinstance(day, dict):
+            continue
+        values = day.get("day") if isinstance(day.get("day"), dict) else {}
+        daily["time"].append(day.get("date"))
+        daily["temperature_2m_min"].append(values.get("mintemp_c"))
+        daily["temperature_2m_max"].append(values.get("maxtemp_c"))
+        daily["precipitation_probability_max"].append(
+            values.get("daily_chance_of_rain")
+        )
+        daily["precipitation_sum"].append(values.get("totalprecip_mm"))
+    if any(not value for value in daily["time"]):
+        raise ValueError("WeatherAPI.com returned a forecast day without a date.")
+
+    return {
+        "current": current_values,
+        "daily": daily,
+        "provider": "WeatherAPI.com",
+        "observation_time": current_values["time"],
+        "location": location,
+    }

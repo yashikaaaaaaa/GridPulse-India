@@ -10,12 +10,18 @@ import pytest
 from frontend.data_laboratory import (
     export_table,
     extract_pdf_page,
+    frequency_for_table,
     get_database_info,
     list_data_files,
     read_database_copy,
     read_preview_file,
+    read_period_preview,
     read_table_preview,
     resolve_data_file,
+    source_for_table,
+    period_column_for_table,
+    _complete_week_ranges,
+    _period_values,
 )
 
 
@@ -119,6 +125,40 @@ def test_actual_raw_and_processed_files_are_previewable_read_only():
 def test_complete_database_download_is_an_exact_read_only_copy():
     original = DATABASE_PATH.read_bytes()
     assert read_database_copy(DATABASE_PATH) == original
+
+
+def test_source_frequency_and_periods_are_derived_from_actual_tables():
+    info = get_database_info(DATABASE_PATH)
+    tables = {table.name: table for table in info.tables}
+
+    assert source_for_table("cea_energy") == "CEA"
+    assert source_for_table("npp_generation") == "NPP"
+    assert frequency_for_table(tables["cea_energy"]) == "Monthly"
+    assert frequency_for_table(tables["npp_daily_fuel_generation"]) == "Daily"
+    assert period_column_for_table(tables["npp_generation"]) == "reporting_period"
+    assert _period_values(DATABASE_PATH, tables["cea_energy"], "Monthly") == {
+        "2026-10": "2026-10"
+    }
+    assert _period_values(DATABASE_PATH, tables["npp_generation"], "Monthly") == {
+        "2026-11": "NOV-2026"
+    }
+    assert _period_values(
+        DATABASE_PATH, tables["npp_daily_fuel_generation"], "Daily"
+    ) == {"2026-12-17": "2026-12-17"}
+    assert _complete_week_ranges(
+        DATABASE_PATH, [tables["npp_daily_generation_stations"]]
+    ) == {}
+
+    filtered = read_period_preview(
+        DATABASE_PATH,
+        "main",
+        "npp_daily_fuel_generation",
+        "reporting_date",
+        limit=50,
+        period_value="2026-12-17",
+    )
+    assert len(filtered) == 11
+    assert set(filtered["reporting_date"]) == {"2026-12-17"}
 
 
 def test_file_resolver_rejects_paths_outside_the_data_root(tmp_path):

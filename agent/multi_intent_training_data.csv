@@ -119,3 +119,37 @@ Which states had the largest unserved peak load,peak_demand
 Compare maximum grid load with the amount of power actually met,peak_demand
 Find the peak requirement that could not be served,peak_demand
 Rank states by their unmet maximum demand,peak_demand
+How do coal and hydro generation compare?,fuel_generation
+How severe is the electricity supply shortage?,energy_shortage
+How much electricity was produced over the previous week?,fuel_generation
+Which states experienced an electricity deficit?,energy_shortage
+Is the electricity supply sufficient?,energy_shortage
+Display data for Karnataka,unsupported
+Summarize yesterday's power situation,unsupported
+How much electricity was made when people ask bijli kitni bani?,fuel_generation
+How large is the power supply gap?,energy_shortage
+How much power did generation produce the day before?,fuel_generation
+Show the output from coal-fired plants,fuel_generation
+Contrast natural-gas generation against hydro,fuel_generation
+Which state had unmet demand?,energy_shortage
+Rank state-level peak load,peak_demand
+Find electricity deficits by state,energy_shortage
+Show generation figures from stations,plant_generation
+Largest state supply gap,energy_shortage
+State with maximum electrical load,peak_demand
+How much electricity did plants make?,plant_generation
+Daily power output,fuel_generation
+Electricity generation by month,fuel_generation
+Which generation units are offline?,plant_generation
+Demand remained unmet,energy_shortage
+Which regions lack sufficient power?,energy_shortage
+Shortage as a percentage of requirement,energy_shortage
+Rank power stations by output,plant_generation
+Generation for Karnataka by source,fuel_generation
+Kal kitni electricity bani,fuel_generation
+Bijli ki kami batao,energy_shortage
+Hydro compared with coal output,fuel_generation
+Compare station output against energy shortage,energy_shortage|plant_generation
+Any shrotage reported in Tamil Nadu?,energy_shortage
+Maximum demand in Gujarat,peak_demand
+Which power stations generated the most?,plant_generation
