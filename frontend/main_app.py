@@ -34,6 +34,10 @@ from dotenv import load_dotenv
 
 load_dotenv(ROOT / ".env")
 
+DATA_LAB_ENABLED = os.getenv(
+    "GRIDPULSE_ENABLE_DATA_LAB", "false"
+).strip().lower() in {"1", "true", "yes", "on"}
+
 st.set_page_config(
     page_title="GridPulse India | Electricity Intelligence",
     page_icon="⚡",
@@ -62,6 +66,7 @@ from frontend.account_ui import (
     render_history,
     render_settings,
 )
+from frontend.data_laboratory import render_project_data_lab
 from backend.services.account_service import AccountError, AccountService
 from streamlit_cookies_controller import CookieController
 from weather.weather_service import request_weather
@@ -2207,7 +2212,22 @@ st.sidebar.markdown(
 _pending_page = st.session_state.pop("_pending_navigation", None)
 if st.session_state.get("current_page") == "Reports":
     st.session_state["current_page"] = "Dashboard"
-if _pending_page in {"Dashboard", "Discovery", "Execution", "GridPulse Agent", "History", "Weather Insights", "Energy Advisor", "Settings", "About"}:
+if (
+    st.session_state.get("current_page") == "Project Data Laboratory"
+    and not DATA_LAB_ENABLED
+):
+    st.session_state["current_page"] = "Dashboard"
+if _pending_page in {
+    "Dashboard",
+    "Discovery",
+    "Execution",
+    "GridPulse Agent",
+    "History",
+    "Weather Insights",
+    "Energy Advisor",
+    "Settings",
+    "About",
+} or (_pending_page == "Project Data Laboratory" and DATA_LAB_ENABLED):
     st.session_state["current_page"] = _pending_page
 
 NAV_ITEMS = {
@@ -2221,6 +2241,8 @@ NAV_ITEMS = {
     "Settings": "⚙  Settings",
     "About": "ⓘ  About",
 }
+if DATA_LAB_ENABLED:
+    NAV_ITEMS["Project Data Laboratory"] = "▤  Project Data Laboratory"
 
 page = st.sidebar.radio(
     "Navigation",
@@ -2287,3 +2309,5 @@ elif page == "Settings":
     show_settings()
 elif page == "About":
     show_about()
+elif page == "Project Data Laboratory":
+    render_project_data_lab(ROOT, Path(DATABASE_PATH))

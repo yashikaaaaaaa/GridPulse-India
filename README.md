@@ -385,6 +385,10 @@ The application will be available at the local URL displayed in the terminal, us
 http://localhost:8501
 ```
 
+### Internal Project Data Laboratory
+
+The developer/faculty data viewer is disabled by default. To enable it for a trusted local demonstration, set `GRIDPULSE_ENABLE_DATA_LAB=true` in the process environment before starting Streamlit. It inspects the existing `data/processed/gridpulse.duckdb`, raw inputs, processed outputs, and catalogue metadata without modifying them. Keep it disabled on public deployments unless access to the application is restricted.
+
 ## 13. Deployment
 
 GridPulse India is deployed using Render.
